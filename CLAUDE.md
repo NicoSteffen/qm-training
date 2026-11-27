@@ -33,9 +33,13 @@ Ersetzt die bisherigen learnr/exams2learnr-Übungen (liegen unter `legacy/`).
 - Ein Code pro Modul (QM1 und QM2 getrennt). Code-Format kurz, aber nicht erratbar (Details offen).
 - Alle Einheiten sofort freigeschaltet.
 - Aufgabe gilt als abgeschlossen, sobald sie richtig gelöst wurde (beliebig viele Versuche).
-- „Lösung anzeigen“ (nach 3 Fehlversuchen) nur bei Freitext-/Zahleneingaben, **nicht** bei
-  Single/Multiple Choice, Output-MC oder interaktiven Modulen.
-  Quote „auf Anhieb richtig“ ist nur für Studierende sichtbar.
+- „Lösung anzeigen“ nach 3 Fehlversuchen bei **allen** Aufgabentypen. Danach gibt es eine neue Variante
+  aus demselben Themenpool („Neue Aufgabe zu diesem Thema“); gelöst ist die Aufgabe erst, wenn eine
+  Variante richtig beantwortet wurde. Quote „auf Anhieb richtig“ ist nur für Studierende sichtbar.
+- Nach 100 % (Einheit oder gesamt): Glückwunsch-Dialog mit „Neue Aufgaben generieren“ (Übungsrunde).
+- Kompetenzcenter: Kompetenzbereiche modulweit, Bereiche aus mehreren Vorlesungen zusammengefasst
+  (Logik in README/`assets/js/progress.js`).
+- Statistiktrainer (`trainer.html`): freies Üben im händischen Rechnen, zählt nicht in Fortschritt/Kompetenz.
 - Studierende sehen: Fortschritt in % (gesamt/Einheit), Kompetenzprofil nach Themen,
   Übungsbedarf, Wiederholung falscher Aufgaben, Weitermachen an der letzten Stelle.
 - Rechen- und Output-Aufgaben unterscheiden sich pro Person (Variante deterministisch aus Code + Aufgaben-ID).
@@ -44,6 +48,9 @@ Ersetzt die bisherigen learnr/exams2learnr-Übungen (liegen unter `legacy/`).
 
 ## Aufgaben
 - Aufgaben als Daten (JSON/YAML) mit stabiler `task_id`; Änderungen am Inhalt dürfen IDs nicht ändern.
+- Jeder Slot braucht einen Themenpool, der groß genug für neue Varianten ist: Generator, R-Pool (≥ 200)
+  oder 3–6 gleichwertige `items` bei Verständnisfragen. Jede Aufgabe hat ein `competency`.
+- Muss von Hand ausgezählt werden (Urliste/Häufigkeitstabelle), gilt N ≤ 20.
 - Aufgabentypen: Single/Multiple Choice, numerisch (mit Toleranz), Output-Interpretation,
   interaktive Module (Regler, Drag, Simulation).
 - Interaktive Module: Nur das Normalverteilungs-Modul (μ/σ-Regler, Standardnormalverteilung einstellen) ist freigegeben. Alle anderen Vorschläge aus `docs/konzept.md` erst mit Nico im Chat besprechen, nicht eigenmächtig bauen.

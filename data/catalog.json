@@ -5,25 +5,190 @@
       "short": "QM I",
       "available": true,
       "units": [
-        { "n": 1,  "title": "Grundlagen der Datenanalyse", "file": "qm1/einheit01.json" },
-        { "n": 2,  "title": "Skalenniveaus und statistische Kennwerte", "file": null },
-        { "n": 3,  "title": "Statistische Kennwerte (2)", "file": null },
-        { "n": 4,  "title": "Visualisierung", "file": null },
-        { "n": 5,  "title": "Stichprobe, Grundgesamtheit – Wahrscheinlichkeitstheorie und Verteilungen", "file": "qm1/einheit05.json" },
-        { "n": 6,  "title": "Schätzungen und Stichprobenfehler", "file": null },
-        { "n": 7,  "title": "Hypothesen und Hypothesentests", "file": null },
-        { "n": 8,  "title": "t-Test", "file": null },
-        { "n": 9,  "title": "Korrelation", "file": null },
-        { "n": 10, "title": "Verfahren für Nominaldaten – χ²-Test", "file": null },
-        { "n": 11, "title": "Effektstärke und Power", "file": null },
-        { "n": 12, "title": "Übungsaufgaben Schritt-für-Schritt", "file": null }
+        {
+          "n": 1,
+          "title": "Grundlagen der Datenanalyse",
+          "file": "qm1/einheit01.json"
+        },
+        {
+          "n": 2,
+          "title": "Skalenniveaus und statistische Kennwerte",
+          "file": null
+        },
+        {
+          "n": 3,
+          "title": "Statistische Kennwerte (2)",
+          "file": null
+        },
+        {
+          "n": 4,
+          "title": "Visualisierung",
+          "file": null
+        },
+        {
+          "n": 5,
+          "title": "Stichprobe, Grundgesamtheit – Wahrscheinlichkeitstheorie und Verteilungen",
+          "file": "qm1/einheit05.json"
+        },
+        {
+          "n": 6,
+          "title": "Schätzungen und Stichprobenfehler",
+          "file": null
+        },
+        {
+          "n": 7,
+          "title": "Hypothesen und Hypothesentests",
+          "file": null
+        },
+        {
+          "n": 8,
+          "title": "t-Test",
+          "file": null
+        },
+        {
+          "n": 9,
+          "title": "Korrelation",
+          "file": null
+        },
+        {
+          "n": 10,
+          "title": "Verfahren für Nominaldaten – χ²-Test",
+          "file": null
+        },
+        {
+          "n": 11,
+          "title": "Effektstärke und Power",
+          "file": null
+        },
+        {
+          "n": 12,
+          "title": "Übungsaufgaben Schritt-für-Schritt",
+          "file": null
+        }
+      ],
+      "competencies": [
+        {
+          "id": "grundbegriffe",
+          "title": "Grundbegriffe & Variablen",
+          "units": [
+            1
+          ]
+        },
+        {
+          "id": "stichprobe",
+          "title": "Population & Stichprobe",
+          "units": [
+            1,
+            5,
+            6
+          ]
+        },
+        {
+          "id": "deskriptiv_inferenz",
+          "title": "Deskriptiv- & Inferenzstatistik",
+          "units": [
+            1
+          ]
+        },
+        {
+          "id": "summenzeichen",
+          "title": "Summenzeichen & Rechenregeln",
+          "units": [
+            1
+          ]
+        },
+        {
+          "id": "haeufigkeiten",
+          "title": "Häufigkeiten",
+          "units": [
+            1,
+            2
+          ]
+        },
+        {
+          "id": "skalenniveaus",
+          "title": "Skalenniveaus",
+          "units": [
+            2
+          ]
+        },
+        {
+          "id": "kennwerte",
+          "title": "Lage- & Streuungsmaße",
+          "units": [
+            2,
+            3
+          ]
+        },
+        {
+          "id": "visualisierung",
+          "title": "Visualisierung",
+          "units": [
+            4
+          ]
+        },
+        {
+          "id": "verteilungen",
+          "title": "Wahrscheinlichkeit & Verteilungen",
+          "units": [
+            5
+          ]
+        },
+        {
+          "id": "schaetzen",
+          "title": "Schätzen & Konfidenzintervalle",
+          "units": [
+            6
+          ]
+        },
+        {
+          "id": "hypothesentests",
+          "title": "Hypothesen & Hypothesentests",
+          "units": [
+            7
+          ]
+        },
+        {
+          "id": "ttest",
+          "title": "t-Test",
+          "units": [
+            8,
+            12
+          ]
+        },
+        {
+          "id": "korrelation",
+          "title": "Korrelation",
+          "units": [
+            9,
+            12
+          ]
+        },
+        {
+          "id": "chi2",
+          "title": "χ²-Tests",
+          "units": [
+            10,
+            12
+          ]
+        },
+        {
+          "id": "effektstaerke",
+          "title": "Effektstärke & Power",
+          "units": [
+            11,
+            12
+          ]
+        }
       ]
     },
     "QM2": {
       "title": "Quantitative Methoden II",
       "short": "QM II",
       "available": false,
-      "units": []
+      "units": [],
+      "competencies": []
     }
-  }
+  },
+  "_comment": "competencies: modulweite Kompetenzbereiche. Ein Bereich kann in mehreren Einheiten vorkommen (units) und fasst dann alle zugehörigen Aufgaben zusammen (z. B. später ANOVA in QM II). Jede Aufgabe verweist über 'competency' auf genau einen Bereich."
 }

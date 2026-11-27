@@ -1,6 +1,7 @@
-// Deterministische Varianten: Seed = hash(code + task_id).
-// Gleiche Person + gleiche Aufgabe -> gleiche Variante (auch nach Neuladen),
+// Deterministische Varianten: Seed = hash(code + task_id [+ Runde]).
+// Gleiche Person + gleiche Aufgabe + gleiche Runde -> gleiche Variante (auch nach Neuladen),
 // verschiedene Codes -> in der Regel verschiedene Varianten.
+// Eine neue Runde beginnt nach „Lösung anzeigen“ oder „Neue Aufgaben generieren“.
 
 /** FNV-1a, 32 Bit */
 export function hashString(str) {
@@ -12,9 +13,19 @@ export function hashString(str) {
   return h >>> 0;
 }
 
-/** Variantennummer für Code + Aufgabe (0 … 99 999) */
-export function variantFor(code, taskId) {
-  return hashString(`${code}|${taskId}`) % 100000;
+/** Variantennummer für Code + Aufgabe + Runde (0 … 99 999). Runde 0 = erste Variante. */
+export function variantFor(code, taskId, round = 0) {
+  const key = round ? `${code}|${taskId}|${round}` : `${code}|${taskId}`;
+  return hashString(key) % 100000;
+}
+
+/**
+ * Index in einen endlichen Pool (Aufgaben-Items, R-Outputs): Start je Person zufällig,
+ * dann pro Runde ein Element weiter – so kommt erst jedes Element einmal dran,
+ * bevor sich etwas wiederholt.
+ */
+export function poolIndex(code, taskId, round, size) {
+  return (hashString(`${code}|${taskId}|pool`) + round) % size;
 }
 
 /** mulberry32: kleiner, seedbarer Zufallsgenerator */

@@ -102,6 +102,58 @@ export const generators = {
   },
 
   /* --------------------------------------------------------------- */
+  /* Häufigkeitstabelle n (%) lesen (aus VO1_MC_Haeufigkeitstabelle)   */
+  /* N ≤ 20, damit alles nachzählbar bleibt                           */
+  /* --------------------------------------------------------------- */
+  frequencyTable(rng) {
+    const themes = [
+      { intro: 'In einer Befragung von Studierenden wurde erhoben, welche <strong>Bewältigungsstrategie bei Prüfungsstress</strong> sie am häufigsten nutzen.',
+        cats: ['Sport', 'Gespräche', 'Meditation', 'Ablenkung', 'Musik'] },
+      { intro: 'In einer Hochschulambulanz wurde erfasst, <strong>über welchen Weg</strong> Patient:innen auf das Therapieangebot aufmerksam wurden.',
+        cats: ['Hausarzt', 'Internet', 'Freunde', 'Krankenkasse', 'Flyer'] },
+      { intro: 'Teilnehmende eines Achtsamkeitskurses gaben an, <strong>zu welcher Tageszeit</strong> sie am liebsten üben.',
+        cats: ['morgens', 'mittags', 'nachmittags', 'abends'] },
+    ];
+    const th = rng.pick(themes);
+    let N; let counts;
+    do {
+      N = rng.int(10, 20);
+      counts = th.cats.map(() => 0);
+      for (let i = 0; i < N; i++) counts[rng.int(0, th.cats.length - 1)] += 1;
+    } while (counts.some((c) => c === 0) || counts.filter((c) => c === Math.max(...counts)).length > 1);
+    const pct = counts.map((c) => (c / N) * 100);
+    const mi = counts.indexOf(Math.max(...counts));
+    const mode = th.cats[mi];
+    const q = (x) => `„${x}“`;
+    const sumText = counts.join(' + ');
+    const st = [];
+    if (rng.next() < 0.5) st.push({ text: `N = ${N}`, correct: true, explanation: `N ist der Stichprobenumfang: ${sumText} = ${N} Personen.` });
+    else st.push({ text: 'N = 100', correct: false, explanation: `N ist der Stichprobenumfang: ${sumText} = ${N}. Dass sich die Prozentwerte zu 100 addieren, sagt nichts über N aus.` });
+    if (rng.next() < 0.5) st.push({ text: `${q(mode)} ist der Modalwert.`, correct: true, explanation: `${q(mode)} wurde am häufigsten genannt (${counts[mi]}-mal) und ist damit die Merkmalsausprägung mit den meisten Elementen.` });
+    else {
+      const oi = rng.pick(counts.map((_, i) => i).filter((i) => i !== mi));
+      st.push({ text: `${q(th.cats[oi])} ist der Modalwert.`, correct: false, explanation: `Der Modalwert ist die Ausprägung mit den meisten Nennungen: ${q(mode)} (${counts[mi]}), nicht ${q(th.cats[oi])} (${counts[oi]}).` });
+    }
+    const ci = rng.int(0, th.cats.length - 1);
+    if (rng.next() < 0.5) st.push({ text: `${fmt(pct[ci], 1)} % der Befragten nannten ${q(th.cats[ci])}.`, correct: true, explanation: `Das ist die relative Häufigkeit: ${counts[ci]} / ${N} · 100 = ${fmt(pct[ci], 1)} %.` });
+    else st.push({ text: `${counts[ci]} % der Befragten nannten ${q(th.cats[ci])}.`, correct: false, explanation: `${counts[ci]} ist die absolute Häufigkeit (Anzahl Personen). Der Anteil beträgt ${counts[ci]} / ${N} · 100 = ${fmt(pct[ci], 1)} %.` });
+    const c2 = rng.pick(counts.map((_, i) => i).filter((i) => i !== ci && Math.abs(pct[i] - counts[i]) > 0.05));
+    if (c2 !== undefined) {
+      if (rng.next() < 0.5) st.push({ text: `${fmt(pct[c2], 1)} Personen nannten ${q(th.cats[c2])}.`, correct: false, explanation: `Die Zahl in Klammern ist die relative Häufigkeit in Prozent. ${q(th.cats[c2])} wurde von ${counts[c2]} Personen genannt.` });
+      else st.push({ text: `${counts[c2]} Personen nannten ${q(th.cats[c2])}.`, correct: true, explanation: `Die Zahl vor der Klammer ist die absolute Häufigkeit: ${counts[c2]} Personen.` });
+    }
+    if (!st.some((x) => x.correct)) st[0] = { text: `N = ${N}`, correct: true, explanation: `N ist der Stichprobenumfang: ${sumText} = ${N} Personen.` };
+    const head = th.cats.map((c) => `<th scope="col">${esc(c)}</th>`).join('');
+    const row = counts.map((c, i) => `<td>${c} (${fmt(pct[i], 1)})</td>`).join('');
+    return {
+      prompt: `<p>${th.intro} Die Häufigkeitstabelle ist im Format <em>n (%)</em> angegeben.</p>`
+        + `<table class="data-table"><thead><tr>${head}</tr></thead><tbody><tr>${row}</tr></tbody></table>`
+        + '<p>Welche Aussagen treffen zu?</p>',
+      options: st,
+    };
+  },
+
+  /* --------------------------------------------------------------- */
   /* Output-Interpretation: table() / prop.table() aus R-Pool          */
   /* --------------------------------------------------------------- */
   frequencyOutput(rng, pool, variantNo) {

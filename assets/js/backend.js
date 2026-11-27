@@ -8,7 +8,9 @@
 //                   Schnittstelle (login / getAttempts / saveAttempt / adminProgress)
 //                   bleibt gleich.
 //
-// Datensparsam: gespeichert werden nur code, task_id, variant, correct, attempt_no, timestamp.
+// Datensparsam: gespeichert werden nur code, task_id, variant, round, correct, revealed, attempt_no, timestamp.
+// round = Runde des Slots (neue Variante nach „Lösung anzeigen“ bzw. Übungsrunde),
+// revealed = true markiert „Lösung anzeigen“ (zählt nie als gelöst).
 
 import { loadAllTasks } from './catalog.js';
 
@@ -108,7 +110,9 @@ class MockServer {
       module,
       task_id: attempt.task_id,
       variant: attempt.variant,
-      correct: !!attempt.correct,
+      round: attempt.round ?? 0,
+      correct: !!attempt.correct && !attempt.revealed,
+      revealed: !!attempt.revealed,
       attempt_no: prior + 1,
       timestamp: new Date().toISOString(),
     };

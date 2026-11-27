@@ -42,7 +42,7 @@ function curvePath(mu, s) {
   };
 }
 
-export function renderNvModule(wrap, spec, rng, ctx, { el }) {
+export function renderNvModule(wrap, spec, rng, ctx, { el, revealControls }) {
   // Startwerte je Variante, nie bereits die Lösung. Intern in Zehnteln (ganzzahlig), um Rundungsfehler zu vermeiden.
   const muStart = rng.pick([-30, -25, -20, -15, -10, 10, 15, 20, 25, 30]);
   const sStart = rng.pick([5, 6, 15, 20, 25, 30]);
@@ -121,6 +121,17 @@ export function renderNvModule(wrap, spec, rng, ctx, { el }) {
   sIn.value = String(sStart);
   draw();
 
+  const updateReveal = revealControls(wrap, actions, ctx, () => {
+    muIn.value = '0';
+    sIn.value = '10';
+    draw();
+    muIn.disabled = true;
+    sIn.disabled = true;
+    confirm.hidden = true;
+    fb.className = 'feedback bad';
+    fb.innerHTML = `<p><strong>Lösung:</strong> μ = 0 und σ = 1 (die Kurve zeigt jetzt die Standardnormalverteilung).</p>${spec.solution}`;
+  });
+
   confirm.addEventListener('click', async () => {
     const muOk = Number(muIn.value) === 0;
     const sOk = Number(sIn.value) === 10;
@@ -137,5 +148,6 @@ export function renderNvModule(wrap, spec, rng, ctx, { el }) {
     parts.push(sOk ? 'Die Breite (σ) stimmt.' : 'Die Breite der Kurve (σ) stimmt noch nicht.');
     fb.className = 'feedback bad';
     fb.innerHTML = `<p><strong>Noch nicht die Standardnormalverteilung.</strong> ${parts.join(' ')}</p>`;
+    updateReveal(tries);
   });
 }

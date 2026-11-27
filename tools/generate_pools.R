@@ -1,6 +1,9 @@
 # Erzeugt Variantenpools mit echten R-Outputs für Output-Interpretationsaufgaben.
 # Aufruf (im Projektordner):  Rscript tools/generate_pools.R
-# Ergebnis: data/qm1/pools/*.json  (je Aufgabe ein Pool; Auswahl im Browser über hash(code + task_id))
+# Ergebnis: data/qm1/pools/*.json  (je Aufgabe ein Pool; Auswahl im Browser über poolIndex(code, task_id, Runde))
+#
+# Regel für Stichprobengrößen: Muss von Hand ausgezählt werden (Urliste/Tabelle), gilt N <= 20.
+# Größere N nur, wenn R die Häufigkeiten ausgibt und nichts per Hand gezählt wird (wie hier).
 
 library(jsonlite)
 options(width = 60)  # schmaler Output, passt auch auf kleine Bildschirme
@@ -18,9 +21,10 @@ capture <- function(expr_text, env) {
 # QM I, Einheit 1: Häufigkeitstabelle Leitlinienverfahren (vgl. Folien, Aufgabe 4)
 # ---------------------------------------------------------------------------
 set.seed(20261127)
+POOL_SIZE <- 200  # groß genug für neue Varianten nach „Lösung anzeigen“ und Übungsrunden
 levels_v <- c("Psychoanalyse", "Verhaltenstherapie", "Tiefenpsychologisch", "Systemisch")
 pool <- list()
-while (length(pool) < 50) {
+while (length(pool) < POOL_SIZE) {
   N <- sample(25:60, 1)
   p <- as.numeric(rgamma(4, shape = 2))
   verfahren <- factor(sample(levels_v, N, replace = TRUE, prob = p), levels = levels_v)

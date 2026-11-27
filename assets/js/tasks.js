@@ -6,9 +6,11 @@ import { generators } from './generators.js';
 import { loadPool } from './catalog.js';
 import { renderNvModule } from './nv.js';
 
-// Nur bei Freitext-/Zahleneingabe: nach so vielen Fehlversuchen erscheint „Lösung anzeigen“.
-// Bei Choice-Aufgaben und im interaktiven Modul gibt es diesen Button nicht.
-const REVEAL_AFTER = 3;
+// Bei allen Aufgabentypen: Nach so vielen Fehlversuchen in der aktuellen Runde erscheint
+// „Lösung anzeigen“. Danach ist die Runde beendet (zählt nicht als gelöst) und es gibt
+// „Neue Aufgabe zu diesem Thema“ – eine neue Variante aus demselben Themenpool,
+// damit die angezeigte Lösung nicht einfach übernommen werden kann.
+export const REVEAL_AFTER = 3;
 
 const TYPE_LABEL = {
   single: 'Single Choice',
@@ -50,7 +52,8 @@ export function parseNumber(raw) {
 
 /**
  * Rendert eine Aufgabe.
- * ctx: { variant, state: { solved, tries }, submit(correct) => Promise, onNext() }
+ * ctx: { index, variant, round, poolIndex(size), state: { solved, tries },
+ *        submit(correct) => Promise, reveal() => Promise, onNext(), onNewRound() }
  */
 export async function renderTask(root, task, ctx) {
   root.innerHTML = '';
@@ -64,20 +67,25 @@ export async function renderTask(root, task, ctx) {
     el('span', { class: 'tag' }, task.topic || ''),
   );
   if (ctx.state.solved) meta.append(el('span', { class: 'tag ok' }, '✓ gelöst'));
+  if (ctx.round > 0) meta.append(el('span', { class: 'tag' }, `Variante ${ctx.round + 1}`));
   wrap.appendChild(meta);
   wrap.appendChild(el('h3', { id: 'task-title' }, `Aufgabe ${ctx.index + 1}`));
 
   // Inhalt je Typ vorbereiten
   let spec = { ...task };
-  if (task.type === 'numeric') {
-    spec = { ...task, ...generators[task.generator](rng) };
+  if (Array.isArray(task.items) && task.items.length) {
+    // Themenpool aus gleichwertigen Items (Verständnisfragen)
+    spec = { ...task, ...task.items[ctx.poolIndex(task.items.length)] };
+  }
+  if (task.type === 'numeric' || ((task.type === 'single' || task.type === 'multiple') && task.generator)) {
+    spec = { ...spec, ...generators[task.generator](rng) };
   } else if (task.type === 'output') {
     const pool = await loadPool(task.pool);
-    spec = { ...task, ...generators[task.generator](rng, pool, ctx.variant) };
+    spec = { ...spec, ...generators[task.generator](rng, pool, ctx.poolIndex(pool.variants.length)) };
   }
 
   const prompt = el('div', { class: 'prompt' }, spec.prompt);
-  if (task.figure && FIGURES[task.figure]) prompt.insertAdjacentHTML('beforeend', FIGURES[task.figure]);
+  if (spec.figure && FIGURES[spec.figure]) prompt.insertAdjacentHTML('beforeend', FIGURES[spec.figure]);
   wrap.appendChild(prompt);
 
   if (task.type === 'single' || task.type === 'multiple' || task.type === 'output') {
@@ -85,7 +93,7 @@ export async function renderTask(root, task, ctx) {
   } else if (task.type === 'numeric') {
     renderNumeric(wrap, spec, ctx);
   } else if (task.type === 'nv') {
-    renderNvModule(wrap, spec, rng, ctx, { el });
+    renderNvModule(wrap, spec, rng, ctx, { el, revealControls });
   }
 }
 
@@ -113,6 +121,32 @@ function nextButton(ctx) {
   return el('button', { type: 'button', onclick: () => ctx.onNext() }, 'Weiter zur nächsten Aufgabe →');
 }
 
+/**
+ * „Lösung anzeigen“ (ab REVEAL_AFTER Fehlversuchen) und danach „Neue Aufgabe zu diesem Thema“.
+ * show(): typspezifische Anzeige der Lösung + Sperren der Eingaben.
+ * Rückgabe: update(tries) – nach jedem Fehlversuch aufrufen.
+ */
+export function revealControls(wrap, actions, ctx, show) {
+  const btn = el('button', { type: 'button', class: 'secondary', hidden: true }, 'Lösung anzeigen');
+  actions.append(btn);
+  btn.addEventListener('click', async () => {
+    btn.disabled = true;
+    try { await ctx.reveal(); } finally { btn.disabled = false; }
+    btn.hidden = true;
+    show();
+    const row = el('div', { class: 'actions' });
+    row.append(
+      el('button', { type: 'button', onclick: () => ctx.onNewRound() }, 'Neue Aufgabe zu diesem Thema'),
+    );
+    wrap.appendChild(row);
+    wrap.appendChild(el('p', { class: 'small muted' },
+      'Die Aufgabe gilt erst als gelöst, wenn Sie eine neue Variante zu diesem Thema richtig beantworten.'));
+  });
+  const update = (tries) => { btn.hidden = tries < REVEAL_AFTER; };
+  update(ctx.state.tries);
+  return update;
+}
+
 function renderChoice(wrap, spec, mode, rng, ctx) {
   const options = rng.shuffle(spec.options);
   const name = `opt-${spec.id}`;
@@ -135,7 +169,6 @@ function renderChoice(wrap, spec, mode, rng, ctx) {
   wrap.appendChild(list);
 
   const actions = el('div', { class: 'actions' });
-  // Bei Choice-Aufgaben gibt es bewusst kein „Lösung anzeigen“ (nur bei Freitext/Zahleneingabe).
   const check = el('button', { type: 'button' }, 'Antwort prüfen');
   actions.append(check);
   wrap.appendChild(actions);
@@ -161,6 +194,13 @@ function renderChoice(wrap, spec, mode, rng, ctx) {
     return;
   }
 
+  const updateReveal = revealControls(wrap, actions, ctx, () => {
+    lock(true);
+    fb.className = 'feedback bad';
+    fb.innerHTML = '<p><strong>Lösung:</strong> Die richtigen Antworten sind markiert. Erklärungen zu allen Optionen:</p>';
+    fb.appendChild(explanationList(options, mode));
+  });
+
   check.addEventListener('click', async () => {
     const chosen = inputs.map((inp) => inp.checked);
     if (!chosen.some(Boolean)) {
@@ -184,6 +224,7 @@ function renderChoice(wrap, spec, mode, rng, ctx) {
       fb.innerHTML = mode === 'single'
         ? '<p><strong>Leider nicht richtig.</strong> Versuchen Sie es noch einmal.</p>'
         : `<p><strong>Noch nicht richtig:</strong> ${wrong} von ${options.length} Aussagen ${wrong === 1 ? 'ist' : 'sind'} falsch beurteilt. Versuchen Sie es noch einmal.</p>`;
+      updateReveal(tries);
     }
   });
 }
@@ -199,8 +240,7 @@ function renderNumeric(wrap, spec, ctx) {
 
   const actions = el('div', { class: 'actions' });
   const check = el('button', { type: 'button' }, 'Antwort prüfen');
-  const reveal = el('button', { type: 'button', class: 'secondary', hidden: true }, 'Lösung anzeigen');
-  actions.append(check, reveal);
+  actions.append(check);
   wrap.appendChild(actions);
   const fb = el('div', { 'aria-live': 'polite' });
   wrap.appendChild(fb);
@@ -209,7 +249,6 @@ function renderNumeric(wrap, spec, ctx) {
   const done = (title) => {
     input.disabled = true;
     check.hidden = true;
-    reveal.hidden = true;
     fb.className = 'feedback ok';
     fb.innerHTML = `<p><strong>${title}</strong></p><p>Rechenweg:</p>${spec.solution}`;
     wrap.appendChild(el('div', { class: 'actions' })).appendChild(nextButton(ctx));
@@ -219,7 +258,12 @@ function renderNumeric(wrap, spec, ctx) {
     done('Bereits richtig gelöst.');
     return;
   }
-  if (tries >= REVEAL_AFTER) reveal.hidden = false;
+  const updateReveal = revealControls(wrap, actions, ctx, () => {
+    input.disabled = true;
+    check.hidden = true;
+    fb.className = 'feedback bad';
+    fb.innerHTML = `<p><strong>Lösungsweg:</strong></p>${spec.solution}`;
+  });
 
   const submit = async () => {
     const val = parseNumber(input.value);
@@ -238,15 +282,9 @@ function renderNumeric(wrap, spec, ctx) {
     } else {
       fb.className = 'feedback bad';
       fb.innerHTML = `<p><strong>Leider nicht richtig.</strong> Tipp: ${spec.hint}</p>`;
-      if (tries >= REVEAL_AFTER) reveal.hidden = false;
+      updateReveal(tries);
     }
   };
   check.addEventListener('click', submit);
   input.addEventListener('keydown', (e) => { if (e.key === 'Enter') submit(); });
-
-  reveal.addEventListener('click', () => {
-    fb.className = 'feedback bad';
-    fb.innerHTML = `<p><strong>Lösungsweg:</strong></p>${spec.solution}<p class="small">Tragen Sie das Ergebnis ein, um die Aufgabe abzuschließen.</p>`;
-    reveal.hidden = true;
-  });
 }

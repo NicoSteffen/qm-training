@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Statistiktrainer</title>
+  <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <div>
+      <a class="title" href="trainer.html">Statistiktrainer</a>
+      <nav class="view-nav" aria-label="Bereiche" id="trainer-nav">
+        <a href="app.html#aufgaben">Aufgaben</a>
+        <a href="app.html#kompetenzen">Kompetenzcenter</a>
+        <a href="trainer.html" aria-current="page">Statistiktrainer</a>
+      </nav>
+      <div class="header-actions"><span>Freies Üben – zählt nicht in Fortschritt oder Kompetenzen.</span></div>
+    </div>
+    <div class="brand"><img src="assets/img/logo-cfh.png" alt="Charlotte Fresenius Hochschule – University of Psychology" width="1215" height="373"><span>Psychologische Methodenlehre</span></div>
+  </header>
+
+  <main>
+    <hr class="rule" style="margin-top:0">
+    <div class="layout trainer-layout">
+      <nav class="sidebar" aria-label="Aufgabentypen">
+        <h3>Was möchten Sie trainieren?</h3>
+        <label class="tr-select-wrap"><span class="visually-hidden">Aufgabentyp</span><select id="tr-select"></select></label>
+        <div id="tr-list"></div>
+      </nav>
+      <section id="tr-content" aria-live="polite"><p class="muted">Lade …</p></section>
+    </div>
+  </main>
+
+  <script type="module" src="assets/js/trainer/app.js"></script>
+</body>
+</html>

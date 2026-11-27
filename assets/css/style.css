@@ -341,6 +341,53 @@ pre.r-output {
 .comp-explain { margin-top: 1.2rem; }
 .comp-explain summary { cursor: pointer; color: var(--primary); font-weight: 600; }
 
+
+/* ---------- Statistiktrainer ---------- */
+.trainer-layout { grid-template-columns: 270px minmax(0, 1fr); }
+.trainer-layout .sidebar { max-height: calc(100vh - 2rem); overflow-y: auto; padding-right: .3rem; }
+.tr-group { font-size: .78rem; text-transform: uppercase; letter-spacing: .06em; color: var(--muted); margin: 1rem 0 .2rem; font-family: var(--font-head); }
+.tr-select-wrap { display: none; }
+.tr-select-wrap select { font: inherit; width: 100%; padding: .5rem; border: 1px solid var(--rule); border-radius: var(--radius); background: #fff; }
+.visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.tr-label { font-family: var(--font-head); font-weight: 600; color: var(--primary); margin: 0 0 .3rem; }
+.tr-box { border: 1px solid var(--line); border-radius: var(--radius); padding: .8rem 1rem; margin: .8rem 0; overflow-x: auto; }
+.tr-result { border-left: 4px solid var(--ok); background: var(--ok-soft); }
+.tr-given { margin: .4rem 0 .8rem; overflow-x: auto; }
+.tr-task math[display="block"] { margin: .45rem 0; font-size: 1.08rem; text-align: left; display: block; }
+.tr-task math { font-family: "Cambria Math", "STIX Two Math", "Latin Modern Math", math, serif; }
+.tr-task .data-table caption { text-align: left; font-weight: 600; color: var(--primary); padding-bottom: .2rem; font-family: var(--font-head); }
+.hyp math[display="block"] { margin: .1rem 0; }
+.tr-check { border: 1px dashed var(--rule); border-radius: var(--radius); padding: .8rem 1rem; margin: 1rem 0; }
+.tr-fields { display: flex; flex-wrap: wrap; gap: .6rem 1.4rem; }
+.tr-field { display: flex; align-items: center; gap: .5rem; }
+.tr-field input { width: 7.5rem; }
+.tr-mark { font-weight: 700; min-width: 1rem; }
+.tr-mark.good { color: var(--ok); }
+.tr-mark.bad { color: var(--bad); }
+.tr-decision { border: 0; padding: 0; margin: .8rem 0 0; display: flex; gap: 1.2rem; align-items: center; flex-wrap: wrap; }
+.tr-decision legend { font-weight: 600; margin-bottom: .3rem; float: left; margin-right: 1rem; }
+.tr-plots { display: flex; flex-wrap: wrap; gap: 1rem; }
+.tr-plot { width: 360px; max-width: 100%; height: auto; }
+.tr-plot .ax { stroke: #333; }
+.tr-plot .tk { font-size: 10px; fill: #333; font-family: var(--font-text); }
+.tr-plot .lb { font-size: 11px; fill: #333; font-family: var(--font-text); }
+.tr-plot .ttl { font-size: 12px; fill: var(--primary); font-weight: 600; font-family: var(--font-head); }
+.tr-plot .pt { fill: var(--primary); fill-opacity: .8; }
+.tr-plot .fit { stroke: var(--accent); stroke-width: 2; }
+.tr-plot .dens { fill: none; stroke: var(--primary); stroke-width: 2; }
+.tr-plot .rej { fill: rgba(238, 0, 113, .22); }
+.tr-plot .crit { stroke: var(--accent); stroke-dasharray: 4 3; }
+.tr-plot .crit-t { fill: var(--accent); }
+.tr-plot .emp { stroke: #111; stroke-width: 2; }
+.tr-plot .box { fill: #fff; stroke: var(--primary); stroke-width: 1.5; }
+.tr-plot .md { stroke: var(--accent); stroke-width: 2.5; }
+.tr-plot .wh { stroke: var(--primary); stroke-width: 1.5; }
+.tr-plot .bar { fill: #c9b3bd; }
+.tr-plot .bar.hl { fill: var(--primary); }
+.dist-table { max-height: 420px; overflow: auto; border: 1px solid var(--line); border-radius: var(--radius); margin: .5rem 0 1rem; }
+.dist-table .data-table { margin: 0; display: table; font-size: .82rem; }
+.dist-table thead th { position: sticky; top: 0; background: #fff; }
+
 /* ---------- Responsiv ---------- */
 @media (max-width: 1100px) {
   .layout { grid-template-columns: 220px minmax(0, 1fr); }
@@ -355,6 +402,10 @@ pre.r-output {
   main { padding: 0 16px 2rem; }
   .layout { grid-template-columns: minmax(0, 1fr); gap: 1.2rem; }
   .sidebar { position: static; }
+  .trainer-layout { grid-template-columns: minmax(0, 1fr); }
+  .trainer-layout .sidebar { max-height: none; overflow: visible; }
+  .tr-select-wrap { display: block; }
+  #tr-list { display: none; }
   .brand img { width: 130px; }
   .brand span { display: none; }
   .login-wrap h1 { font-size: 2.3rem; }

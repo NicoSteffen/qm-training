@@ -92,17 +92,23 @@ export function renderCompetencyCenter(root, { mod, tasks, comps, onPractice }) 
         <div class="bar comp-bar"><span class="lvl-bg-${s.level.id}" style="width:${s.score ?? 0}%"></span></div>
         <div class="comp-meta small muted">
           <span>${s.score === null ? 'noch nicht bearbeitet' : `Sicherheit ${s.score} %`}</span>
-          <span>${s.slotsDone} von ${s.slots} Aufgaben bearbeitet${s.rounds ? ` · ${s.firstTry} von ${s.rounds} Runden auf Anhieb` : ''}</span>
+          <span>${s.slotsDone} von ${s.slots} Aufgaben bearbeitet${s.rounds ? ` · ${s.firstTry} von ${s.rounds} auf Anhieb` : ''}</span>
+          <span class="practice-count" title="Freiwillige Übungsaufgaben nach dem Lösen">🏋 ${s.practice} Übungsaufgabe${s.practice === 1 ? '' : 'n'}</span>
           <span>Einheit ${unitsTxt}</span>
         </div>
         <button type="button" class="link small" data-practice="${c.id}">Diesen Bereich üben →</button>
       </li>`;
     }).join('');
 
+    const tot = [...comps.values()].reduce((a, s) => ({ rounds: a.rounds + s.rounds, practice: a.practice + s.practice }), { rounds: 0, practice: 0 });
     root.innerHTML = `
       <div class="unit-head">
         <h2>Kompetenzcenter</h2>
         <p>Wie sicher sind Sie in den Themen von ${esc(mod.title)}? Nur für Sie sichtbar.</p>
+      </div>
+      <div class="counter-row">
+        <div class="counter"><span class="counter-num">${tot.rounds}</span><span>bearbeitete Aufgaben insgesamt</span></div>
+        <div class="counter accent"><span class="counter-num">${tot.practice}</span><span>davon freiwillige Übungsaufgaben</span></div>
       </div>
       <div class="chip-row" role="group" aria-label="Vorlesung hervorheben">
         <button type="button" class="chip${highlight ? '' : ' on'}" data-unit="">Alle Einheiten</button>

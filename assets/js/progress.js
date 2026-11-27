@@ -116,7 +116,8 @@ export function levelFor(score, enoughData) {
 }
 
 /**
- * @returns Map competencyId -> { score (0–100|null), slots, slotsDone, rounds, firstTry, level }
+ * @returns Map competencyId -> { score (0–100|null), slots, slotsDone, rounds, firstTry, practice, level }
+ * rounds = alle abgeschlossenen Aufgaben (Runden), practice = davon freiwillige Übungsaufgaben nach dem Lösen.
  */
 export function computeCompetencies(competencies, tasks, progress) {
   const out = new Map();
@@ -127,12 +128,16 @@ export function computeCompetencies(competencies, tasks, progress) {
     let slotsDone = 0;
     let rounds = 0;
     let firstTry = 0;
+    let practice = 0; // freiwillige Übungsaufgaben: Runden, nachdem der Slot schon gelöst war
     for (const t of slots) {
       const st = progress.taskState.get(t.id);
       const finished = [...st.rounds.values()].filter((r) => r.solved || r.revealed).sort((a, b) => a.round - b.round);
       if (!finished.length) continue;
       slotsDone += 1;
+      let solvedBefore = false;
       finished.forEach((r, i) => {
+        if (solvedBefore) practice += 1;
+        if (r.solved) solvedBefore = true;
         const w = i === finished.length - 1 ? 1 : 0.5;
         wSum += w;
         pSum += w * ROUND_POINTS(r);
@@ -142,7 +147,7 @@ export function computeCompetencies(competencies, tasks, progress) {
     }
     const score = wSum ? Math.round((pSum / wSum) * 100) : null;
     const enough = slots.length > 0 && slotsDone >= Math.min(3, slots.length);
-    out.set(c.id, { score, slots: slots.length, slotsDone, rounds, firstTry, level: levelFor(score, enough) });
+    out.set(c.id, { score, slots: slots.length, slotsDone, rounds, firstTry, practice, level: levelFor(score, enough) });
   }
   return out;
 }

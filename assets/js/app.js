@@ -203,8 +203,10 @@ function celebrate(before) {
     showDialog(
       `Herzlichen Glückwunsch – 100 % in ${mod.short}!`,
       `<p>Sie haben alle ${progress.total} Aufgaben gelöst.</p>
-       <p>Mit <strong>„Neue Aufgaben generieren“</strong> erhalten Sie in allen Einheiten neue Varianten.
-       Ihr Fortschritt bleibt bei 100 %; die neuen Runden fließen in Ihr Kompetenzprofil ein.</p>`,
+       <p>Damit haben Sie alles erledigt – <strong>für Ihren Fortschritt sind keine weiteren Aufgaben nötig.</strong></p>
+       <p>Wenn Sie möchten, können Sie mit <strong>„Neue Aufgaben generieren“</strong> freiwillig weiterüben: Sie erhalten in allen
+       Einheiten neue Varianten. Diese Übungsaufgaben zählen nicht für den Fortschritt (er bleibt bei 100 %),
+       fließen aber in Ihr Kompetenzcenter ein.</p>`,
       () => startPractice(mod.units.map((x) => x.n)),
     );
     return;
@@ -213,9 +215,9 @@ function celebrate(before) {
     const first = before.unitPct < 100;
     showDialog(
       first ? `Herzlichen Glückwunsch – Einheit ${u} zu 100 % gelöst!` : `Übungsrunde in Einheit ${u} geschafft!`,
-      `<p>${first ? `Sie haben alle ${unitAfter.total} Aufgaben dieser Einheit gelöst.` : 'Sie haben alle neuen Varianten dieser Einheit gelöst.'}</p>
-       <p>Möchten Sie mit <strong>neuen Aufgaben</strong> weiterüben? Sie erhalten zu jedem Thema eine neue Variante.
-       Das verbessert Ihr Kompetenzprofil; der Fortschritt bleibt bei 100 %.</p>`,
+      `<p>${first ? `Sie haben alle ${unitAfter.total} Aufgaben dieser Einheit gelöst – <strong>für den Fortschritt in dieser Einheit ist nichts mehr nötig.</strong>` : 'Sie haben alle neuen Übungsaufgaben dieser Einheit gelöst.'}</p>
+       <p>Möchten Sie freiwillig weiterüben? Mit <strong>„Neue Aufgaben generieren“</strong> erhalten Sie zu jedem Thema eine neue Variante.
+       Diese Übungsaufgaben zählen <strong>nicht</strong> für den Fortschritt (er bleibt bei 100 %), fließen aber in Ihr Kompetenzcenter ein.</p>`,
       () => startPractice([u]),
     );
   }
@@ -271,7 +273,7 @@ async function renderTaskView() {
       <p>${list.length} Aufgaben · <span id="unit-solved">${progress.perUnit[u.n].solved}</span> gelöst</p>
     </div>
     <div class="unit-banner" id="unit-banner" hidden>
-      <span>Alle Aufgaben dieser Einheit gelöst. Weiterüben mit neuen Varianten?</span>
+      <span>Alle Aufgaben dieser Einheit gelöst. Freiwillig weiterüben? (zählt nur fürs Kompetenzcenter)</span>
       <button type="button" class="secondary" id="practice-unit">Neue Aufgaben generieren</button>
     </div>
     <div class="task-nav" role="navigation" aria-label="Aufgaben dieser Einheit">

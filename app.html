@@ -10,13 +10,18 @@
   <header class="site-header">
     <div>
       <a class="title" href="app.html" id="module-title">QM-Training</a>
+      <nav class="view-nav" aria-label="Bereiche">
+        <a href="#aufgaben" data-view="aufgaben">Aufgaben</a>
+        <a href="#kompetenzen" data-view="kompetenzen">Kompetenzcenter</a>
+        <a href="trainer.html">Statistiktrainer</a>
+      </nav>
       <div class="header-actions">
         <span id="who"></span>
         <button type="button" class="link" id="reset-btn" hidden>Fortschritt zurücksetzen</button>
         <button type="button" class="link" id="logout-btn">Abmelden</button>
       </div>
     </div>
-    <div class="brand"><strong>Charlotte Fresenius</strong>Hochschule · Psychologische Methodenlehre</div>
+    <div class="brand"><img src="assets/img/logo-cfh.png" alt="Charlotte Fresenius Hochschule – University of Psychology" width="1215" height="373"><span>Psychologische Methodenlehre</span></div>
   </header>
 
   <main>
@@ -34,6 +39,16 @@
       <aside class="panel" id="panel" aria-label="Ihr Fortschritt"></aside>
     </div>
   </main>
+
+  <dialog id="dlg" class="dialog" aria-labelledby="dlg-title">
+    <div class="dialog-icon" aria-hidden="true">🎉</div>
+    <h2 id="dlg-title"></h2>
+    <div id="dlg-body"></div>
+    <div class="actions">
+      <button type="button" id="dlg-new">Neue Aufgaben generieren</button>
+      <button type="button" class="secondary" id="dlg-close">Schließen</button>
+    </div>
+  </dialog>
 
   <script type="module" src="assets/js/app.js"></script>
 </body>

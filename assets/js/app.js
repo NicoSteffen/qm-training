@@ -1,25 +1,34 @@
-// Studierendenansicht: Einheiten, Aufgaben, Fortschrittspanel.
+// Studierendenansicht: Einheiten, Aufgaben, Fortschrittspanel, Kompetenzcenter.
 
 import { session, backendFor, TEST_CODE } from './backend.js';
 import { loadModule, loadAllTasks } from './catalog.js';
-import { variantFor } from './rng.js';
-import { computeProgress } from './progress.js';
+import { variantFor, poolIndex } from './rng.js';
+import { computeProgress, computeCompetencies } from './progress.js';
 import { renderTask } from './tasks.js';
+import { renderCompetencyCenter, competencySummaryHtml } from './competence.js';
 
 const sess = session.get();
 if (!sess || !sess.module) location.replace('index.html');
 
 const $ = (id) => document.getElementById(id);
+const store = {
+  get(key, fallback) { try { const v = localStorage.getItem(key); return v ? JSON.parse(v) : fallback; } catch { return fallback; } },
+  set(key, v) { try { localStorage.setItem(key, JSON.stringify(v)); } catch { /* egal */ } },
+};
 const lastKey = `qmt_last_${sess.code}_${sess.module}`;
-const readLast = () => { try { return JSON.parse(localStorage.getItem(lastKey)); } catch { return null; } };
-const writeLast = (v) => { try { localStorage.setItem(lastKey, JSON.stringify(v)); } catch { /* egal */ } };
+// Übungsrunden nach 100 %: nur UI-Zustand dieses Browsers ({ task_id: Mindestrunde }).
+// Die Versuche selbst (inkl. Runde) liegen im Backend.
+const practiceKey = `qmt_practice_${sess.code}_${sess.module}`;
 
 const be = backendFor(sess);
 let mod;
 let tasks = [];
 let attempts = [];
+let practice = store.get(practiceKey, {});
 let progress;
+let comps;
 let current = { unit: null, index: 0 };
+let view = 'aufgaben';
 
 const unitTasks = (n) => tasks.filter((t) => t.unit === n);
 
@@ -27,7 +36,6 @@ async function init() {
   mod = await loadModule(sess.module);
   tasks = await loadAllTasks(sess.module);
   attempts = await be.getAttempts();
-  progress = computeProgress(tasks, attempts);
 
   document.title = `QM-Training · ${mod.short}`;
   $('module-title').textContent = `QM-Training · ${mod.title}`;
@@ -40,26 +48,49 @@ async function init() {
       if (!confirm('Gesamten Testfortschritt in diesem Browser löschen?')) return;
       await be.reset();
       attempts = [];
+      practice = {};
+      store.set(practiceKey, practice);
       refresh(true);
     });
   }
   $('logout-btn').addEventListener('click', () => { session.clear(); location.href = 'index.html'; });
+  $('dlg-close').addEventListener('click', () => $('dlg').close());
 
-  const last = readLast();
+  const last = store.get(lastKey, null);
   const firstUnit = mod.units.find((u) => u.file)?.n;
   if (last && unitTasks(last.unit).length) {
     current = { unit: last.unit, index: Math.max(0, unitTasks(last.unit).findIndex((t) => t.id === last.taskId)) };
   } else {
     current = { unit: firstUnit, index: 0 };
   }
+  window.addEventListener('hashchange', () => { readView(); refresh(true); });
+  readView();
   refresh(true);
 }
 
-function refresh(rerenderTask = false) {
-  progress = computeProgress(tasks, attempts);
+function readView() {
+  view = location.hash === '#kompetenzen' ? 'kompetenzen' : 'aufgaben';
+  document.querySelectorAll('.view-nav a[data-view]').forEach((a) => {
+    if (a.dataset.view === view) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current');
+  });
+}
+
+function setView(v) {
+  if (v === view) return;
+  history.replaceState(null, '', v === 'kompetenzen' ? '#kompetenzen' : '#aufgaben');
+  readView();
+}
+
+function recompute() {
+  progress = computeProgress(tasks, attempts, practice);
+  comps = computeCompetencies(mod.competencies || [], tasks, progress);
+}
+
+function refresh(rerender = false) {
+  recompute();
   renderSidebar();
   renderPanel();
-  if (rerenderTask) renderContent();
+  if (rerender) renderContent();
   else renderTaskNav();
 }
 
@@ -73,14 +104,14 @@ function renderSidebar() {
     const b = document.createElement('button');
     b.type = 'button';
     b.disabled = !has;
-    if (u.n === current.unit) { b.classList.add('active'); b.setAttribute('aria-current', 'true'); }
+    if (view === 'aufgaben' && u.n === current.unit) { b.classList.add('active'); b.setAttribute('aria-current', 'true'); }
     const name = document.createElement('span');
     name.textContent = `${u.n}. ${u.title}`;
     const pct = document.createElement('span');
     pct.className = 'pct';
     pct.textContent = has ? `${progress.perUnit[u.n]?.pct ?? 0} %` : 'folgt';
     b.append(name, pct);
-    b.addEventListener('click', () => { current = { unit: u.n, index: 0 }; refresh(true); });
+    b.addEventListener('click', () => { current = { unit: u.n, index: 0 }; setView('aufgaben'); refresh(true); });
     li.appendChild(b);
     ul.appendChild(li);
   }
@@ -94,6 +125,7 @@ function renderPanel() {
     return `<li><div class="row"><span>Einheit ${u.n}</span><span>${s.solved}/${s.total} · ${s.pct} %</span></div>
       <div class="bar"><span style="width:${s.pct}%"></span></div></li>`;
   }).join('');
+  const allDone = p.total && p.solved === p.total;
 
   $('panel').innerHTML = `
     <div class="panel-sec">
@@ -113,20 +145,80 @@ function renderPanel() {
     <div class="panel-sec">
       <h3>Je Einheit</h3>
       <ul class="unit-progress">${unitRows}</ul>
-      <button type="button" class="secondary" id="next-open" ${p.solved === p.total ? 'disabled' : ''}>Nächste offene Aufgabe</button>
-      ${p.total && p.solved === p.total ? '<p class="feedback ok small">Alle Aufgaben gelöst – sehr gut!</p>' : ''}
+      ${allDone
+        ? '<p class="feedback ok small">Alle Aufgaben gelöst – sehr gut!</p><button type="button" class="secondary" id="practice-all">Neue Aufgaben generieren</button>'
+        : '<button type="button" class="secondary" id="next-open">Nächste offene Aufgabe</button>'}
+    </div>
+    <div class="panel-sec">
+      <h3>Kompetenzen</h3>
+      ${competencySummaryHtml(mod.competencies || [], comps)}
+      <a href="#kompetenzen" class="small">Zum Kompetenzcenter →</a>
     </div>`;
-  $('next-open').addEventListener('click', goNextOpen);
+  $('next-open')?.addEventListener('click', goNextOpen);
+  $('practice-all')?.addEventListener('click', () => startPractice(mod.units.map((u) => u.n)));
 }
 
 function goNextOpen() {
   const ordered = tasks.slice().sort((a, b) => a.unit - b.unit);
   const startAt = ordered.findIndex((t) => t.id === unitTasks(current.unit)[current.index]?.id);
   const rotated = ordered.slice(startAt + 1).concat(ordered.slice(0, startAt + 1));
-  const t = rotated.find((x) => !progress.taskState.get(x.id).solved);
+  const t = rotated.find((x) => !progress.taskState.get(x.id).roundSolved);
   if (!t) return;
   current = { unit: t.unit, index: unitTasks(t.unit).findIndex((x) => x.id === t.id) };
+  setView('aufgaben');
   refresh(true);
+}
+
+/** Übungsrunde: für alle bereits gelösten Slots der Einheiten eine neue Variante */
+function startPractice(unitNs) {
+  for (const t of tasks.filter((x) => unitNs.includes(x.unit))) {
+    const st = progress.taskState.get(t.id);
+    practice[t.id] = st.roundSolved ? st.round + 1 : st.round;
+  }
+  store.set(practiceKey, practice);
+  if ($('dlg').open) $('dlg').close();
+  const first = unitNs.find((n) => unitTasks(n).length);
+  if (!unitNs.includes(current.unit)) current = { unit: first, index: 0 };
+  else current.index = 0;
+  setView('aufgaben');
+  refresh(true);
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+function showDialog(title, body, onNew) {
+  $('dlg-title').textContent = title;
+  $('dlg-body').innerHTML = body;
+  const btn = $('dlg-new');
+  const fresh = btn.cloneNode(true);
+  btn.replaceWith(fresh);
+  fresh.addEventListener('click', onNew);
+  $('dlg').showModal();
+}
+
+/** Nach jedem richtigen Versuch: 100 %-Meldungen */
+function celebrate(before) {
+  const u = current.unit;
+  const unitAfter = progress.perUnit[u];
+  if (before.solved < progress.total && progress.solved === progress.total) {
+    showDialog(
+      `Herzlichen Glückwunsch – 100 % in ${mod.short}!`,
+      `<p>Sie haben alle ${progress.total} Aufgaben gelöst.</p>
+       <p>Mit <strong>„Neue Aufgaben generieren“</strong> erhalten Sie in allen Einheiten neue Varianten.
+       Ihr Fortschritt bleibt bei 100 %; die neuen Runden fließen in Ihr Kompetenzprofil ein.</p>`,
+      () => startPractice(mod.units.map((x) => x.n)),
+    );
+    return;
+  }
+  if (!before.unitRoundComplete && unitAfter.roundComplete) {
+    const first = before.unitPct < 100;
+    showDialog(
+      first ? `Herzlichen Glückwunsch – Einheit ${u} zu 100 % gelöst!` : `Übungsrunde in Einheit ${u} geschafft!`,
+      `<p>${first ? `Sie haben alle ${unitAfter.total} Aufgaben dieser Einheit gelöst.` : 'Sie haben alle neuen Varianten dieser Einheit gelöst.'}</p>
+       <p>Möchten Sie mit <strong>neuen Aufgaben</strong> weiterüben? Sie erhalten zu jedem Thema eine neue Variante.
+       Das verbessert Ihr Kompetenzprofil; der Fortschritt bleibt bei 100 %.</p>`,
+      () => startPractice([u]),
+    );
+  }
 }
 
 /* ------------------------------------------------------------------ */
@@ -138,24 +230,49 @@ function renderTaskNav() {
   nav.querySelectorAll('button').forEach((b, i) => {
     const t = unitTasks(current.unit)[i];
     const st = progress.taskState.get(t.id);
-    b.classList.toggle('done', st.solved);
-    b.classList.toggle('tried', !st.solved && st.attempted);
+    b.classList.toggle('done', st.roundSolved);
+    b.classList.toggle('tried', !st.roundSolved && (st.tries > 0 || (st.solved && st.round > 0)));
     b.classList.toggle('current', i === current.index);
-    b.setAttribute('aria-label', `Aufgabe ${i + 1}${st.solved ? ', gelöst' : ''}`);
+    b.setAttribute('aria-label', `Aufgabe ${i + 1}${st.roundSolved ? ', gelöst' : ''}`);
   });
+  const banner = $('unit-banner');
+  if (banner) banner.hidden = !progress.perUnit[current.unit].roundComplete;
 }
 
-async function renderContent() {
+function renderContent() {
+  if (view === 'kompetenzen') {
+    renderCompetencyCenter($('content'), {
+      mod, tasks, comps, progress,
+      onPractice: (compId) => {
+        const list = tasks.filter((t) => t.competency === compId);
+        const t = list.find((x) => !progress.taskState.get(x.id).roundSolved) || list[0];
+        if (!t) return;
+        current = { unit: t.unit, index: unitTasks(t.unit).findIndex((x) => x.id === t.id) };
+        setView('aufgaben');
+        refresh(true);
+        window.scrollTo({ top: 0 });
+      },
+    });
+    return;
+  }
+  renderTaskView();
+}
+
+async function renderTaskView() {
   const content = $('content');
   const u = mod.units.find((x) => x.n === current.unit);
   const list = unitTasks(current.unit);
   const task = list[current.index];
-  writeLast({ unit: current.unit, taskId: task.id });
+  store.set(lastKey, { unit: current.unit, taskId: task.id });
 
   content.innerHTML = `
     <div class="unit-head">
       <h2>Einheit ${u.n}: ${u.title}</h2>
       <p>${list.length} Aufgaben · <span id="unit-solved">${progress.perUnit[u.n].solved}</span> gelöst</p>
+    </div>
+    <div class="unit-banner" id="unit-banner" hidden>
+      <span>Alle Aufgaben dieser Einheit gelöst. Weiterüben mit neuen Varianten?</span>
+      <button type="button" class="secondary" id="practice-unit">Neue Aufgaben generieren</button>
     </div>
     <div class="task-nav" role="navigation" aria-label="Aufgaben dieser Einheit">
       ${list.map((_, i) => `<button type="button" data-i="${i}">${i + 1}</button>`).join('')}
@@ -170,20 +287,33 @@ async function renderContent() {
   });
   $('prev').addEventListener('click', () => { current.index -= 1; refresh(true); });
   $('next').addEventListener('click', () => { current.index += 1; refresh(true); });
+  $('practice-unit').addEventListener('click', () => startPractice([current.unit]));
   renderTaskNav();
 
-  const variant = variantFor(sess.code, task.id);
   const st = progress.taskState.get(task.id);
+  const round = st.round;
+  const variant = variantFor(sess.code, task.id, round);
   try {
     await renderTask($('task-root'), task, {
       index: current.index,
       variant,
-      state: { solved: st.solved, tries: st.tries },
+      round,
+      poolIndex: (size) => poolIndex(sess.code, task.id, round, size),
+      state: { solved: st.roundSolved, tries: st.tries },
       submit: async (correct) => {
-        const saved = await be.saveAttempt({ task_id: task.id, variant, correct });
+        const pu = progress.perUnit[current.unit];
+        const before = { solved: progress.solved, unitPct: pu.pct, unitRoundComplete: pu.roundComplete };
+        const saved = await be.saveAttempt({ task_id: task.id, variant, round, correct });
+        attempts.push(saved);
+        refresh(false);
+        if (correct) celebrate(before);
+      },
+      reveal: async () => {
+        const saved = await be.saveAttempt({ task_id: task.id, variant, round, correct: false, revealed: true });
         attempts.push(saved);
         refresh(false);
       },
+      onNewRound: () => { refresh(true); },
       onNext: () => {
         if (current.index < list.length - 1) { current.index += 1; refresh(true); } else goNextOpen();
         window.scrollTo({ top: 0, behavior: 'smooth' });

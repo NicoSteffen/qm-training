@@ -1,0 +1,54 @@
+# QM-Training – Projektanweisungen für Claude
+
+## Ziel
+Interaktive Übungsplattform (HTML/JS) für die Module Quantitative Methoden I und II
+(Bachelor Psychologie, Charlotte Fresenius Hochschule München, Lehrstuhl Psychologische Methodenlehre).
+Ersetzt die bisherigen learnr/exams2learnr-Übungen (liegen unter `legacy/`).
+
+## Weitere Dokumente (vor jeder Arbeit lesen)
+- `docs/konzept.md`: Gesamtkonzept, Panel, Dozentenseite, interaktive Module, Vorgehen.
+- `docs/fehlerliste.md`: Fehler, Prüfliste, Dubletten und Lücken der Altaufgaben.
+- `materials/`: Vorlesungsfolien QM I/II (Markdown für Inhalte, einzelne PDFs als Design-Referenz).
+
+## Sprache und Stil
+- Gesamte Oberfläche und alle Aufgaben auf Deutsch.
+- Aufgaben beziehen sich auf psychologische Fragestellungen (klinisch, Diagnostik, Therapie, Kognition …).
+- Begriffe, Formeln und Notation exakt wie in den Vorlesungsfolien (`materials/`).
+  Bei Abweichungen zwischen Lehrbuchstandard und Folien: nachfragen, nicht selbst entscheiden.
+- Design orientiert sich an den Folien des Lehrstuhls.
+
+## Architektur
+- Frontend: statisch, GitHub Pages (öffentliches Repo). Keine Geheimnisse im Repo.
+- Backend: Cloudflare Worker (`worker/`) + Cloudflare D1.
+  - Tabelle `codes`: gültige Codes + Modul (QM1/QM2). Codes nur in D1, nie im Repo.
+  - Tabelle `attempts`: code, task_id, variant, correct, attempt_no, timestamp.
+- Code `test`: kein Schreiben ins Backend, Fortschritt nur im localStorage.
+- Dozentenseite (`admin/`): geschützter Endpunkt liefert ausschließlich Code + Fortschritt in %.
+  Keine Fehler, keine Einzelantworten, keine Analysen – das erzwingt das Backend, nicht nur die UI.
+- Entschlüsselungsdatei (Code ↔ Person) existiert nur intern beim Lehrstuhl, niemals im Projekt.
+
+## Festgelegte Entscheidungen
+- Ein Code pro Modul (QM1 und QM2 getrennt). Code-Format kurz, aber nicht erratbar (Details offen).
+- Alle Einheiten sofort freigeschaltet.
+- Aufgabe gilt als abgeschlossen, sobald sie richtig gelöst wurde (beliebig viele Versuche).
+  Quote „auf Anhieb richtig“ ist nur für Studierende sichtbar.
+- Studierende sehen: Fortschritt in % (gesamt/Einheit), Kompetenzprofil nach Themen,
+  Übungsbedarf, Wiederholung falscher Aufgaben, Weitermachen an der letzten Stelle.
+- Rechen- und Output-Aufgaben unterscheiden sich pro Person (Variante deterministisch aus Code + Aufgaben-ID).
+- Datenschutz wird vor dem Live-Gang geklärt; trotzdem von Anfang an datensparsam bauen
+  (keine Namen, keine IP-Speicherung, EU-Standort für D1, Löschbarkeit pro Semester).
+
+## Aufgaben
+- Aufgaben als Daten (JSON/YAML) mit stabiler `task_id`; Änderungen am Inhalt dürfen IDs nicht ändern.
+- Aufgabentypen: Single/Multiple Choice, numerisch (mit Toleranz), Output-Interpretation,
+  interaktive Module (Regler, Drag, Simulation).
+- Interaktive Module: Nur das Normalverteilungs-Modul (μ/σ-Regler, Standardnormalverteilung einstellen) ist freigegeben. Alle anderen Vorschläge aus `docs/konzept.md` erst mit Nico im Chat besprechen, nicht eigenmächtig bauen.
+- Jede Antwortoption hat eine eigene Erklärung, die den Aussagetext wiederholt.
+- Bekannte Fehler der Altaufgaben: siehe `docs/fehlerliste.md`. Nicht ungeprüft übernehmen.
+
+## Arbeitsweise
+- Iterativ: erst Prototyp (Login, eine Einheit, 3–4 Aufgabentypen, Fortschrittspanel, Dozentenseite), dann ausbauen.
+- Vor Änderungen an Inhalten, die Definitionssache sein könnten: Folien prüfen oder nachfragen.
+- Commits klein und beschreibend.
+- Varianten: JavaScript für interaktive und einfache Rechenaufgaben; in R vorab erzeugte Variantenpools
+  (JSON) für Aufgaben mit echten R-Outputs (Details in `docs/konzept.md`, Abschnitt 3).

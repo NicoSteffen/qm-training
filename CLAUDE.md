@@ -51,6 +51,8 @@ Ersetzt die bisherigen learnr/exams2learnr-Übungen (liegen unter `legacy/`).
 - Jeder Slot braucht einen Themenpool, der groß genug für neue Varianten ist: Generator, R-Pool (≥ 200)
   oder 3–6 gleichwertige `items` bei Verständnisfragen. Jede Aufgabe hat ein `competency`.
 - Muss von Hand ausgezählt werden (Urliste/Häufigkeitstabelle), gilt N ≤ 20.
+- Rechenaufgaben immer über die Generatoren in `assets/js/trainer/tasks.js` (`calc`), damit Trainer und Übungen
+  identisch rechnen. Rundung: Endergebnis 2 Nachkommastellen; exakter und gerundeter Rechenweg zählen beide.
 - Aufgabentypen: Single/Multiple Choice, numerisch (mit Toleranz), Output-Interpretation,
   interaktive Module (Regler, Drag, Simulation).
 - Interaktive Module: Nur das Normalverteilungs-Modul (μ/σ-Regler, Standardnormalverteilung einstellen) ist freigegeben. Alle anderen Vorschläge aus `docs/konzept.md` erst mit Nico im Chat besprechen, nicht eigenmächtig bauen.

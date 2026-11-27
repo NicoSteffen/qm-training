@@ -57,3 +57,29 @@ Alle 48 Aufgabentypen der Shiny-App übernommen; Rechenwege und Rundungsregeln w
   `mvrnorm` mit Standardabweichungen als Varianzen (konnte im Original fehlschlagen), Modalwert immer eindeutig.
 - Unabhängiger t-Test: p-Wert mit df = n₁ + n₂ − 2 (Original: Welch-df; t-Wert bei gleich großen Gruppen identisch).
 - Offen: Formeln/Notation mit den aktuellen Folien abgleichen (z. B. „Levene-Test“ als F-Test der Varianzen, Quartilsregel).
+
+## Stand 27.11.2026 (2): Abgleich Trainer ↔ Folien, QM I vollständig angelegt
+
+**Einheitliche Berechnung:** Rechenaufgaben der Einheiten nutzen jetzt dieselben Generatoren wie der Statistiktrainer
+(`numeric` mit `calc`). Rundungsregel laut Folie „Prüfung: Hinweise zu Rechenaufgaben“: Endergebnis auf 2 Nachkommastellen,
+Zwischenergebnisse exakt **oder** auf 2 Nachkommastellen gerundet – beide Ergebnisse werden akzeptiert. Kritische Werte wie in der Tabelle.
+
+**Trainer an Folien angepasst:**
+- Bonferroni wie Einheit 7: α<sub>adj</sub> = 1 − (1 − α)<sup>1/k</sup> (vorher α/k). *Hinweis:* Fachlich ist das die Šidák-Formel; α/k ist die übliche Bonferroni-Formel. Bitte bei Gelegenheit in den Folien prüfen.
+- F-Test: größere Varianz im Zähler, F<sub>krit</sub>(1 − α/2); Bezeichnung „F-Test (Levene-Test)“ wie in Einheit 8.
+- χ²: Notation f<sub>e</sub>; φ über (a·d − b·c)/√… (Einheit 10); Cramérs Index CI mit R = min(k; l); neu ŵ² = χ²/N.
+- η² und ω² über f<sub>s</sub>² bzw. f² (QM II, Einheit 2) – Ergebnis identisch, Rechenweg wie in den Folien.
+- Quartilabstand q<sub>A</sub>, Spannweite R = x<sub>n</sub> − x<sub>1</sub>; Kovarianz/Korrelation wie Einheit 9.
+- Neu: z-Test (Gauß-Test), Welch-Test (df abrunden), Cohen's d aus t, Mittelwert aus Häufigkeitstabelle, gemeinsamer Mittelwert,
+  Laplace/Komplement, Binomial E/Var, Wahrscheinlichkeit bei NV, Standardfehler, χ²-Freiheitsgrade, R².
+- Endergebnisse einheitlich mit 2 Nachkommastellen (vorher teils 3).
+- FDR (Benjamini-Hochberg) steht in den QM-II-Folien nur als R-Option, ohne Formel – im Trainer unverändert.
+
+**QM I, Einheiten 2–12 neu angelegt** (106 Slots insgesamt): je Einheit Verständnisfragen nach den Folien (mehrere Items pro Slot)
+und Rechenaufgaben mit psychologischen Kontexten. Altaufgaben VO2–VO11 wurden nicht 1:1 übernommen; Inhalte stammen aus den aktuellen Folien.
+Hypothesen (ehem. `VO1_MC_Hypothesen1–4`) jetzt in Einheit 7 (`qm1.e07.hypothese_kriterien`, Mehrfachauswahl der verletzten Kriterien wie in den Folien).
+
+**Hinweise zu Folieninhalten (bewusst nicht als Aufgabe umgesetzt):**
+- p-Wert wird in Einheit 7 als „Wahrscheinlichkeit für den Fehler erster Art“ beschrieben (Fehlerliste B1) – dazu keine Aufgabe, bis geklärt.
+
+**Interaktive Module:** Entwürfe A–E unter `labor.html` (nicht in den Aufgaben, zählt nirgends) – Entscheidung durch das Team.

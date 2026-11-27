@@ -21,7 +21,8 @@ python3 -m http.server 8000
 ```
 
 Dann im Browser öffnen: <http://localhost:8000>, Dozentenseite unter <http://localhost:8000/admin/>,
-Statistiktrainer (ohne Anmeldung) unter <http://localhost:8000/trainer.html>.
+Statistiktrainer (ohne Anmeldung) unter <http://localhost:8000/trainer.html>,
+Entwürfe interaktiver Module unter <http://localhost:8000/labor.html>.
 
 ### Zugänge im Prototyp
 
@@ -52,11 +53,12 @@ assets/js/
   progress.js         Fortschritt, Runden, Kompetenzberechnung
   competence.js       Kompetenzcenter (Netzdiagramm, Liste)
   app.js              Seitensteuerung, 100 %-Dialog, Übungsrunden
-  trainer/            Statistiktrainer (stats, math = MathML, plots, tables, tasks, app)
+  trainer/            Statistiktrainer (stats, math = MathML, plots, tables, tasks, app);
+                      tasks.js ist zugleich die Quelle aller Rechenaufgaben (numeric + calc)
+  labor.js            Entwürfe interaktiver Module (labor.html)
 data/
   catalog.json        Module, Einheiten, Kompetenzbereiche
-  qm1/einheit01.json  Aufgaben QM I, Einheit 1 (stabile task_id, ggf. mehrere items)
-  qm1/einheit05.json  Normalverteilungs-Modul
+  qm1/einheit01–12.json  Aufgaben QM I (stabile task_id; items = Themenpool; calc = Rechengenerator)
   qm1/pools/*.json    in R erzeugte Variantenpools (echte R-Outputs, 200 Varianten)
 tools/generate_pools.R  erzeugt die Pools neu: Rscript tools/generate_pools.R
 ```
@@ -91,4 +93,5 @@ Gespeichert wird je Versuch nur: `task_id`, `variant`, `round`, `correct`, `reve
 - Schriften (Cabin, Noto Sans) selbst hosten – kein Google-Fonts-CDN.
 - Änderungen gegenüber den Altaufgaben: `docs/prototyp-aenderungen.md`.
 - Statistiktrainer: Formeln und Rundungsregeln 1:1 aus der Shiny-App übernommen – noch mit den Folien abgleichen.
-- Weitere Items für Verständnisfragen schreiben (Ziel 3–6 je Slot; Einheit 1 hat bisher 1–3).
+- Weitere Items für Verständnisfragen schreiben (Ziel 3–6 je Slot; derzeit 1–5).
+- QM II anlegen (Katalog, Kompetenzbereiche, z. B. ANOVA über mehrere Einheiten).

@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>QM-Training</title>
+  <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <div>
+      <a class="title" href="app.html" id="module-title">QM-Training</a>
+      <div class="header-actions">
+        <span id="who"></span>
+        <button type="button" class="link" id="reset-btn" hidden>Fortschritt zurücksetzen</button>
+        <button type="button" class="link" id="logout-btn">Abmelden</button>
+      </div>
+    </div>
+    <div class="brand"><strong>Charlotte Fresenius</strong>Hochschule · Psychologische Methodenlehre</div>
+  </header>
+
+  <main>
+    <hr class="rule" style="margin-top:0">
+    <div class="layout">
+      <nav class="sidebar" aria-label="Einheiten">
+        <h3>Einheiten</h3>
+        <ul class="unit-list" id="unit-list"></ul>
+      </nav>
+
+      <section id="content" aria-live="polite">
+        <p class="muted">Lade Aufgaben …</p>
+      </section>
+
+      <aside class="panel" id="panel" aria-label="Ihr Fortschritt"></aside>
+    </div>
+  </main>
+
+  <script type="module" src="assets/js/app.js"></script>
+</body>
+</html>

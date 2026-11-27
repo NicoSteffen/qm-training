@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>QM-Training – Anmeldung</title>
+  <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <span></span>
+    <div class="brand"><strong>Charlotte Fresenius</strong>Hochschule · Psychologische Methodenlehre</div>
+  </header>
+
+  <main>
+    <div class="login-wrap">
+      <h1>QM-Training</h1>
+      <hr class="rule">
+      <h2>Übungsaufgaben Quantitative Methoden I und II</h2>
+
+      <p>Wenn Sie Studierende:r der Charlotte Fresenius Hochschule sind und im Modul Quantitative Methoden I bzw. II
+        einen Code erhalten haben, melden Sie sich bitte mit Ihrem Code an. Wenn Sie nur testen möchten oder nicht an
+        der CFH studieren, können Sie mit dem Code <code>test</code> üben.</p>
+
+      <form class="login-form" id="login-form" autocomplete="off">
+        <input type="text" id="code" name="code" placeholder="Ihr Code" aria-label="Ihr Code" required>
+        <button type="submit" id="login-btn">Anmelden</button>
+      </form>
+      <p id="login-msg" class="error-text" role="alert"></p>
+
+      <div id="module-select" hidden>
+        <p><strong>Testzugang:</strong> Welches Modul möchten Sie üben? Ihr Fortschritt wird nur in diesem Browser gespeichert.</p>
+        <div class="module-choice" id="module-buttons"></div>
+      </div>
+
+      <p class="notice mock small">Prototyp: Das Backend ist noch simuliert. Demo-Codes: <code>demo1</code>, <code>demo2</code>, <code>demo3</code> (QM I).
+        Daten bleiben in diesem Browser.</p>
+    </div>
+  </main>
+
+  <script type="module">
+    import { login, session } from './assets/js/backend.js';
+    import { loadCatalog } from './assets/js/catalog.js';
+
+    const form = document.getElementById('login-form');
+    const msg = document.getElementById('login-msg');
+    const btn = document.getElementById('login-btn');
+
+    if (session.get()) location.replace('app.html');
+
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      msg.textContent = '';
+      btn.disabled = true;
+      try {
+        const res = await login(document.getElementById('code').value);
+        if (!res.ok) {
+          msg.textContent = res.reason === 'leer'
+            ? 'Bitte geben Sie einen Code ein.'
+            : 'Dieser Code ist nicht bekannt. Bitte prüfen Sie die Schreibweise.';
+          return;
+        }
+        if (res.isTest) return showModuleChoice();
+        session.set({ code: res.code, module: res.module });
+        location.href = 'app.html';
+      } finally {
+        btn.disabled = false;
+      }
+    });
+
+    async function showModuleChoice() {
+      const cat = await loadCatalog();
+      const box = document.getElementById('module-buttons');
+      box.innerHTML = '';
+      for (const [id, mod] of Object.entries(cat.modules)) {
+        const b = document.createElement('button');
+        b.type = 'button';
+        b.className = 'secondary';
+        b.textContent = mod.title + (mod.available ? '' : ' (folgt)');
+        b.disabled = !mod.available;
+        b.addEventListener('click', () => {
+          session.set({ code: 'test', module: id });
+          location.href = 'app.html';
+        });
+        box.appendChild(b);
+      }
+      document.getElementById('module-select').hidden = false;
+    }
+  </script>
+</body>
+</html>

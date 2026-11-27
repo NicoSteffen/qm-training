@@ -1,0 +1,29 @@
+{
+  "modules": {
+    "QM1": {
+      "title": "Quantitative Methoden I",
+      "short": "QM I",
+      "available": true,
+      "units": [
+        { "n": 1,  "title": "Grundlagen der Datenanalyse", "file": "qm1/einheit01.json" },
+        { "n": 2,  "title": "Skalenniveaus und statistische Kennwerte", "file": null },
+        { "n": 3,  "title": "Statistische Kennwerte (2)", "file": null },
+        { "n": 4,  "title": "Visualisierung", "file": null },
+        { "n": 5,  "title": "Stichprobe, Grundgesamtheit – Wahrscheinlichkeitstheorie und Verteilungen", "file": "qm1/einheit05.json" },
+        { "n": 6,  "title": "Schätzungen und Stichprobenfehler", "file": null },
+        { "n": 7,  "title": "Hypothesen und Hypothesentests", "file": null },
+        { "n": 8,  "title": "t-Test", "file": null },
+        { "n": 9,  "title": "Korrelation", "file": null },
+        { "n": 10, "title": "Verfahren für Nominaldaten – χ²-Test", "file": null },
+        { "n": 11, "title": "Effektstärke und Power", "file": null },
+        { "n": 12, "title": "Übungsaufgaben Schritt-für-Schritt", "file": null }
+      ]
+    },
+    "QM2": {
+      "title": "Quantitative Methoden II",
+      "short": "QM II",
+      "available": false,
+      "units": []
+    }
+  }
+}

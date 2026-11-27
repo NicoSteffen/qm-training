@@ -1,0 +1,178 @@
+// Backend-Schicht.
+//
+// - Code `test`  -> LocalBackend: Fortschritt nur im localStorage dieses Browsers,
+//                   keinerlei Schreibzugriffe aufs Backend.
+// - andere Codes -> MockServer: simuliert vorerst den späteren Cloudflare Worker + D1
+//                   (Tabellen `codes` und `attempts`) im localStorage.
+//                   Später durch einen WorkerBackend mit fetch() ersetzen; die
+//                   Schnittstelle (login / getAttempts / saveAttempt / adminProgress)
+//                   bleibt gleich.
+//
+// Datensparsam: gespeichert werden nur code, task_id, variant, correct, attempt_no, timestamp.
+
+import { loadAllTasks } from './catalog.js';
+
+export const TEST_CODE = 'test';
+
+export function normalizeCode(raw) {
+  return String(raw || '').trim().toLowerCase();
+}
+
+function readJson(storage, key, fallback) {
+  try {
+    const v = storage.getItem(key);
+    return v ? JSON.parse(v) : fallback;
+  } catch {
+    return fallback;
+  }
+}
+function writeJson(storage, key, value) {
+  try { storage.setItem(key, JSON.stringify(value)); } catch { /* z. B. privater Modus */ }
+}
+
+const delay = (ms) => new Promise((r) => setTimeout(r, ms));
+
+/* ------------------------------------------------------------------ */
+/* Sitzung (nur Tab-lokal)                                             */
+/* ------------------------------------------------------------------ */
+export const session = {
+  get() { return readJson(sessionStorage, 'qmt_session', null); },
+  set(s) { writeJson(sessionStorage, 'qmt_session', s); },
+  clear() { try { sessionStorage.removeItem('qmt_session'); } catch { /* egal */ } },
+};
+
+/* ------------------------------------------------------------------ */
+/* Code `test`: nur localStorage                                       */
+/* ------------------------------------------------------------------ */
+class LocalBackend {
+  key(module) { return `qmt_test_attempts_${module}`; }
+  async getAttempts(_code, module) { return readJson(localStorage, this.key(module), []); }
+  async saveAttempt(_code, module, attempt) {
+    const list = readJson(localStorage, this.key(module), []);
+    list.push(attempt);
+    writeJson(localStorage, this.key(module), list);
+    return attempt;
+  }
+  async reset(module) { try { localStorage.removeItem(this.key(module)); } catch { /* egal */ } }
+}
+
+/* ------------------------------------------------------------------ */
+/* Mock des späteren Workers (nur für den Prototyp)                    */
+/* ------------------------------------------------------------------ */
+const MOCK_KEY = 'qmt_mock_db';
+
+// Nur Platzhalter-Codes für den Prototyp. Echte Codes liegen später
+// ausschließlich in D1 und niemals im Repository.
+const MOCK_SEED_CODES = [
+  { code: 'demo1', module: 'QM1' },
+  { code: 'demo2', module: 'QM1' },
+  { code: 'demo3', module: 'QM1' },
+];
+
+class MockServer {
+  db() {
+    const db = readJson(localStorage, MOCK_KEY, null);
+    if (db) return db;
+    const fresh = { codes: MOCK_SEED_CODES, attempts: [] };
+    writeJson(localStorage, MOCK_KEY, fresh);
+    return fresh;
+  }
+  save(db) { writeJson(localStorage, MOCK_KEY, db); }
+
+  /** POST /login  -> { module } | Fehler */
+  async login(code) {
+    await delay(120);
+    const entry = this.db().codes.find((c) => c.code === code);
+    if (!entry) return { ok: false };
+    return { ok: true, module: entry.module };
+  }
+
+  /** GET /attempts?code=…  (nur eigene Versuche) */
+  async getAttempts(code, module) {
+    await delay(60);
+    return this.db().attempts
+      .filter((a) => a.code === code && a.module === module)
+      .map(({ code: _c, module: _m, ...rest }) => rest);
+  }
+
+  /** POST /attempts */
+  async saveAttempt(code, module, attempt) {
+    await delay(60);
+    const db = this.db();
+    const entry = db.codes.find((c) => c.code === code && c.module === module);
+    if (!entry) throw new Error('Ungültiger Code');
+    // attempt_no wird serverseitig bestimmt, nicht dem Client geglaubt
+    const prior = db.attempts.filter((a) => a.code === code && a.task_id === attempt.task_id).length;
+    const row = {
+      code,
+      module,
+      task_id: attempt.task_id,
+      variant: attempt.variant,
+      correct: !!attempt.correct,
+      attempt_no: prior + 1,
+      timestamp: new Date().toISOString(),
+    };
+    db.attempts.push(row);
+    this.save(db);
+    const { code: _c, module: _m, ...rest } = row;
+    return rest;
+  }
+
+  /**
+   * GET /admin/progress (geschützt)
+   * Liefert ausschließlich { code, progress } – keine Einzelantworten, keine Fehler,
+   * keine Zeitstempel. Diese Beschränkung gehört später in den Worker, nicht in die UI.
+   */
+  async adminProgress(token) {
+    await delay(150);
+    if (!token) throw new Error('Nicht autorisiert');
+    const db = this.db();
+    const totals = {};
+    for (const m of new Set(db.codes.map((c) => c.module))) {
+      try { totals[m] = (await loadAllTasks(m)).map((t) => t.id); } catch { totals[m] = []; }
+    }
+    return db.codes.map(({ code, module }) => {
+      const ids = new Set(totals[module] || []);
+      const solved = new Set(
+        db.attempts.filter((a) => a.code === code && a.correct && ids.has(a.task_id)).map((a) => a.task_id),
+      );
+      const progress = ids.size ? Math.round((solved.size / ids.size) * 100) : 0;
+      return { code, progress };
+    });
+  }
+
+  async resetAll() { try { localStorage.removeItem(MOCK_KEY); } catch { /* egal */ } }
+}
+
+const local = new LocalBackend();
+export const mockServer = new MockServer();
+
+/** Anmeldung: `test` braucht kein Backend */
+export async function login(rawCode) {
+  const code = normalizeCode(rawCode);
+  if (!code) return { ok: false, reason: 'leer' };
+  if (code === TEST_CODE) return { ok: true, code, module: null, isTest: true };
+  const res = await mockServer.login(code);
+  return res.ok ? { ok: true, code, module: res.module, isTest: false } : { ok: false, reason: 'unbekannt' };
+}
+
+/** Backend für die aktuelle Sitzung */
+export function backendFor(sess) {
+  const isTest = sess.code === TEST_CODE;
+  const impl = isTest ? local : mockServer;
+  return {
+    isTest,
+    getAttempts: () => impl.getAttempts(sess.code, sess.module),
+    async saveAttempt(attempt) {
+      if (isTest) {
+        const prior = (await local.getAttempts(sess.code, sess.module))
+          .filter((a) => a.task_id === attempt.task_id).length;
+        return local.saveAttempt(sess.code, sess.module, {
+          ...attempt, attempt_no: prior + 1, timestamp: new Date().toISOString(),
+        });
+      }
+      return mockServer.saveAttempt(sess.code, sess.module, attempt);
+    },
+    reset: isTest ? () => local.reset(sess.module) : null,
+  };
+}

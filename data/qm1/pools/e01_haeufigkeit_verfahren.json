@@ -19,7 +19,7 @@
         "Systemisch": 33.33
       },
       "mode": "Verhaltenstherapie",
-      "output": "> table(verfahren)\nverfahren\n      Psychoanalyse  Verhaltenstherapie Tiefenpsychologisch          Systemisch \n                  2                  18                  10                  15 \n> round(prop.table(table(verfahren)) * 100, 2)\nverfahren\n      Psychoanalyse  Verhaltenstherapie Tiefenpsychologisch          Systemisch \n               4.44               40.00               22.22               33.33 "
+      "output": "> table(verfahren)\nverfahren\n      Psychoanalyse  Verhaltenstherapie Tiefenpsychologisch \n                  2                  18                  10 \n         Systemisch \n                 15 \n> round(prop.table(table(verfahren)) * 100, 2)\nverfahren\n      Psychoanalyse  Verhaltenstherapie Tiefenpsychologisch \n               4.44               40.00               22.22 \n         Systemisch \n              33.33 "
     },
     {
       "N": 30,
@@ -37,7 +37,7 @@
         "Systemisch": 20
       },
       "mode": "Tiefenpsychologisch",
-      "output": "> table(verfahren)\nverfahren\n      Psychoanalyse  Verhaltenstherapie Tiefenpsychologisch          Systemisch \n                  3                   8                  13                   6 \n> round(prop.table(table(verfahren)) * 100, 2)\nverfahren\n      Psychoanalyse  Verhaltenstherapie Tiefenpsychologisch          Systemisch \n              10.00               26.67               43.33               20.00 "
+      "output": "> table(verfahren)\nverfahren\n      Psychoanalyse  Verhaltenstherapie Tiefenpsychologisch \n                  3                   8                  13 \n         Systemisch \n                  6 \n> round(prop.table(table(verfahren)) * 100, 2)\nverfahren\n      Psychoanalyse  Verhaltenstherapie Tiefenpsychologisch \n              10.00               26.67               43.33 \n         Systemisch \n              20.00 "
     },
     {
       "N": 34,
@@ -55,7 +55,7 @@
         "Systemisch": 5.88
       },
       "mode": "Verhaltenstherapie",
-      "output": "> table(verfahren)\nverfahren\n      Psychoanalyse  Verhaltenstherapie Tiefenpsychologisch          Systemisch \n                 10                  12                  10                   2 \n> round(prop.table(table(verfahren)) * 100, 2)\nverfahren\n      Psychoanalyse  Verhaltenstherapie Tiefenpsychologisch          Systemisch \n              29.41               35.29               29.41                5.88 "
+      "output": "> table(verfahren)\nverfahren\n      Psychoanalyse  Verhaltenstherapie Tiefenpsychologisch \n                 10                  12                  10 \n         Systemisch \n                  2 \n> round(prop.table(table(verfahren)) * 100, 2)\nverfahren\n      Psychoanalyse  Verhaltenstherapie Tiefenpsychologisch \n              29.41               35.29               29.41 \n         Systemisch \n               5.88 "
     },
     {
       "N": 51,
@@ -73,7 +73,7 @@
         "Systemisch": 25.49
       },
       "mode": "Verhaltenstherapie",
-      "output": "> table(verfahren)\nverfahren\n      Psychoanalyse  Verhaltenstherapie Tiefenpsychologisch          Systemisch \n                 14                  15                   9                  13 \n> round(prop.table(table(verfahren)) * 100, 2)\nverfahren\n      Psychoanalyse  Verhaltenstherapie Tiefenpsychologisch          Systemisch \n              27.45               29.41               17.65               25.49 "
+      "output": "> table(verfahren)\nverfahren\n      Psychoanalyse  Verhaltenstherapie Tiefenpsychologisch \n                 14                  15                   9 \n         Systemisch \n                 13 \n> round(prop.table(table(verfahren)) * 100, 2)\nverfahren\n      Psychoanalyse  Verhaltenstherapie Tiefenpsychologisch \n              27.45               29.41               17.65 \n         Systemisch \n              25.49 "
     },
     {
       "N": 34,
@@ -91,7 +91,7 @@
         "Systemisch": 5.88
       },
       "mode": "Psychoanalyse",
-      "output": "> table(verfahren)\nverfahren\n      Psychoanalyse  Verhaltenstherapie Tiefenpsychologisch          Systemisch \n                 14                  13                   5                   2 \n> round(prop.table(table(verfahren)) * 100, 2)\nverfahren\n      Psychoanalyse  Verhaltenstherapie Tiefenpsychologisch          Systemisch \n              41.18               38.24               14.71                5.88 "
+      "output": "> table(verfahren)\nverfahren\n      Psychoanalyse  Verhaltenstherapie Tiefenpsychologisch \n                 14                  13                   5 \n         Systemisch \n                  2 \n> round(prop.table(table(verfahren)) * 100, 2)\nverfahren\n      Psychoanalyse  Verhaltenstherapie Tiefenpsychologisch \n              41.18               38.24               14.71 \n         Systemisch \n               5.88 "
     },
     {
       "N": 57,
@@ -109,7 +109,7 @@
         "Systemisch": 54.39
       },
       "mode": "Systemisch",
-      "output": "> table(verfahren)\nverfahren\n      Psychoanalyse  Verhaltenstherapie Tiefenpsychologisch          Systemisch \n                  5                   2                  19                  31 \n> round(prop.table(table(verfahren)) * 100, 2)\nverfahren\n      Psychoanalyse  Verhaltenstherapie Tiefenpsychologisch          Systemisch \n               8.77                3.51               33.33               54.39 "
+      "output": "> table(verfahren)\nverfahren\n      Psychoanalyse  Verhaltenstherapie Tiefenpsychologisch \n                  5                   2                  19 \n         Systemisch \n                 31 \n> round(prop.table(table(verfahren)) * 100, 2)\nverfahren\n      Psychoanalyse  Verhaltenstherapie Tiefenpsychologisch \n               8.77                3.51               33.33 \n         Systemisch \n              54.39 "
     },
     {
       "N": 57,
@@ -127,7 +127,7 @@
         "Systemisch": 10.53
       },
       "mode": "Tiefenpsychologisch",
-      "output": "> table(verfahren)\nverfahren\n      Psychoanalyse  Verhaltenstherapie Tiefenpsychologisch          Systemisch \n                 13                  14                  24                   6 \n> round(prop.table(table(verfahren)) * 100, 2)\nverfahren\n      Psychoanalyse  Verhaltenstherapie Tiefenpsychologisch          Systemisch \n              22.81               24.56               42.11               10.53 "
+      "output": "> table(verfahren)\nverfahren\n      Psychoanalyse  Verhaltenstherapie Tiefenpsychologisch \n                 13                  14                  24 \n         Systemisch \n                  6 \n> round(prop.table(table(verfahren)) * 100, 2)\nverfahren\n      Psychoanalyse  Verhaltenstherapie Tiefenpsychologisch \n              22.81               24.56               42.11 \n         Systemisch \n              10.53 "
     },
     {
       "N": 47,
@@ -145,7 +145,7 @@
         "Systemisch": 10.64
       },
       "mode": "Verhaltenstherapie",
-      "output": "> table(verfahren)\nverfahren\n      Psychoanalyse  Verhaltenstherapie Tiefenpsychologisch          Systemisch \n                  2                  23                  17                   5 \n> round(prop.table(table(verfahren)) * 100, 2)\nverfahren\n      Psychoanalyse  Verhaltenstherapie Tiefenpsychologisch          Systemisch \n               4.26               48.94               36.17               10.64 "
+      "output": "> table(verfahren)\nverfahren\n      Psychoanalyse  Verhaltenstherapie Tiefenpsychologisch \n                  2                  23                  17 \n         Systemisch \n                  5 \n> round(prop.table(table(verfahren)) * 100, 2)\nverfahren\n      Psychoanalyse  Verhaltenstherapie Tiefenpsychologisch \n               4.26               48.94               36.17 \n         Systemisch \n              10.64 "
     },
     {
       "N": 42,
@@ -163,7 +163,7 @@
         "Systemisch": 16.67
       },
       "mode": "Tiefenpsychologisch",
-      "output": "> table(verfahren)\nverfahren\n      Psychoanalyse  Verhaltenstherapie Tiefenpsychologisch          Systemisch \n                  3                  10                  22                   7 \n> round(prop.table(table(verfahren)) * 100, 2)\nverfahren\n      Psychoanalyse  Verhaltenstherapie Tiefenpsychologisch          Systemisch \n               7.14               23.81               52.38               16.67 "
+      "output": "> table(verfahren)\nverfahren\n      Psychoanalyse  Verhaltenstherapie Tiefenpsychologisch \n                  3                  10                  22 \n         Systemisch \n                  7 \n> round(prop.table(table(verfahren)) * 100, 2)\nverfahren\n      Psychoanalyse  Verhaltenstherapie Tiefenpsychologisch \n               7.14               23.81               52.38 \n         Systemisch \n              16.67 "
     },
     {
       "N": 60,
@@ -181,7 +181,7 @@
         "Systemisch": 55
       },
       "mode": "Systemisch",
-      "output": "> table(verfahren)\nverfahren\n      Psychoanalyse  Verhaltenstherapie Tiefenpsychologisch          Systemisch \n                  3                  12                  12                  33 \n> round(prop.table(table(verfahren)) * 100, 2)\nverfahren\n      Psychoanalyse  Verhaltenstherapie Tiefenpsychologisch          Systemisch \n                  5                  20                  20                  55 "
+      "output": "> table(verfahren)\nverfahren\n      Psychoanalyse  Verhaltenstherapie Tiefenpsychologisch \n                  3                  12                  12 \n         Systemisch \n                 33 \n> round(prop.table(table(verfahren)) * 100, 2)\nverfahren\n      Psychoanalyse  Verhaltenstherapie Tiefenpsychologisch \n                  5                  20                  20 \n         Systemisch \n                 55 "
     },
     {
       "N": 52,
@@ -199,7 +199,7 @@
         "Systemisch": 25
       },
       "mode": "Psychoanalyse",
-      "output": "> table(verfahren)\nverfahren\n      Psychoanalyse  Verhaltenstherapie Tiefenpsychologisch          Systemisch \n                 26                   7                   6                  13 \n> round(prop.table(table(verfahren)) * 100, 2)\nverfahren\n      Psychoanalyse  Verhaltenstherapie Tiefenpsychologisch          Systemisch \n              50.00               13.46               11.54               25.00 "
+      "output": "> table(verfahren)\nverfahren\n      Psychoanalyse  Verhaltenstherapie Tiefenpsychologisch \n                 26                   7                   6 \n         Systemisch \n                 13 \n> round(prop.table(table(verfahren)) * 100, 2)\nverfahren\n      Psychoanalyse  Verhaltenstherapie Tiefenpsychologisch \n              50.00               13.46               11.54 \n         Systemisch \n              25.00 "
     },
     {
       "N": 41,
@@ -217,7 +217,7 @@
         "Systemisch": 46.34
       },
       "mode": "Systemisch",
-      "output": "> table(verfahren)\nverfahren\n      Psychoanalyse  Verhaltenstherapie Tiefenpsychologisch          Systemisch \n                  8                   4                  10                  19 \n> round(prop.table(table(verfahren)) * 100, 2)\nverfahren\n      Psychoanalyse  Verhaltenstherapie Tiefenpsychologisch          Systemisch \n              19.51                9.76               24.39               46.34 "
+      "output": "> table(verfahren)\nverfahren\n      Psychoanalyse  Verhaltenstherapie Tiefenpsychologisch \n                  8                   4                  10 \n         Systemisch \n                 19 \n> round(prop.table(table(verfahren)) * 100, 2)\nverfahren\n      Psychoanalyse  Verhaltenstherapie Tiefenpsychologisch \n              19.51                9.76               24.39 \n         Systemisch \n              46.34 "
     },
     {
       "N": 36,
@@ -235,7 +235,7 @@
         "Systemisch": 55.56
       },
       "mode": "Systemisch",
-      "output": "> table(verfahren)\nverfahren\n      Psychoanalyse  Verhaltenstherapie Tiefenpsychologisch          Systemisch \n                  4                   6                   6                  20 \n> round(prop.table(table(verfahren)) * 100, 2)\nverfahren\n      Psychoanalyse  Verhaltenstherapie Tiefenpsychologisch          Systemisch \n              11.11               16.67               16.67               55.56 "
+      "output": "> table(verfahren)\nverfahren\n      Psychoanalyse  Verhaltenstherapie Tiefenpsychologisch \n                  4                   6                   6 \n         Systemisch \n                 20 \n> round(prop.table(table(verfahren)) * 100, 2)\nverfahren\n      Psychoanalyse  Verhaltenstherapie Tiefenpsychologisch \n              11.11               16.67               16.67 \n         Systemisch \n              55.56 "
     },
     {
       "N": 57,
@@ -253,7 +253,7 @@
         "Systemisch": 42.11
       },
       "mode": "Systemisch",
-      "output": "> table(verfahren)\nverfahren\n      Psychoanalyse  Verhaltenstherapie Tiefenpsychologisch          Systemisch \n                  7                  10                  16                  24 \n> round(prop.table(table(verfahren)) * 100, 2)\nverfahren\n      Psychoanalyse  Verhaltenstherapie Tiefenpsychologisch          Systemisch \n              12.28               17.54               28.07               42.11 "
+      "output": "> table(verfahren)\nverfahren\n      Psychoanalyse  Verhaltenstherapie Tiefenpsychologisch \n                  7                  10                  16 \n         Systemisch \n                 24 \n> round(prop.table(table(verfahren)) * 100, 2)\nverfahren\n      Psychoanalyse  Verhaltenstherapie Tiefenpsychologisch \n              12.28               17.54               28.07 \n         Systemisch \n              42.11 "
     },
     {
       "N": 49,
@@ -271,7 +271,7 @@
         "Systemisch": 30.61
       },
       "mode": "Systemisch",
-      "output": "> table(verfahren)\nverfahren\n      Psychoanalyse  Verhaltenstherapie Tiefenpsychologisch          Systemisch \n                  9                  14                  11                  15 \n> round(prop.table(table(verfahren)) * 100, 2)\nverfahren\n      Psychoanalyse  Verhaltenstherapie Tiefenpsychologisch          Systemisch \n              18.37               28.57               22.45               30.61 "
+      "output": "> table(verfahren)\nverfahren\n      Psychoanalyse  Verhaltenstherapie Tiefenpsychologisch \n                  9                  14                  11 \n         Systemisch \n                 15 \n> round(prop.table(table(verfahren)) * 100, 2)\nverfahren\n      Psychoanalyse  Verhaltenstherapie Tiefenpsychologisch \n              18.37               28.57               22.45 \n         Systemisch \n              30.61 "
     },
     {
       "N": 58,
@@ -289,7 +289,7 @@
         "Systemisch": 36.21
       },
       "mode": "Systemisch",
-      "output": "> table(verfahren)\nverfahren\n      Psychoanalyse  Verhaltenstherapie Tiefenpsychologisch          Systemisch \n                 12                  14                  11                  21 \n> round(prop.table(table(verfahren)) * 100, 2)\nverfahren\n      Psychoanalyse  Verhaltenstherapie Tiefenpsychologisch          Systemisch \n              20.69               24.14               18.97               36.21 "
+      "output": "> table(verfahren)\nverfahren\n      Psychoanalyse  Verhaltenstherapie Tiefenpsychologisch \n                 12                  14                  11 \n         Systemisch \n                 21 \n> round(prop.table(table(verfahren)) * 100, 2)\nverfahren\n      Psychoanalyse  Verhaltenstherapie Tiefenpsychologisch \n              20.69               24.14               18.97 \n         Systemisch \n              36.21 "
     },
     {
       "N": 25,
@@ -307,7 +307,7 @@
         "Systemisch": 4
       },
       "mode": "Verhaltenstherapie",
-      "output": "> table(verfahren)\nverfahren\n      Psychoanalyse  Verhaltenstherapie Tiefenpsychologisch          Systemisch \n                  2                  16                   6                   1 \n> round(prop.table(table(verfahren)) * 100, 2)\nverfahren\n      Psychoanalyse  Verhaltenstherapie Tiefenpsychologisch          Systemisch \n                  8                  64                  24                   4 "
+      "output": "> table(verfahren)\nverfahren\n      Psychoanalyse  Verhaltenstherapie Tiefenpsychologisch \n                  2                  16                   6 \n         Systemisch \n                  1 \n> round(prop.table(table(verfahren)) * 100, 2)\nverfahren\n      Psychoanalyse  Verhaltenstherapie Tiefenpsychologisch \n                  8                  64                  24 \n         Systemisch \n                  4 "
     },
     {
       "N": 36,
@@ -325,7 +325,7 @@
         "Systemisch": 33.33
       },
       "mode": "Psychoanalyse",
-      "output": "> table(verfahren)\nverfahren\n      Psychoanalyse  Verhaltenstherapie Tiefenpsychologisch          Systemisch \n                 14                   9                   1                  12 \n> round(prop.table(table(verfahren)) * 100, 2)\nverfahren\n      Psychoanalyse  Verhaltenstherapie Tiefenpsychologisch          Systemisch \n              38.89               25.00                2.78               33.33 "
+      "output": "> table(verfahren)\nverfahren\n      Psychoanalyse  Verhaltenstherapie Tiefenpsychologisch \n                 14                   9                   1 \n         Systemisch \n                 12 \n> round(prop.table(table(verfahren)) * 100, 2)\nverfahren\n      Psychoanalyse  Verhaltenstherapie Tiefenpsychologisch \n              38.89               25.00                2.78 \n         Systemisch \n              33.33 "
     },
     {
       "N": 25,
@@ -343,7 +343,7 @@
         "Systemisch": 8
       },
       "mode": "Verhaltenstherapie",
-      "output": "> table(verfahren)\nverfahren\n      Psychoanalyse  Verhaltenstherapie Tiefenpsychologisch          Systemisch \n                  6                  12                   5                   2 \n> round(prop.table(table(verfahren)) * 100, 2)\nverfahren\n      Psychoanalyse  Verhaltenstherapie Tiefenpsychologisch          Systemisch \n                 24                  48                  20                   8 "
+      "output": "> table(verfahren)\nverfahren\n      Psychoanalyse  Verhaltenstherapie Tiefenpsychologisch \n                  6                  12                   5 \n         Systemisch \n                  2 \n> round(prop.table(table(verfahren)) * 100, 2)\nverfahren\n      Psychoanalyse  Verhaltenstherapie Tiefenpsychologisch \n                 24                  48                  20 \n         Systemisch \n                  8 "
     },
     {
       "N": 53,
@@ -361,7 +361,7 @@
         "Systemisch": 15.09
       },
       "mode": "Verhaltenstherapie",
-      "output": "> table(verfahren)\nverfahren\n      Psychoanalyse  Verhaltenstherapie Tiefenpsychologisch          Systemisch \n                 15                  22                   8                   8 \n> round(prop.table(table(verfahren)) * 100, 2)\nverfahren\n      Psychoanalyse  Verhaltenstherapie Tiefenpsychologisch          Systemisch \n              28.30               41.51               15.09               15.09 "
+      "output": "> table(verfahren)\nverfahren\n      Psychoanalyse  Verhaltenstherapie Tiefenpsychologisch \n                 15                  22                   8 \n         Systemisch \n                  8 \n> round(prop.table(table(verfahren)) * 100, 2)\nverfahren\n      Psychoanalyse  Verhaltenstherapie Tiefenpsychologisch \n              28.30               41.51               15.09 \n         Systemisch \n              15.09 "
     },
     {
       "N": 38,
@@ -379,7 +379,7 @@
         "Systemisch": 65.79
       },
       "mode": "Systemisch",
-      "output": "> table(verfahren)\nverfahren\n      Psychoanalyse  Verhaltenstherapie Tiefenpsychologisch          Systemisch \n                  1                   7                   5                  25 \n> round(prop.table(table(verfahren)) * 100, 2)\nverfahren\n      Psychoanalyse  Verhaltenstherapie Tiefenpsychologisch          Systemisch \n               2.63               18.42               13.16               65.79 "
+      "output": "> table(verfahren)\nverfahren\n      Psychoanalyse  Verhaltenstherapie Tiefenpsychologisch \n                  1                   7                   5 \n         Systemisch \n                 25 \n> round(prop.table(table(verfahren)) * 100, 2)\nverfahren\n      Psychoanalyse  Verhaltenstherapie Tiefenpsychologisch \n               2.63               18.42               13.16 \n         Systemisch \n              65.79 "
     },
     {
       "N": 54,
@@ -397,7 +397,7 @@
         "Systemisch": 7.41
       },
       "mode": "Verhaltenstherapie",
-      "output": "> table(verfahren)\nverfahren\n      Psychoanalyse  Verhaltenstherapie Tiefenpsychologisch          Systemisch \n                 17                  22                  11                   4 \n> round(prop.table(table(verfahren)) * 100, 2)\nverfahren\n      Psychoanalyse  Verhaltenstherapie Tiefenpsychologisch          Systemisch \n              31.48               40.74               20.37                7.41 "
+      "output": "> table(verfahren)\nverfahren\n      Psychoanalyse  Verhaltenstherapie Tiefenpsychologisch \n                 17                  22                  11 \n         Systemisch \n                  4 \n> round(prop.table(table(verfahren)) * 100, 2)\nverfahren\n      Psychoanalyse  Verhaltenstherapie Tiefenpsychologisch \n              31.48               40.74               20.37 \n         Systemisch \n               7.41 "
     },
     {
       "N": 57,
@@ -415,7 +415,7 @@
         "Systemisch": 29.82
       },
       "mode": "Verhaltenstherapie",
-      "output": "> table(verfahren)\nverfahren\n      Psychoanalyse  Verhaltenstherapie Tiefenpsychologisch          Systemisch \n                  4                  26                  10                  17 \n> round(prop.table(table(verfahren)) * 100, 2)\nverfahren\n      Psychoanalyse  Verhaltenstherapie Tiefenpsychologisch          Systemisch \n               7.02               45.61               17.54               29.82 "
+      "output": "> table(verfahren)\nverfahren\n      Psychoanalyse  Verhaltenstherapie Tiefenpsychologisch \n                  4                  26                  10 \n         Systemisch \n                 17 \n> round(prop.table(table(verfahren)) * 100, 2)\nverfahren\n      Psychoanalyse  Verhaltenstherapie Tiefenpsychologisch \n               7.02               45.61               17.54 \n         Systemisch \n              29.82 "
     },
     {
       "N": 50,
@@ -433,7 +433,7 @@
         "Systemisch": 14
       },
       "mode": "Verhaltenstherapie",
-      "output": "> table(verfahren)\nverfahren\n      Psychoanalyse  Verhaltenstherapie Tiefenpsychologisch          Systemisch \n                 14                  15                  14                   7 \n> round(prop.table(table(verfahren)) * 100, 2)\nverfahren\n      Psychoanalyse  Verhaltenstherapie Tiefenpsychologisch          Systemisch \n                 28                  30                  28                  14 "
+      "output": "> table(verfahren)\nverfahren\n      Psychoanalyse  Verhaltenstherapie Tiefenpsychologisch \n                 14                  15                  14 \n         Systemisch \n                  7 \n> round(prop.table(table(verfahren)) * 100, 2)\nverfahren\n      Psychoanalyse  Verhaltenstherapie Tiefenpsychologisch \n                 28                  30                  28 \n         Systemisch \n                 14 "
     },
     {
       "N": 39,
@@ -451,7 +451,7 @@
         "Systemisch": 30.77
       },
       "mode": "Psychoanalyse",
-      "output": "> table(verfahren)\nverfahren\n      Psychoanalyse  Verhaltenstherapie Tiefenpsychologisch          Systemisch \n                 14                   6                   7                  12 \n> round(prop.table(table(verfahren)) * 100, 2)\nverfahren\n      Psychoanalyse  Verhaltenstherapie Tiefenpsychologisch          Systemisch \n              35.90               15.38               17.95               30.77 "
+      "output": "> table(verfahren)\nverfahren\n      Psychoanalyse  Verhaltenstherapie Tiefenpsychologisch \n                 14                   6                   7 \n         Systemisch \n                 12 \n> round(prop.table(table(verfahren)) * 100, 2)\nverfahren\n      Psychoanalyse  Verhaltenstherapie Tiefenpsychologisch \n              35.90               15.38               17.95 \n         Systemisch \n              30.77 "
     },
     {
       "N": 26,
@@ -469,7 +469,7 @@
         "Systemisch": 15.38
       },
       "mode": "Verhaltenstherapie",
-      "output": "> table(verfahren)\nverfahren\n      Psychoanalyse  Verhaltenstherapie Tiefenpsychologisch          Systemisch \n                  6                   9                   7                   4 \n> round(prop.table(table(verfahren)) * 100, 2)\nverfahren\n      Psychoanalyse  Verhaltenstherapie Tiefenpsychologisch          Systemisch \n              23.08               34.62               26.92               15.38 "
+      "output": "> table(verfahren)\nverfahren\n      Psychoanalyse  Verhaltenstherapie Tiefenpsychologisch \n                  6                   9                   7 \n         Systemisch \n                  4 \n> round(prop.table(table(verfahren)) * 100, 2)\nverfahren\n      Psychoanalyse  Verhaltenstherapie Tiefenpsychologisch \n              23.08               34.62               26.92 \n         Systemisch \n              15.38 "
     },
     {
       "N": 34,
@@ -487,7 +487,7 @@
         "Systemisch": 35.29
       },
       "mode": "Tiefenpsychologisch",
-      "output": "> table(verfahren)\nverfahren\n      Psychoanalyse  Verhaltenstherapie Tiefenpsychologisch          Systemisch \n                  1                   4                  17                  12 \n> round(prop.table(table(verfahren)) * 100, 2)\nverfahren\n      Psychoanalyse  Verhaltenstherapie Tiefenpsychologisch          Systemisch \n               2.94               11.76               50.00               35.29 "
+      "output": "> table(verfahren)\nverfahren\n      Psychoanalyse  Verhaltenstherapie Tiefenpsychologisch \n                  1                   4                  17 \n         Systemisch \n                 12 \n> round(prop.table(table(verfahren)) * 100, 2)\nverfahren\n      Psychoanalyse  Verhaltenstherapie Tiefenpsychologisch \n               2.94               11.76               50.00 \n         Systemisch \n              35.29 "
     },
     {
       "N": 57,
@@ -505,7 +505,7 @@
         "Systemisch": 29.82
       },
       "mode": "Psychoanalyse",
-      "output": "> table(verfahren)\nverfahren\n      Psychoanalyse  Verhaltenstherapie Tiefenpsychologisch          Systemisch \n                 21                   9                  10                  17 \n> round(prop.table(table(verfahren)) * 100, 2)\nverfahren\n      Psychoanalyse  Verhaltenstherapie Tiefenpsychologisch          Systemisch \n              36.84               15.79               17.54               29.82 "
+      "output": "> table(verfahren)\nverfahren\n      Psychoanalyse  Verhaltenstherapie Tiefenpsychologisch \n                 21                   9                  10 \n         Systemisch \n                 17 \n> round(prop.table(table(verfahren)) * 100, 2)\nverfahren\n      Psychoanalyse  Verhaltenstherapie Tiefenpsychologisch \n              36.84               15.79               17.54 \n         Systemisch \n              29.82 "
     },
     {
       "N": 39,
@@ -523,7 +523,7 @@
         "Systemisch": 17.95
       },
       "mode": "Psychoanalyse",
-      "output": "> table(verfahren)\nverfahren\n      Psychoanalyse  Verhaltenstherapie Tiefenpsychologisch          Systemisch \n                 21                   3                   8                   7 \n> round(prop.table(table(verfahren)) * 100, 2)\nverfahren\n      Psychoanalyse  Verhaltenstherapie Tiefenpsychologisch          Systemisch \n              53.85                7.69               20.51               17.95 "
+      "output": "> table(verfahren)\nverfahren\n      Psychoanalyse  Verhaltenstherapie Tiefenpsychologisch \n                 21                   3                   8 \n         Systemisch \n                  7 \n> round(prop.table(table(verfahren)) * 100, 2)\nverfahren\n      Psychoanalyse  Verhaltenstherapie Tiefenpsychologisch \n              53.85                7.69               20.51 \n         Systemisch \n              17.95 "
     },
     {
       "N": 41,
@@ -541,7 +541,7 @@
         "Systemisch": 46.34
       },
       "mode": "Systemisch",
-      "output": "> table(verfahren)\nverfahren\n      Psychoanalyse  Verhaltenstherapie Tiefenpsychologisch          Systemisch \n                 12                   4                   6                  19 \n> round(prop.table(table(verfahren)) * 100, 2)\nverfahren\n      Psychoanalyse  Verhaltenstherapie Tiefenpsychologisch          Systemisch \n              29.27                9.76               14.63               46.34 "
+      "output": "> table(verfahren)\nverfahren\n      Psychoanalyse  Verhaltenstherapie Tiefenpsychologisch \n                 12                   4                   6 \n         Systemisch \n                 19 \n> round(prop.table(table(verfahren)) * 100, 2)\nverfahren\n      Psychoanalyse  Verhaltenstherapie Tiefenpsychologisch \n              29.27                9.76               14.63 \n         Systemisch \n              46.34 "
     },
     {
       "N": 47,
@@ -559,7 +559,7 @@
         "Systemisch": 23.4
       },
       "mode": "Verhaltenstherapie",
-      "output": "> table(verfahren)\nverfahren\n      Psychoanalyse  Verhaltenstherapie Tiefenpsychologisch          Systemisch \n                 11                  24                   1                  11 \n> round(prop.table(table(verfahren)) * 100, 2)\nverfahren\n      Psychoanalyse  Verhaltenstherapie Tiefenpsychologisch          Systemisch \n              23.40               51.06                2.13               23.40 "
+      "output": "> table(verfahren)\nverfahren\n      Psychoanalyse  Verhaltenstherapie Tiefenpsychologisch \n                 11                  24                   1 \n         Systemisch \n                 11 \n> round(prop.table(table(verfahren)) * 100, 2)\nverfahren\n      Psychoanalyse  Verhaltenstherapie Tiefenpsychologisch \n              23.40               51.06                2.13 \n         Systemisch \n              23.40 "
     },
     {
       "N": 56,
@@ -577,7 +577,7 @@
         "Systemisch": 39.29
       },
       "mode": "Verhaltenstherapie",
-      "output": "> table(verfahren)\nverfahren\n      Psychoanalyse  Verhaltenstherapie Tiefenpsychologisch          Systemisch \n                  1                  29                   4                  22 \n> round(prop.table(table(verfahren)) * 100, 2)\nverfahren\n      Psychoanalyse  Verhaltenstherapie Tiefenpsychologisch          Systemisch \n               1.79               51.79                7.14               39.29 "
+      "output": "> table(verfahren)\nverfahren\n      Psychoanalyse  Verhaltenstherapie Tiefenpsychologisch \n                  1                  29                   4 \n         Systemisch \n                 22 \n> round(prop.table(table(verfahren)) * 100, 2)\nverfahren\n      Psychoanalyse  Verhaltenstherapie Tiefenpsychologisch \n               1.79               51.79                7.14 \n         Systemisch \n              39.29 "
     },
     {
       "N": 59,
@@ -595,7 +595,7 @@
         "Systemisch": 57.63
       },
       "mode": "Systemisch",
-      "output": "> table(verfahren)\nverfahren\n      Psychoanalyse  Verhaltenstherapie Tiefenpsychologisch          Systemisch \n                  7                   8                  10                  34 \n> round(prop.table(table(verfahren)) * 100, 2)\nverfahren\n      Psychoanalyse  Verhaltenstherapie Tiefenpsychologisch          Systemisch \n              11.86               13.56               16.95               57.63 "
+      "output": "> table(verfahren)\nverfahren\n      Psychoanalyse  Verhaltenstherapie Tiefenpsychologisch \n                  7                   8                  10 \n         Systemisch \n                 34 \n> round(prop.table(table(verfahren)) * 100, 2)\nverfahren\n      Psychoanalyse  Verhaltenstherapie Tiefenpsychologisch \n              11.86               13.56               16.95 \n         Systemisch \n              57.63 "
     },
     {
       "N": 58,
@@ -613,7 +613,7 @@
         "Systemisch": 13.79
       },
       "mode": "Tiefenpsychologisch",
-      "output": "> table(verfahren)\nverfahren\n      Psychoanalyse  Verhaltenstherapie Tiefenpsychologisch          Systemisch \n                 20                   5                  25                   8 \n> round(prop.table(table(verfahren)) * 100, 2)\nverfahren\n      Psychoanalyse  Verhaltenstherapie Tiefenpsychologisch          Systemisch \n              34.48                8.62               43.10               13.79 "
+      "output": "> table(verfahren)\nverfahren\n      Psychoanalyse  Verhaltenstherapie Tiefenpsychologisch \n                 20                   5                  25 \n         Systemisch \n                  8 \n> round(prop.table(table(verfahren)) * 100, 2)\nverfahren\n      Psychoanalyse  Verhaltenstherapie Tiefenpsychologisch \n              34.48                8.62               43.10 \n         Systemisch \n              13.79 "
     },
     {
       "N": 48,
@@ -631,7 +631,7 @@
         "Systemisch": 8.33
       },
       "mode": "Psychoanalyse",
-      "output": "> table(verfahren)\nverfahren\n      Psychoanalyse  Verhaltenstherapie Tiefenpsychologisch          Systemisch \n                 31                   6                   7                   4 \n> round(prop.table(table(verfahren)) * 100, 2)\nverfahren\n      Psychoanalyse  Verhaltenstherapie Tiefenpsychologisch          Systemisch \n              64.58               12.50               14.58                8.33 "
+      "output": "> table(verfahren)\nverfahren\n      Psychoanalyse  Verhaltenstherapie Tiefenpsychologisch \n                 31                   6                   7 \n         Systemisch \n                  4 \n> round(prop.table(table(verfahren)) * 100, 2)\nverfahren\n      Psychoanalyse  Verhaltenstherapie Tiefenpsychologisch \n              64.58               12.50               14.58 \n         Systemisch \n               8.33 "
     },
     {
       "N": 55,
@@ -649,7 +649,7 @@
         "Systemisch": 30.91
       },
       "mode": "Tiefenpsychologisch",
-      "output": "> table(verfahren)\nverfahren\n      Psychoanalyse  Verhaltenstherapie Tiefenpsychologisch          Systemisch \n                 12                   4                  22                  17 \n> round(prop.table(table(verfahren)) * 100, 2)\nverfahren\n      Psychoanalyse  Verhaltenstherapie Tiefenpsychologisch          Systemisch \n              21.82                7.27               40.00               30.91 "
+      "output": "> table(verfahren)\nverfahren\n      Psychoanalyse  Verhaltenstherapie Tiefenpsychologisch \n                 12                   4                  22 \n         Systemisch \n                 17 \n> round(prop.table(table(verfahren)) * 100, 2)\nverfahren\n      Psychoanalyse  Verhaltenstherapie Tiefenpsychologisch \n              21.82                7.27               40.00 \n         Systemisch \n              30.91 "
     },
     {
       "N": 53,
@@ -667,7 +667,7 @@
         "Systemisch": 7.55
       },
       "mode": "Psychoanalyse",
-      "output": "> table(verfahren)\nverfahren\n      Psychoanalyse  Verhaltenstherapie Tiefenpsychologisch          Systemisch \n                 21                  10                  18                   4 \n> round(prop.table(table(verfahren)) * 100, 2)\nverfahren\n      Psychoanalyse  Verhaltenstherapie Tiefenpsychologisch          Systemisch \n              39.62               18.87               33.96                7.55 "
+      "output": "> table(verfahren)\nverfahren\n      Psychoanalyse  Verhaltenstherapie Tiefenpsychologisch \n                 21                  10                  18 \n         Systemisch \n                  4 \n> round(prop.table(table(verfahren)) * 100, 2)\nverfahren\n      Psychoanalyse  Verhaltenstherapie Tiefenpsychologisch \n              39.62               18.87               33.96 \n         Systemisch \n               7.55 "
     },
     {
       "N": 28,
@@ -685,7 +685,7 @@
         "Systemisch": 35.71
       },
       "mode": "Psychoanalyse",
-      "output": "> table(verfahren)\nverfahren\n      Psychoanalyse  Verhaltenstherapie Tiefenpsychologisch          Systemisch \n                 13                   3                   2                  10 \n> round(prop.table(table(verfahren)) * 100, 2)\nverfahren\n      Psychoanalyse  Verhaltenstherapie Tiefenpsychologisch          Systemisch \n              46.43               10.71                7.14               35.71 "
+      "output": "> table(verfahren)\nverfahren\n      Psychoanalyse  Verhaltenstherapie Tiefenpsychologisch \n                 13                   3                   2 \n         Systemisch \n                 10 \n> round(prop.table(table(verfahren)) * 100, 2)\nverfahren\n      Psychoanalyse  Verhaltenstherapie Tiefenpsychologisch \n              46.43               10.71                7.14 \n         Systemisch \n              35.71 "
     },
     {
       "N": 35,
@@ -703,7 +703,7 @@
         "Systemisch": 31.43
       },
       "mode": "Verhaltenstherapie",
-      "output": "> table(verfahren)\nverfahren\n      Psychoanalyse  Verhaltenstherapie Tiefenpsychologisch          Systemisch \n                  8                  14                   2                  11 \n> round(prop.table(table(verfahren)) * 100, 2)\nverfahren\n      Psychoanalyse  Verhaltenstherapie Tiefenpsychologisch          Systemisch \n              22.86               40.00                5.71               31.43 "
+      "output": "> table(verfahren)\nverfahren\n      Psychoanalyse  Verhaltenstherapie Tiefenpsychologisch \n                  8                  14                   2 \n         Systemisch \n                 11 \n> round(prop.table(table(verfahren)) * 100, 2)\nverfahren\n      Psychoanalyse  Verhaltenstherapie Tiefenpsychologisch \n              22.86               40.00                5.71 \n         Systemisch \n              31.43 "
     },
     {
       "N": 48,
@@ -721,7 +721,7 @@
         "Systemisch": 25
       },
       "mode": "Psychoanalyse",
-      "output": "> table(verfahren)\nverfahren\n      Psychoanalyse  Verhaltenstherapie Tiefenpsychologisch          Systemisch \n                 24                   7                   5                  12 \n> round(prop.table(table(verfahren)) * 100, 2)\nverfahren\n      Psychoanalyse  Verhaltenstherapie Tiefenpsychologisch          Systemisch \n              50.00               14.58               10.42               25.00 "
+      "output": "> table(verfahren)\nverfahren\n      Psychoanalyse  Verhaltenstherapie Tiefenpsychologisch \n                 24                   7                   5 \n         Systemisch \n                 12 \n> round(prop.table(table(verfahren)) * 100, 2)\nverfahren\n      Psychoanalyse  Verhaltenstherapie Tiefenpsychologisch \n              50.00               14.58               10.42 \n         Systemisch \n              25.00 "
     },
     {
       "N": 47,
@@ -739,7 +739,7 @@
         "Systemisch": 14.89
       },
       "mode": "Psychoanalyse",
-      "output": "> table(verfahren)\nverfahren\n      Psychoanalyse  Verhaltenstherapie Tiefenpsychologisch          Systemisch \n                 30                   3                   7                   7 \n> round(prop.table(table(verfahren)) * 100, 2)\nverfahren\n      Psychoanalyse  Verhaltenstherapie Tiefenpsychologisch          Systemisch \n              63.83                6.38               14.89               14.89 "
+      "output": "> table(verfahren)\nverfahren\n      Psychoanalyse  Verhaltenstherapie Tiefenpsychologisch \n                 30                   3                   7 \n         Systemisch \n                  7 \n> round(prop.table(table(verfahren)) * 100, 2)\nverfahren\n      Psychoanalyse  Verhaltenstherapie Tiefenpsychologisch \n              63.83                6.38               14.89 \n         Systemisch \n              14.89 "
     },
     {
       "N": 36,
@@ -757,7 +757,7 @@
         "Systemisch": 27.78
       },
       "mode": "Verhaltenstherapie",
-      "output": "> table(verfahren)\nverfahren\n      Psychoanalyse  Verhaltenstherapie Tiefenpsychologisch          Systemisch \n                 10                  13                   3                  10 \n> round(prop.table(table(verfahren)) * 100, 2)\nverfahren\n      Psychoanalyse  Verhaltenstherapie Tiefenpsychologisch          Systemisch \n              27.78               36.11                8.33               27.78 "
+      "output": "> table(verfahren)\nverfahren\n      Psychoanalyse  Verhaltenstherapie Tiefenpsychologisch \n                 10                  13                   3 \n         Systemisch \n                 10 \n> round(prop.table(table(verfahren)) * 100, 2)\nverfahren\n      Psychoanalyse  Verhaltenstherapie Tiefenpsychologisch \n              27.78               36.11                8.33 \n         Systemisch \n              27.78 "
     },
     {
       "N": 41,
@@ -775,7 +775,7 @@
         "Systemisch": 21.95
       },
       "mode": "Verhaltenstherapie",
-      "output": "> table(verfahren)\nverfahren\n      Psychoanalyse  Verhaltenstherapie Tiefenpsychologisch          Systemisch \n                 11                  16                   5                   9 \n> round(prop.table(table(verfahren)) * 100, 2)\nverfahren\n      Psychoanalyse  Verhaltenstherapie Tiefenpsychologisch          Systemisch \n              26.83               39.02               12.20               21.95 "
+      "output": "> table(verfahren)\nverfahren\n      Psychoanalyse  Verhaltenstherapie Tiefenpsychologisch \n                 11                  16                   5 \n         Systemisch \n                  9 \n> round(prop.table(table(verfahren)) * 100, 2)\nverfahren\n      Psychoanalyse  Verhaltenstherapie Tiefenpsychologisch \n              26.83               39.02               12.20 \n         Systemisch \n              21.95 "
     },
     {
       "N": 36,
@@ -793,7 +793,7 @@
         "Systemisch": 2.78
       },
       "mode": "Tiefenpsychologisch",
-      "output": "> table(verfahren)\nverfahren\n      Psychoanalyse  Verhaltenstherapie Tiefenpsychologisch          Systemisch \n                  9                  11                  15                   1 \n> round(prop.table(table(verfahren)) * 100, 2)\nverfahren\n      Psychoanalyse  Verhaltenstherapie Tiefenpsychologisch          Systemisch \n              25.00               30.56               41.67                2.78 "
+      "output": "> table(verfahren)\nverfahren\n      Psychoanalyse  Verhaltenstherapie Tiefenpsychologisch \n                  9                  11                  15 \n         Systemisch \n                  1 \n> round(prop.table(table(verfahren)) * 100, 2)\nverfahren\n      Psychoanalyse  Verhaltenstherapie Tiefenpsychologisch \n              25.00               30.56               41.67 \n         Systemisch \n               2.78 "
     },
     {
       "N": 39,
@@ -811,7 +811,7 @@
         "Systemisch": 20.51
       },
       "mode": "Verhaltenstherapie",
-      "output": "> table(verfahren)\nverfahren\n      Psychoanalyse  Verhaltenstherapie Tiefenpsychologisch          Systemisch \n                  5                  16                  10                   8 \n> round(prop.table(table(verfahren)) * 100, 2)\nverfahren\n      Psychoanalyse  Verhaltenstherapie Tiefenpsychologisch          Systemisch \n              12.82               41.03               25.64               20.51 "
+      "output": "> table(verfahren)\nverfahren\n      Psychoanalyse  Verhaltenstherapie Tiefenpsychologisch \n                  5                  16                  10 \n         Systemisch \n                  8 \n> round(prop.table(table(verfahren)) * 100, 2)\nverfahren\n      Psychoanalyse  Verhaltenstherapie Tiefenpsychologisch \n              12.82               41.03               25.64 \n         Systemisch \n              20.51 "
     },
     {
       "N": 49,
@@ -829,7 +829,7 @@
         "Systemisch": 20.41
       },
       "mode": "Tiefenpsychologisch",
-      "output": "> table(verfahren)\nverfahren\n      Psychoanalyse  Verhaltenstherapie Tiefenpsychologisch          Systemisch \n                  6                   8                  25                  10 \n> round(prop.table(table(verfahren)) * 100, 2)\nverfahren\n      Psychoanalyse  Verhaltenstherapie Tiefenpsychologisch          Systemisch \n              12.24               16.33               51.02               20.41 "
+      "output": "> table(verfahren)\nverfahren\n      Psychoanalyse  Verhaltenstherapie Tiefenpsychologisch \n                  6                   8                  25 \n         Systemisch \n                 10 \n> round(prop.table(table(verfahren)) * 100, 2)\nverfahren\n      Psychoanalyse  Verhaltenstherapie Tiefenpsychologisch \n              12.24               16.33               51.02 \n         Systemisch \n              20.41 "
     },
     {
       "N": 39,
@@ -847,7 +847,7 @@
         "Systemisch": 12.82
       },
       "mode": "Tiefenpsychologisch",
-      "output": "> table(verfahren)\nverfahren\n      Psychoanalyse  Verhaltenstherapie Tiefenpsychologisch          Systemisch \n                  9                   3                  22                   5 \n> round(prop.table(table(verfahren)) * 100, 2)\nverfahren\n      Psychoanalyse  Verhaltenstherapie Tiefenpsychologisch          Systemisch \n              23.08                7.69               56.41               12.82 "
+      "output": "> table(verfahren)\nverfahren\n      Psychoanalyse  Verhaltenstherapie Tiefenpsychologisch \n                  9                   3                  22 \n         Systemisch \n                  5 \n> round(prop.table(table(verfahren)) * 100, 2)\nverfahren\n      Psychoanalyse  Verhaltenstherapie Tiefenpsychologisch \n              23.08                7.69               56.41 \n         Systemisch \n              12.82 "
     },
     {
       "N": 42,
@@ -865,7 +865,7 @@
         "Systemisch": 4.76
       },
       "mode": "Psychoanalyse",
-      "output": "> table(verfahren)\nverfahren\n      Psychoanalyse  Verhaltenstherapie Tiefenpsychologisch          Systemisch \n                 16                  13                  11                   2 \n> round(prop.table(table(verfahren)) * 100, 2)\nverfahren\n      Psychoanalyse  Verhaltenstherapie Tiefenpsychologisch          Systemisch \n              38.10               30.95               26.19                4.76 "
+      "output": "> table(verfahren)\nverfahren\n      Psychoanalyse  Verhaltenstherapie Tiefenpsychologisch \n                 16                  13                  11 \n         Systemisch \n                  2 \n> round(prop.table(table(verfahren)) * 100, 2)\nverfahren\n      Psychoanalyse  Verhaltenstherapie Tiefenpsychologisch \n              38.10               30.95               26.19 \n         Systemisch \n               4.76 "
     },
     {
       "N": 55,
@@ -883,7 +883,7 @@
         "Systemisch": 14.55
       },
       "mode": "Tiefenpsychologisch",
-      "output": "> table(verfahren)\nverfahren\n      Psychoanalyse  Verhaltenstherapie Tiefenpsychologisch          Systemisch \n                  9                   5                  33                   8 \n> round(prop.table(table(verfahren)) * 100, 2)\nverfahren\n      Psychoanalyse  Verhaltenstherapie Tiefenpsychologisch          Systemisch \n              16.36                9.09               60.00               14.55 "
+      "output": "> table(verfahren)\nverfahren\n      Psychoanalyse  Verhaltenstherapie Tiefenpsychologisch \n                  9                   5                  33 \n         Systemisch \n                  8 \n> round(prop.table(table(verfahren)) * 100, 2)\nverfahren\n      Psychoanalyse  Verhaltenstherapie Tiefenpsychologisch \n              16.36                9.09               60.00 \n         Systemisch \n              14.55 "
     },
     {
       "N": 28,
@@ -901,7 +901,7 @@
         "Systemisch": 7.14
       },
       "mode": "Verhaltenstherapie",
-      "output": "> table(verfahren)\nverfahren\n      Psychoanalyse  Verhaltenstherapie Tiefenpsychologisch          Systemisch \n                 10                  11                   5                   2 \n> round(prop.table(table(verfahren)) * 100, 2)\nverfahren\n      Psychoanalyse  Verhaltenstherapie Tiefenpsychologisch          Systemisch \n              35.71               39.29               17.86                7.14 "
+      "output": "> table(verfahren)\nverfahren\n      Psychoanalyse  Verhaltenstherapie Tiefenpsychologisch \n                 10                  11                   5 \n         Systemisch \n                  2 \n> round(prop.table(table(verfahren)) * 100, 2)\nverfahren\n      Psychoanalyse  Verhaltenstherapie Tiefenpsychologisch \n              35.71               39.29               17.86 \n         Systemisch \n               7.14 "
     }
   ]
 }

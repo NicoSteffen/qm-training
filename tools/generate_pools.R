@@ -3,6 +3,7 @@
 # Ergebnis: data/qm1/pools/*.json  (je Aufgabe ein Pool; Auswahl im Browser über hash(code + task_id))
 
 library(jsonlite)
+options(width = 60)  # schmaler Output, passt auch auf kleine Bildschirme
 
 out_dir <- file.path("data", "qm1", "pools")
 dir.create(out_dir, recursive = TRUE, showWarnings = FALSE)

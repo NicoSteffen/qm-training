@@ -96,22 +96,26 @@ function renderPanel() {
   }).join('');
 
   $('panel').innerHTML = `
-    <h3>Ihr Fortschritt</h3>
-    <div class="stat">
-      <div class="stat-label"><span>Gesamt</span><span>${p.solved} von ${p.total} Aufgaben</span></div>
-      <div class="stat-value">${p.pct} %</div>
-      <div class="bar"><span style="width:${p.pct}%"></span></div>
+    <div class="panel-sec">
+      <h3>Ihr Fortschritt</h3>
+      <div class="stat">
+        <div class="stat-label"><span>Gesamt</span><span>${p.solved} von ${p.total} Aufgaben</span></div>
+        <div class="stat-value">${p.pct} %</div>
+        <div class="bar"><span style="width:${p.pct}%"></span></div>
+      </div>
+      <div class="stat">
+        <div class="stat-label"><span>Auf Anhieb richtig</span><span>${p.attempted ? `${p.firstTry} von ${p.attempted} bearbeiteten` : 'noch nichts bearbeitet'}</span></div>
+        <div class="stat-value">${ftp === null ? '–' : `${ftp} %`}</div>
+        <div class="bar accent"><span style="width:${ftp ?? 0}%"></span></div>
+        <p class="small muted" style="margin:.4rem 0 0">Nur für Sie sichtbar.</p>
+      </div>
     </div>
-    <div class="stat">
-      <div class="stat-label"><span>Auf Anhieb richtig</span><span>${p.attempted ? `${p.firstTry} von ${p.attempted} bearbeiteten` : 'noch nichts bearbeitet'}</span></div>
-      <div class="stat-value">${ftp === null ? '–' : `${ftp} %`}</div>
-      <div class="bar accent"><span style="width:${ftp ?? 0}%"></span></div>
-      <p class="small muted" style="margin:.4rem 0 0">Nur für Sie sichtbar.</p>
-    </div>
-    <h3>Je Einheit</h3>
-    <ul class="unit-progress">${unitRows}</ul>
-    <button type="button" class="secondary" id="next-open" ${p.solved === p.total ? 'disabled' : ''}>Nächste offene Aufgabe</button>
-    ${p.total && p.solved === p.total ? '<p class="feedback ok small">Alle Aufgaben gelöst – sehr gut!</p>' : ''}`;
+    <div class="panel-sec">
+      <h3>Je Einheit</h3>
+      <ul class="unit-progress">${unitRows}</ul>
+      <button type="button" class="secondary" id="next-open" ${p.solved === p.total ? 'disabled' : ''}>Nächste offene Aufgabe</button>
+      ${p.total && p.solved === p.total ? '<p class="feedback ok small">Alle Aufgaben gelöst – sehr gut!</p>' : ''}
+    </div>`;
   $('next-open').addEventListener('click', goNextOpen);
 }
 
@@ -129,6 +133,8 @@ function goNextOpen() {
 function renderTaskNav() {
   const nav = document.querySelector('.task-nav');
   if (!nav) return;
+  const solvedEl = $('unit-solved');
+  if (solvedEl) solvedEl.textContent = progress.perUnit[current.unit].solved;
   nav.querySelectorAll('button').forEach((b, i) => {
     const t = unitTasks(current.unit)[i];
     const st = progress.taskState.get(t.id);
@@ -149,7 +155,7 @@ async function renderContent() {
   content.innerHTML = `
     <div class="unit-head">
       <h2>Einheit ${u.n}: ${u.title}</h2>
-      <p>${list.length} Aufgaben · ${progress.perUnit[u.n].solved} gelöst</p>
+      <p>${list.length} Aufgaben · <span id="unit-solved">${progress.perUnit[u.n].solved}</span> gelöst</p>
     </div>
     <div class="task-nav" role="navigation" aria-label="Aufgaben dieser Einheit">
       ${list.map((_, i) => `<button type="button" data-i="${i}">${i + 1}</button>`).join('')}

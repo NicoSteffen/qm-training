@@ -100,7 +100,7 @@ function explanationList(options, mode) {
       el('span', { class: 'stmt' }),
       el('div', {}, ''),
     );
-    li.querySelector('.stmt').textContent = `„${o.text}“`;
+    li.querySelector('.stmt').textContent = o.text;
     li.lastChild.innerHTML = o.explanation;
     ul.appendChild(li);
   }

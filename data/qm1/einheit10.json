@@ -156,6 +156,14 @@
       ]
     },
     {
+      "id": "qm1.e10.erwartete_haeufigkeiten",
+      "type": "interactive",
+      "module": "expected",
+      "topic": "Zweidimensionaler χ²-Test",
+      "competency": "chi2",
+      "prompt": ""
+    },
+    {
       "id": "qm1.e10.zweidimensional",
       "type": "numeric",
       "topic": "Zweidimensionaler χ²-Test",

@@ -2,7 +2,8 @@
 //   corr    – Korrelation schätzen (Einheit 9)
 //   hist    – Histogramm bauen (Einheit 2)
 //   boxplot – Boxplot zeichnen (Einheit 4)
-// Aufgabentyp im JSON: { "type": "interactive", "module": "corr" | "hist" | "boxplot" }
+//   expected – erwartete Häufigkeiten in der Kreuztabelle (Einheit 10)
+// Aufgabentyp im JSON: { "type": "interactive", "module": "corr" | "hist" | "boxplot" | "expected" }
 // Varianten deterministisch über den Aufgaben-Zufallsgenerator; „Lösung anzeigen“ nach 3 Fehlversuchen,
 // danach neue Variante (wie bei allen Aufgaben).
 
@@ -140,6 +141,41 @@ const MODULES = {
       solutionHtml: `<p>Sortiert: ${xs.join('; ')}<br>Median = ${num(md)}, x̃<sub>0,25</sub> = ${num(q1)}, x̃<sub>0,75</sub> = ${num(q3)}, IQR = ${num(iqr)}.<br>
         Grenzen: ${num(q1)} − 1,5 · ${num(iqr)} = ${num(q1 - 1.5 * iqr)} und ${num(q3)} + 1,5 · ${num(iqr)} = ${num(q3 + 1.5 * iqr)} → Whisker ${num(sol.wl)} bis ${num(sol.wh)}.
         ${out.length ? `Ausreißer: ${out.join(', ')}.` : 'Keine Ausreißer.'}</p>`,
+    };
+  },
+
+  expected(R) {
+    const themes = [
+      { rows: ['Therapie', 'Warteliste'], cols: ['Erfolg: ja', 'Erfolg: nein'], text: 'Behandlungsgruppe und Therapieerfolg' },
+      { rows: ['Achtsamkeitstraining', 'Kontrollgruppe'], cols: ['Rückfall: ja', 'Rückfall: nein'], text: 'Gruppe und Rückfall nach 6 Monaten' },
+      { rows: ['Studierende', 'Berufstätige'], cols: ['Schlafstörung: ja', 'Schlafstörung: nein'], text: 'Lebenssituation und Schlafstörung' },
+    ];
+    const th = R.pick(themes);
+    const o = [[R.int(8, 40), R.int(8, 40)], [R.int(8, 40), R.int(8, 40)]];
+    const rs = o.map((r) => r[0] + r[1]); const cs = [o[0][0] + o[1][0], o[0][1] + o[1][1]]; const N = rs[0] + rs[1];
+    const exact = o.map((r, i) => r.map((_, j) => (rs[i] * cs[j]) / N));
+    const e = exact.map((r) => r.map((v) => Math.round(v * 100) / 100));
+    const chi = o.flat().reduce((a, v, k) => a + (v - exact.flat()[k]) ** 2 / exact.flat()[k], 0);
+    return {
+      prompt: `<p>Untersucht wird der Zusammenhang zwischen ${th.text} (N = ${N}).</p>
+        <p><strong>Tragen Sie unter jede beobachtete Häufigkeit die unter H<sub>0</sub> (stochastische Unabhängigkeit) erwartete Häufigkeit f<sub>e</sub> ein</strong> (2 Nachkommastellen) und bestätigen Sie.</p>`,
+      html: `<table class="data-table"><thead><tr><th></th><th scope="col">${th.cols[0]}</th><th scope="col">${th.cols[1]}</th><th scope="col">Σ</th></tr></thead><tbody>
+        ${o.map((r, i) => `<tr><th scope="row">${th.rows[i]}</th>${r.map((v, j) => `<td>${v}<br><input type="text" inputmode="decimal" class="lab-in" data-i="${i}" data-j="${j}" aria-label="erwartete Häufigkeit ${th.rows[i]}, ${th.cols[j]}" placeholder="f_e"></td>`).join('')}<td>${rs[i]}</td></tr>`).join('')}
+        <tr><th scope="row">Σ</th><td>${cs[0]}</td><td>${cs[1]}</td><td>${N}</td></tr></tbody></table>`,
+      init() {},
+      read: (box) => [...box.querySelectorAll('.lab-in')].map((inp) => ({ i: +inp.dataset.i, j: +inp.dataset.j, v: Number(inp.value.replace(/\s/g, '').replace(',', '.')), inp })),
+      check: (cells) => {
+        let wrong = 0;
+        cells.forEach(({ i, j, v, inp }) => {
+          const ok = Number.isFinite(v) && Math.abs(v - e[i][j]) <= 0.011;
+          inp.style.borderColor = ok ? 'var(--ok)' : 'var(--bad)'; if (!ok) wrong += 1;
+        });
+        return { ok: !wrong, msg: wrong ? `${wrong} Feld(er) stimmen noch nicht. Formel: f<sub>e</sub> = Zeilensumme · Spaltensumme / N.` : '' };
+      },
+      show(box) { box.querySelectorAll('.lab-in').forEach((inp) => { inp.value = String(e[+inp.dataset.i][+inp.dataset.j]).replace('.', ','); inp.style.borderColor = ''; }); },
+      solutionHtml: `<p>f<sub>e</sub> = Zeilensumme · Spaltensumme / N, z. B. ${rs[0]} · ${cs[0]} / ${N} = ${num(e[0][0])}.<br>
+        Erwartet: ${th.rows[0]} ${num(e[0][0])} / ${num(e[0][1])}; ${th.rows[1]} ${num(e[1][0])} / ${num(e[1][1])}.<br>
+        Damit ergibt sich χ² = ${num(chi)} (df = 1, χ²<sub>krit</sub> = 3,841) → H<sub>0</sub> ${chi > 3.841 ? 'verwerfen' : 'beibehalten'}.</p>`,
     };
   },
 };

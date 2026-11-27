@@ -21,8 +21,7 @@ python3 -m http.server 8000
 ```
 
 Dann im Browser öffnen: <http://localhost:8000>, Dozentenseite unter <http://localhost:8000/admin/>,
-Statistiktrainer (ohne Anmeldung) unter <http://localhost:8000/trainer.html>,
-Entwürfe interaktiver Module unter <http://localhost:8000/labor.html>.
+Statistiktrainer (ohne Anmeldung) unter <http://localhost:8000/trainer.html>.
 
 ### Zugänge im Prototyp
 
@@ -55,8 +54,7 @@ assets/js/
   app.js              Seitensteuerung, 100 %-Dialog, Übungsrunden
   trainer/            Statistiktrainer (stats, math = MathML, plots, tables, tasks, app);
                       tasks.js ist zugleich die Quelle aller Rechenaufgaben (numeric + calc)
-  interactive.js      freigegebene interaktive Module (corr, hist, boxplot)
-  labor.js            Entwürfe interaktiver Module (labor.html)
+  interactive.js      freigegebene interaktive Module (corr, hist, boxplot, expected)
 data/
   catalog.json        Module, Einheiten, Kompetenzbereiche
   qm1/einheit01–12.json  Aufgaben QM I (stabile task_id; items = Themenpool; calc = Rechengenerator)

@@ -56,8 +56,14 @@ Ersetzt die bisherigen learnr/exams2learnr-Übungen (liegen unter `legacy/`).
 - Aufgabentypen: Single/Multiple Choice, numerisch (mit Toleranz), Output-Interpretation,
   interaktive Module (Regler, Drag, Simulation).
 - Interaktive Module: Freigegeben sind Normalverteilung (`nv`, E5) sowie `interactive` mit `corr` (Korrelation schätzen, E9),
-  `hist` (Histogramm bauen, E2) und `boxplot` (Boxplot zeichnen, E4). Weitere Vorschläge nur als Entwurf in `labor.html`,
-  erst nach Freigabe durch Nico in den Aufgabenpool übernehmen.
+  `hist` (Histogramm bauen, E2), `boxplot` (Boxplot zeichnen, E4) und `expected` (erwartete Häufigkeiten, E10).
+  Laut Nico reicht das vorerst. Neue interaktive Module nur nach Rücksprache vorschlagen.
+- **Abgelehnte Vorschläge – nicht erneut vorschlagen** (Entwürfe gelöscht, Stand 27.11.2026):
+  - Verwerfungsbereich einstellen (Testrichtung/kritischer z-Wert per Regler, Entscheidung über H₀; E7/E8)
+  - Stichprobenmittelwerte simulieren (Verteilung von x̄ bei variablem n, Standardfehler; E6)
+  - Fläche unter der Standardnormalverteilung (z-Wert zu vorgegebener Wahrscheinlichkeit einstellen; E5)
+  - Mittelwert als Balancepunkt (Linie verschieben, bis Σ(xᵢ − m) = 0; E2/E3)
+  - α, β und Power (H₀-/H₁-Verteilung, kritischen Wert einstellen, Power ablesen; E7/E11)
 - Jede Antwortoption hat eine eigene Erklärung, die den Aussagetext wiederholt.
 - Bekannte Fehler der Altaufgaben: siehe `docs/fehlerliste.md`. Nicht ungeprüft übernehmen.
 

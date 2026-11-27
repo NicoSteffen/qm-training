@@ -33,4 +33,4 @@ ALLOWED_ORIGINS = "http://localhost:8000"
 binding = "DB"
 database_name = "qm-training"
 # Wird beim Einrichten durch die ID ersetzt, die `npx wrangler d1 create` ausgibt (Schritt 4 der Anleitung).
-database_id = "HIER-DIE-DATABASE-ID-EINTRAGEN"
+database_id = "089ee091-6faf-4a76-a672-14a8247b9f8c"

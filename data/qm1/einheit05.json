@@ -1,0 +1,16 @@
+{
+  "module": "QM1",
+  "unit": 5,
+  "title": "Stichprobe, Grundgesamtheit – Wahrscheinlichkeitstheorie und Verteilungen",
+  "note": "Prototyp: enthält bisher nur das freigegebene interaktive Normalverteilungs-Modul.",
+  "tasks": [
+    {
+      "id": "qm1.e05.nv_standardnormal",
+      "legacy": null,
+      "type": "nv",
+      "topic": "Normalverteilung",
+      "prompt": "<p>Die Kurve zeigt die Dichtefunktion einer Normalverteilung <span class=\"math\">N(μ, σ²)</span>.</p><p><strong>Stellen Sie mit den Reglern die Standardnormalverteilung ein</strong> und bestätigen Sie Ihre Einstellung.</p>",
+      "solution": "<p>Die Standardnormalverteilung <span class=\"math\">N(0, 1)</span> ist die spezielle Normalverteilung mit <span class=\"math\">μ = 0</span> und <span class=\"math\">σ = 1</span> (Gauß’sche Glockenkurve). Sie ist achsensymmetrisch zur y-Achse.</p><p>Ist <span class=\"math\">X</span> <span class=\"math\">N(μ, σ²)</span>-verteilt, führt die Transformation <span class=\"math\">(X − μ) / σ</span> auf eine <span class=\"math\">N(0, 1)</span>-Verteilung. Deshalb genügt eine einzige Tabelle der Standardnormalverteilung, um Flächen (Wahrscheinlichkeiten) für beliebige Normalverteilungen abzulesen.</p>"
+    }
+  ]
+}

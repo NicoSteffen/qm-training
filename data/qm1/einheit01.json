@@ -1,0 +1,203 @@
+{
+  "module": "QM1",
+  "unit": 1,
+  "title": "Grundlagen der Datenanalyse",
+  "tasks": [
+    {
+      "id": "qm1.e01.inferenzstatistik",
+      "legacy": "VO1_MC_Inferenzstatistik",
+      "type": "single",
+      "topic": "Deskriptiv- und Inferenzstatistik",
+      "prompt": "<p>Was ist das Ziel der <strong>Inferenzstatistik</strong>?</p>",
+      "options": [
+        { "text": "Die beobachteten Daten der Stichprobe beschreiben und zusammenfassen.", "correct": false,
+          "explanation": "Das ist das Ziel der Deskriptivstatistik: Sie fasst die Einzelwerte der konkret untersuchten Stichprobe zu Kennwerten, Tabellen und Grafiken zusammen." },
+        { "text": "Auf Basis der beobachteten Stichprobendaten auf die Population schließen.", "correct": true,
+          "explanation": "Inferenzstatistik (schließende oder induktive Statistik) soll in der Stichprobe berechnete Statistiken auf die Population verallgemeinern." },
+        { "text": "Von der Population auf die Stichprobe schließen.", "correct": false,
+          "explanation": "Die Richtung ist umgekehrt: Geschlossen wird von der Stichprobe auf die Population." },
+        { "text": "Vorhersagen über die Stichprobe machen.", "correct": false,
+          "explanation": "Die Stichprobe liegt vollständig vor; über sie muss nichts vorhergesagt werden. Aussagen werden über die Population getroffen." }
+      ]
+    },
+    {
+      "id": "qm1.e01.variablenrollen",
+      "legacy": "VO1_MC_Variablenrollen",
+      "type": "single",
+      "topic": "Variablen",
+      "prompt": "<p>Hypothese: <em>„Patient:innen, die eine kognitive Verhaltenstherapie erhalten, haben nach 12 Wochen geringere Depressionswerte als Patient:innen auf der Warteliste.“</em></p><p>Welche Rolle hat die Variable <strong>Behandlungsgruppe</strong> (Verhaltenstherapie vs. Warteliste) in dieser Hypothese?</p>",
+      "options": [
+        { "text": "Unabhängige Variable (UV)", "correct": true,
+          "explanation": "Die Behandlungsgruppe gehört zum „Wenn-Teil“ der Hypothese. Mit ihr sollen Unterschiede in den Depressionswerten (AV) erklärt werden." },
+        { "text": "Abhängige Variable (AV)", "correct": false,
+          "explanation": "Die AV ist die Variable, deren Veränderung erklärt werden soll – hier die Depressionswerte („Dann-Teil“ der Hypothese)." },
+        { "text": "Störvariable", "correct": false,
+          "explanation": "Störvariablen sind Einflussgrößen auf die AV, die in der Untersuchung nicht erfasst werden. Die Behandlungsgruppe wird erfasst und steht im Zentrum der Hypothese." },
+        { "text": "Kontrollvariable", "correct": false,
+          "explanation": "Eine Kontrollvariable ist eine Störvariable, deren Ausprägungen erhoben wurden, damit ihr Einfluss kontrolliert werden kann. Die Behandlungsgruppe ist dagegen die Variable, deren Einfluss untersucht werden soll." }
+      ]
+    },
+    {
+      "id": "qm1.e01.variablenarten_gewicht",
+      "legacy": "VO1_MC_Variablenarten1",
+      "type": "multiple",
+      "topic": "Variablen",
+      "prompt": "<p>Das Körpergewicht in kg ist eine …</p>",
+      "options": [
+        { "text": "stetige Variable.", "correct": true,
+          "explanation": "Jedes Intervall besitzt (im Prinzip) unendlich viele Merkmalsausprägungen, z. B. 70 kg, 70,5 kg, 70,25 kg …" },
+        { "text": "latente Variable.", "correct": false,
+          "explanation": "Das Körpergewicht ist direkt beobachtbar (messbar) und damit manifest. Latent sind nicht unmittelbar beobachtbare, hypothetische Konstrukte wie Intelligenz." },
+        { "text": "dichotome Variable.", "correct": false,
+          "explanation": "Eine dichotome (binäre) Variable hat genau zwei Abstufungen. Das Körpergewicht hat sehr viele mögliche Ausprägungen." },
+        { "text": "manifeste Variable.", "correct": true,
+          "explanation": "Das Körpergewicht ist direkt beobachtbar (messbar)." }
+      ]
+    },
+    {
+      "id": "qm1.e01.latente_variablen",
+      "legacy": "VO1_MC_Variablenarten2",
+      "type": "multiple",
+      "topic": "Variablen",
+      "prompt": "<p>Welche der folgenden Variablen sind <strong>latent</strong>?</p>",
+      "options": [
+        { "text": "Persönlichkeit", "correct": true,
+          "explanation": "Persönlichkeit ist nicht unmittelbar beobachtbar, sondern ein hypothetisches Konstrukt." },
+        { "text": "Extraversion", "correct": true,
+          "explanation": "Extraversion ist nicht unmittelbar beobachtbar, sondern ein hypothetisches Konstrukt." },
+        { "text": "Zittern", "correct": false,
+          "explanation": "Zittern ist ein Verhalten und damit direkt beobachtbar (manifest)." },
+        { "text": "Blutdruck", "correct": false,
+          "explanation": "Der Blutdruck ist direkt messbar und damit manifest." },
+        { "text": "Einsamkeit", "correct": true,
+          "explanation": "Einsamkeit ist nicht unmittelbar beobachtbar, sondern ein hypothetisches Konstrukt." }
+      ]
+    },
+    {
+      "id": "qm1.e01.stoervariable",
+      "legacy": "VO1_MC_Stoervariable",
+      "type": "multiple",
+      "topic": "Variablen",
+      "figure": "stoervariable",
+      "prompt": "<p>In einer Studie soll untersucht werden, ob ein Achtsamkeitstraining (UV) die Leistung in einem Konzentrationstest (AV) verbessert. Alle Teilnehmenden bearbeiten denselben Test.</p><p>Welche Aussagen treffen zu?</p>",
+      "options": [
+        { "text": "Störvariablen sind alle Einflussgrößen auf die AV, die in einer Untersuchung nicht erfasst werden.", "correct": true,
+          "explanation": "Das ist die Definition aus der Vorlesung – unabhängig davon, ob die Einflussgröße nicht bekannt war oder vergessen wurde." },
+        { "text": "Ziel ist es, den Einfluss von Störvariablen möglichst zu kontrollieren.", "correct": true,
+          "explanation": "Werden die Ausprägungen einer Störvariable erhoben, wird sie zur Kontrollvariable; ihr Einfluss kann dann z. B. mit statistischen Methoden kontrolliert werden." },
+        { "text": "Umgebungsgeräusche während der Testung sind eine potenzielle Störvariable.", "correct": true,
+          "explanation": "Wenn nur manche Teilnehmende Lärm ausgesetzt sind (oder unterschiedlich empfindlich darauf reagieren), beeinflusst das die Testleistung (AV), ohne dass es erfasst wird." },
+        { "text": "Die Schwierigkeit der Testaufgaben ist eine potenzielle Störvariable.", "correct": false,
+          "explanation": "Da alle Teilnehmenden denselben Test bearbeiten, ist die Aufgabenschwierigkeit für alle gleich und kann keine Unterschiede in der AV erklären." }
+      ]
+    },
+    {
+      "id": "qm1.e01.stichprobe_population",
+      "legacy": "VO1_MC_StichprobePopulation",
+      "type": "multiple",
+      "topic": "Stichprobe und Population",
+      "prompt": "<p>Welche Aussagen zu Population und Stichprobe sind korrekt?</p>",
+      "options": [
+        { "text": "Die Population wird auch als Grundgesamtheit bezeichnet.", "correct": true,
+          "explanation": "Population = Grundgesamtheit: die Menge aller potenziellen Untersuchungsobjekte (z. B. Personen), über die etwas ausgesagt werden soll." },
+        { "text": "Die Population ist eine zufällig ausgewählte Teilgruppe, die das interessierende Merkmal aufweist.", "correct": false,
+          "explanation": "Das beschreibt eine (Zufalls-)Stichprobe. Die Population umfasst alle potenziellen Untersuchungsobjekte." },
+        { "text": "Die Population wird gezogen.", "correct": false,
+          "explanation": "Gezogen wird die Stichprobe – aus der Population, idealerweise per Zufall." },
+        { "text": "Die Verteilung einer Variable innerhalb der Stichprobe basiert auf Wahrscheinlichkeitsannahmen (z. B. Normalverteilung).", "correct": false,
+          "explanation": "Die Werte der Stichprobe liegen vollständig vor und werden beobachtet. Wahrscheinlichkeitsannahmen braucht man für die Population, die meist zu groß für eine Vollerhebung ist." },
+        { "text": "Die Verteilung einer Variable innerhalb der Stichprobe basiert auf Beobachtung.", "correct": true,
+          "explanation": "Die Stichprobe wird tatsächlich untersucht; alle ihre Werte werden beobachtet." }
+      ]
+    },
+    {
+      "id": "qm1.e01.zentrale_tendenz",
+      "legacy": "VO1_MC_ZentraleTendenz",
+      "type": "multiple",
+      "topic": "Deskriptiv- und Inferenzstatistik",
+      "prompt": "<p>Welche der folgenden Kennwerte sind <strong>Maße der zentralen Tendenz</strong>?</p>",
+      "options": [
+        { "text": "Varianz", "correct": false,
+          "explanation": "Die Varianz ist ein Streuungsmaß: Sie beschreibt, wie stark die Werte um den Mittelwert streuen." },
+        { "text": "Mittelwert", "correct": true,
+          "explanation": "Das arithmetische Mittel (Durchschnitt) liefert Information über die durchschnittliche Ausprägung in einer Stichprobe." },
+        { "text": "Quartilabstand", "correct": false,
+          "explanation": "Der Quartilabstand ist ein Streuungsmaß, kein Maß der zentralen Tendenz." },
+        { "text": "Standardabweichung", "correct": false,
+          "explanation": "Die Standardabweichung ist ein Streuungsmaß: Sie beschreibt, wie stark die Werte um den Mittelwert streuen." },
+        { "text": "Median", "correct": true,
+          "explanation": "Der Median ist der Wert, bis zu dem 50 % aller Werte liegen." },
+        { "text": "Modalwert", "correct": true,
+          "explanation": "Der Modalwert ist diejenige Merkmalsausprägung, die die meisten Elemente enthält (die am häufigsten vorkommt)." }
+      ]
+    },
+    {
+      "id": "qm1.e01.digitale_analyse",
+      "legacy": "VO1_MC_Digitale",
+      "type": "multiple",
+      "topic": "Deskriptiv- und Inferenzstatistik",
+      "prompt": "<p>Was sind Vorteile der digitalen Datenanalyse mit Statistiksoftware (z. B. R) gegenüber dem Rechnen per Hand?</p>",
+      "options": [
+        { "text": "Es können sehr große Datensätze verarbeitet werden.", "correct": true,
+          "explanation": "Bei großen Datensätzen (Big Data) wäre Rechnen per Hand nicht praktikabel." },
+        { "text": "Man kommt automatisch zu besseren Ergebnissen.", "correct": false,
+          "explanation": "Software rechnet schneller und fehlerfreier – ein ungeeignetes Verfahren oder schlechte Daten führen aber auch digital zu falschen Schlüssen." },
+        { "text": "Es werden weniger Übertragungs- und Rechenfehler gemacht.", "correct": true,
+          "explanation": "Digitale Verarbeitung ist fehlerfreier als händisches Übertragen und Rechnen." },
+        { "text": "Verfahren, die auf Iteration beruhen (z. B. Monte-Carlo-Simulationen), werden möglich.", "correct": true,
+          "explanation": "Solche Verfahren werden teils 10.000-mal wiederholt – per Hand würde das Jahre dauern." }
+      ]
+    },
+    {
+      "id": "qm1.e01.haeufigkeitstabelle",
+      "legacy": "VO1_MC_Haeufigkeitstabelle",
+      "type": "multiple",
+      "topic": "Häufigkeiten",
+      "prompt": "<p>In einer Befragung wurde das Lieblingstier erhoben. Die Häufigkeitstabelle ist im Format <em>N (%)</em> angegeben.</p><table class=\"data-table\"><thead><tr><th>Adler</th><th>Delphin</th><th>Elefant</th><th>Goldfisch</th><th>Hund</th><th>Katze</th><th>Maulwurf</th></tr></thead><tbody><tr><td>1 (10)</td><td>1 (10)</td><td>1 (10)</td><td>1 (10)</td><td>3 (30)</td><td>2 (20)</td><td>1 (10)</td></tr></tbody></table><p>Welche Aussagen treffen zu?</p>",
+      "options": [
+        { "text": "20 Personen gaben „Katze“ als Lieblingstier an.", "correct": false,
+          "explanation": "„Katze“ wurde von 2 Personen genannt. Die 20 in Klammern ist die relative Häufigkeit in Prozent (20 %)." },
+        { "text": "„Hund“ ist der Modalwert.", "correct": true,
+          "explanation": "„Hund“ wurde am häufigsten genannt (3-mal) und ist damit die Merkmalsausprägung mit den meisten Elementen." },
+        { "text": "30 % der befragten Personen gaben „Hund“ als Lieblingstier an.", "correct": true,
+          "explanation": "Das ist die relative Häufigkeit: 3 / 10 · 100 = 30 %." },
+        { "text": "N = 100", "correct": false,
+          "explanation": "N ist der Stichprobenumfang: 1 + 1 + 1 + 1 + 3 + 2 + 1 = 10 Personen. Dass sich die Prozentwerte zu 100 addieren, sagt nichts über N aus." },
+        { "text": "N = 10", "correct": true,
+          "explanation": "Die absoluten Häufigkeiten summieren sich zu 1 + 1 + 1 + 1 + 3 + 2 + 1 = 10 Personen." }
+      ]
+    },
+    {
+      "id": "qm1.e01.summe_quadrate",
+      "legacy": "VO1_Num_Summe1",
+      "type": "numeric",
+      "topic": "Summenzeichen",
+      "generator": "sumSquares",
+      "tolerance": 0.005
+    },
+    {
+      "id": "qm1.e01.summe_bereich",
+      "legacy": "VO1_Num_Summe2",
+      "type": "numeric",
+      "topic": "Summenzeichen",
+      "generator": "sumRangeMinusConst",
+      "tolerance": 0.005
+    },
+    {
+      "id": "qm1.e01.relative_haeufigkeit",
+      "legacy": "VO1_MC_RelativeHaeufigkeit, VO1_MC_AbsoluteHaeufigkeit",
+      "type": "numeric",
+      "topic": "Häufigkeiten",
+      "generator": "relativeFrequency",
+      "tolerance": 0.01
+    },
+    {
+      "id": "qm1.e01.output_haeufigkeit",
+      "legacy": null,
+      "type": "output",
+      "topic": "Häufigkeiten",
+      "pool": "qm1/pools/e01_haeufigkeit_verfahren.json",
+      "generator": "frequencyOutput"
+    }
+  ]
+}

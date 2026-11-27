@@ -1,0 +1,513 @@
+{
+  "module": "QM1",
+  "unit": 7,
+  "title": "Hypothesen und Hypothesentests",
+  "tasks": [
+    {
+      "id": "qm1.e07.hypothese_kriterien",
+      "type": "multiple",
+      "topic": "Wissenschaftliche Hypothesen",
+      "competency": "hypothesentests",
+      "items": [
+        {
+          "prompt": "<p>Welche Kriterien einer wissenschaftlichen Hypothese verletzt die folgende Aussage?</p><p><em>„Je höher die Blutalkoholkonzentration, desto niedriger die Konzentrationsfähigkeit.“</em></p>",
+          "options": [
+            {
+              "text": "Sie bezieht sich nicht auf empirisch untersuchbare Sachverhalte (Empirie).",
+              "correct": false,
+              "explanation": "Dieses Kriterium ist erfüllt."
+            },
+            {
+              "text": "Sie ist kein All-Satz (gilt nicht allgemein).",
+              "correct": false,
+              "explanation": "Dieses Kriterium ist erfüllt."
+            },
+            {
+              "text": "Ihr fehlt die (implizite) Wenn-dann- bzw. Je-desto-Struktur.",
+              "correct": false,
+              "explanation": "Dieses Kriterium ist erfüllt."
+            },
+            {
+              "text": "Sie ist nicht falsifizierbar.",
+              "correct": false,
+              "explanation": "Dieses Kriterium ist erfüllt."
+            },
+            {
+              "text": "Keines – die Aussage ist eine wissenschaftliche Hypothese.",
+              "correct": true,
+              "explanation": "Empirisch prüfbar, All-Satz, Je-desto-Struktur und falsifizierbar."
+            }
+          ]
+        },
+        {
+          "prompt": "<p>Welche Kriterien einer wissenschaftlichen Hypothese verletzt die folgende Aussage?</p><p><em>„Bei starkem Zigarettenkonsum kann es zu Herzinfarkt kommen.“</em></p>",
+          "options": [
+            {
+              "text": "Sie bezieht sich nicht auf empirisch untersuchbare Sachverhalte (Empirie).",
+              "correct": false,
+              "explanation": "Dieses Kriterium ist erfüllt."
+            },
+            {
+              "text": "Sie ist kein All-Satz (gilt nicht allgemein).",
+              "correct": false,
+              "explanation": "Dieses Kriterium ist erfüllt."
+            },
+            {
+              "text": "Ihr fehlt die (implizite) Wenn-dann- bzw. Je-desto-Struktur.",
+              "correct": false,
+              "explanation": "Dieses Kriterium ist erfüllt."
+            },
+            {
+              "text": "Sie ist nicht falsifizierbar.",
+              "correct": true,
+              "explanation": "Laut Folien: „Kann“-Sätze sind nicht falsifizierbar."
+            },
+            {
+              "text": "Keines – die Aussage ist eine wissenschaftliche Hypothese.",
+              "correct": false,
+              "explanation": "Mindestens ein Kriterium ist verletzt."
+            }
+          ]
+        },
+        {
+          "prompt": "<p>Welche Kriterien einer wissenschaftlichen Hypothese verletzt die folgende Aussage?</p><p><em>„Es gibt Kinder, die niemals weinen.“</em></p>",
+          "options": [
+            {
+              "text": "Sie bezieht sich nicht auf empirisch untersuchbare Sachverhalte (Empirie).",
+              "correct": false,
+              "explanation": "Dieses Kriterium ist erfüllt."
+            },
+            {
+              "text": "Sie ist kein All-Satz (gilt nicht allgemein).",
+              "correct": true,
+              "explanation": "Laut Folien: kein All-Satz, nicht falsifizierbar."
+            },
+            {
+              "text": "Ihr fehlt die (implizite) Wenn-dann- bzw. Je-desto-Struktur.",
+              "correct": false,
+              "explanation": "Dieses Kriterium ist erfüllt."
+            },
+            {
+              "text": "Sie ist nicht falsifizierbar.",
+              "correct": true,
+              "explanation": "Laut Folien: kein All-Satz, nicht falsifizierbar."
+            },
+            {
+              "text": "Keines – die Aussage ist eine wissenschaftliche Hypothese.",
+              "correct": false,
+              "explanation": "Mindestens ein Kriterium ist verletzt."
+            }
+          ]
+        },
+        {
+          "prompt": "<p>Welche Kriterien einer wissenschaftlichen Hypothese verletzt die folgende Aussage?</p><p><em>„Schüler:innen aus Gymnasien zeigen gute Leistungen.“</em></p>",
+          "options": [
+            {
+              "text": "Sie bezieht sich nicht auf empirisch untersuchbare Sachverhalte (Empirie).",
+              "correct": false,
+              "explanation": "Dieses Kriterium ist erfüllt."
+            },
+            {
+              "text": "Sie ist kein All-Satz (gilt nicht allgemein).",
+              "correct": false,
+              "explanation": "Dieses Kriterium ist erfüllt."
+            },
+            {
+              "text": "Ihr fehlt die (implizite) Wenn-dann- bzw. Je-desto-Struktur.",
+              "correct": true,
+              "explanation": "Laut Folien: Wenn-dann-Struktur nicht gegeben, daher nicht falsifizierbar."
+            },
+            {
+              "text": "Sie ist nicht falsifizierbar.",
+              "correct": true,
+              "explanation": "Laut Folien: Wenn-dann-Struktur nicht gegeben, daher nicht falsifizierbar."
+            },
+            {
+              "text": "Keines – die Aussage ist eine wissenschaftliche Hypothese.",
+              "correct": false,
+              "explanation": "Mindestens ein Kriterium ist verletzt."
+            }
+          ]
+        },
+        {
+          "prompt": "<p>Welche Kriterien einer wissenschaftlichen Hypothese verletzt die folgende Aussage?</p><p><em>„Mit zunehmender Müdigkeit sinkt die Konzentrationsfähigkeit.“</em></p>",
+          "options": [
+            {
+              "text": "Sie bezieht sich nicht auf empirisch untersuchbare Sachverhalte (Empirie).",
+              "correct": false,
+              "explanation": "Dieses Kriterium ist erfüllt."
+            },
+            {
+              "text": "Sie ist kein All-Satz (gilt nicht allgemein).",
+              "correct": false,
+              "explanation": "Dieses Kriterium ist erfüllt."
+            },
+            {
+              "text": "Ihr fehlt die (implizite) Wenn-dann- bzw. Je-desto-Struktur.",
+              "correct": false,
+              "explanation": "Dieses Kriterium ist erfüllt."
+            },
+            {
+              "text": "Sie ist nicht falsifizierbar.",
+              "correct": false,
+              "explanation": "Dieses Kriterium ist erfüllt."
+            },
+            {
+              "text": "Keines – die Aussage ist eine wissenschaftliche Hypothese.",
+              "correct": true,
+              "explanation": "Die Aussage erfüllt alle Kriterien (Je-desto-Struktur, All-Satz, falsifizierbar)."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "qm1.e07.hypothese_richtung",
+      "type": "single",
+      "topic": "Gerichtete und ungerichtete Hypothesen",
+      "competency": "hypothesentests",
+      "items": [
+        {
+          "prompt": "<p>„Die Konzentrationsfähigkeit hängt mit der Blutalkoholkonzentration zusammen.“ Welche Art Hypothese ist das?</p>",
+          "options": [
+            {
+              "text": "ungerichtete Hypothese",
+              "correct": true,
+              "explanation": "Es wird nur ein Zusammenhang behauptet, keine Richtung – typisch bei wenig Vorwissen."
+            },
+            {
+              "text": "gerichtete Hypothese",
+              "correct": false,
+              "explanation": "Eine gerichtete Hypothese würde angeben, ob der Zusammenhang positiv oder negativ ist."
+            },
+            {
+              "text": "Nullhypothese",
+              "correct": false,
+              "explanation": "Die Nullhypothese besagt, dass der Effekt nicht besteht."
+            },
+            {
+              "text": "keine Hypothese",
+              "correct": false,
+              "explanation": "Die Aussage erfüllt die Kriterien einer Hypothese."
+            }
+          ]
+        },
+        {
+          "prompt": "<p>„Patient:innen mit KVT haben nach 12 Wochen <strong>niedrigere</strong> Depressionswerte als Patient:innen auf der Warteliste.“ Welche Art Hypothese ist das?</p>",
+          "options": [
+            {
+              "text": "gerichtete Hypothese",
+              "correct": true,
+              "explanation": "Die Richtung des Unterschieds wird vorhergesagt; dafür braucht es mehr theoretisches Vorwissen."
+            },
+            {
+              "text": "ungerichtete Hypothese",
+              "correct": false,
+              "explanation": "Ungerichtet wäre: „unterscheiden sich“."
+            },
+            {
+              "text": "Nullhypothese",
+              "correct": false,
+              "explanation": "Die Nullhypothese wäre: kein Unterschied (bzw. KVT nicht besser)."
+            },
+            {
+              "text": "Zusammenhangshypothese ohne Richtung",
+              "correct": false,
+              "explanation": "Hier wird ein Unterschied mit Richtung behauptet."
+            }
+          ]
+        },
+        {
+          "prompt": "<p>Welcher Test passt zu einer gerichteten Hypothese?</p>",
+          "options": [
+            {
+              "text": "ein einseitiger Test",
+              "correct": true,
+              "explanation": "Bei einseitigen Hypothesen liegen die gesamten 5 % auf der vorhergesagten Seite."
+            },
+            {
+              "text": "ein zweiseitiger Test",
+              "correct": false,
+              "explanation": "Zweiseitig testet man ungerichtete Hypothesen."
+            },
+            {
+              "text": "gar kein Test",
+              "correct": false,
+              "explanation": "Auch gerichtete Hypothesen werden statistisch geprüft."
+            },
+            {
+              "text": "immer ein χ²-Test",
+              "correct": false,
+              "explanation": "Die Wahl des Tests hängt von der Art der Daten ab, nicht nur von der Richtung."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "qm1.e07.hypothesenpaar",
+      "type": "single",
+      "topic": "Nullhypothese und Alternativhypothese",
+      "competency": "hypothesentests",
+      "items": [
+        {
+          "prompt": "<p>Hypothese: „Männer sind im Durchschnitt größer als 173 cm.“ Welches Hypothesenpaar ist korrekt?</p>",
+          "options": [
+            {
+              "text": "H<sub>0</sub>: μ ≤ 173; H<sub>1</sub>: μ > 173",
+              "correct": true,
+              "explanation": "Die H<sub>1</sub> enthält den angenommenen Effekt; die H<sub>0</sub> deckt alle übrigen Werte ab."
+            },
+            {
+              "text": "H<sub>0</sub>: μ > 173; H<sub>1</sub>: μ ≤ 173",
+              "correct": false,
+              "explanation": "Vertauscht: Der Effekt gehört in die H<sub>1</sub>."
+            },
+            {
+              "text": "H<sub>0</sub>: μ = 173; H<sub>1</sub>: μ ≠ 173",
+              "correct": false,
+              "explanation": "Das wäre das Paar für eine ungerichtete Hypothese."
+            },
+            {
+              "text": "H<sub>0</sub>: x̄ ≤ 173; H<sub>1</sub>: x̄ > 173",
+              "correct": false,
+              "explanation": "Hypothesen beziehen sich auf Populationsparameter (μ), nicht auf Stichprobenwerte."
+            }
+          ]
+        },
+        {
+          "prompt": "<p>Forschungshypothese: „Männer und Frauen sind im Schnitt unterschiedlich groß.“ Welche statistische Nullhypothese passt?</p>",
+          "options": [
+            {
+              "text": "H<sub>0</sub>: μ<sub>Männer</sub> − μ<sub>Frauen</sub> = 0",
+              "correct": true,
+              "explanation": "Kein Unterschied heißt: Die Differenz ist 0."
+            },
+            {
+              "text": "H<sub>0</sub>: μ<sub>Männer</sub> − μ<sub>Frauen</sub> ≠ 0",
+              "correct": false,
+              "explanation": "Das ist die Alternativhypothese."
+            },
+            {
+              "text": "H<sub>0</sub>: μ<sub>Männer</sub> − μ<sub>Frauen</sub> > 0",
+              "correct": false,
+              "explanation": "Das wäre eine gerichtete H<sub>1</sub>."
+            },
+            {
+              "text": "H<sub>0</sub>: Die Stichprobenmittelwerte sind identisch.",
+              "correct": false,
+              "explanation": "Hypothesen beziehen sich auf die Population."
+            }
+          ]
+        },
+        {
+          "prompt": "<p>Was gilt für das Hypothesenpaar?</p>",
+          "options": [
+            {
+              "text": "H<sub>0</sub> und H<sub>1</sub> sind komplementär: P<sub>H0</sub> + P<sub>H1</sub> = 1.",
+              "correct": true,
+              "explanation": "Nur so wird die Gesamtwahrscheinlichkeit abgedeckt."
+            },
+            {
+              "text": "Man versucht, die H<sub>1</sub> zu verwerfen.",
+              "correct": false,
+              "explanation": "Man versucht, die H<sub>0</sub> zu verwerfen."
+            },
+            {
+              "text": "Die Richtung einer einseitigen H<sub>1</sub> darf nach Sichtung der Daten gewählt werden.",
+              "correct": false,
+              "explanation": "Die Wahl soll a priori erfolgen, ohne Berücksichtigung der aktuellen Daten."
+            },
+            {
+              "text": "Die H<sub>0</sub> enthält meist den angenommenen Effekt.",
+              "correct": false,
+              "explanation": "Den Effekt enthält meist die H<sub>1</sub>."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "qm1.e07.fehlerarten",
+      "type": "single",
+      "topic": "Fehler beim Hypothesentest",
+      "competency": "hypothesentests",
+      "items": [
+        {
+          "prompt": "<p>Eine neue Therapie wirkt in Wahrheit nicht (H<sub>0</sub> gilt), der Test wird aber signifikant. Welcher Fehler liegt vor?</p>",
+          "options": [
+            {
+              "text": "Fehler 1. Art (α-Fehler)",
+              "correct": true,
+              "explanation": "Die H<sub>0</sub> wird fälschlicherweise verworfen."
+            },
+            {
+              "text": "Fehler 2. Art (β-Fehler)",
+              "correct": false,
+              "explanation": "Der β-Fehler ist das fälschliche Beibehalten der H<sub>0</sub>."
+            },
+            {
+              "text": "kein Fehler",
+              "correct": false,
+              "explanation": "Die Entscheidung widerspricht der Wahrheit."
+            },
+            {
+              "text": "Power",
+              "correct": false,
+              "explanation": "Power (1 − β) ist die Wahrscheinlichkeit, eine falsche H<sub>0</sub> richtigerweise zu verwerfen."
+            }
+          ]
+        },
+        {
+          "prompt": "<p>Eine Therapie wirkt in Wahrheit (H<sub>1</sub> gilt), der Test ist aber nicht signifikant. Welcher Fehler liegt vor?</p>",
+          "options": [
+            {
+              "text": "Fehler 2. Art (β-Fehler)",
+              "correct": true,
+              "explanation": "Die H<sub>0</sub> wird fälschlicherweise beibehalten, obwohl die H<sub>1</sub> wahr ist."
+            },
+            {
+              "text": "Fehler 1. Art (α-Fehler)",
+              "correct": false,
+              "explanation": "Der α-Fehler wäre ein fälschliches Verwerfen der H<sub>0</sub>."
+            },
+            {
+              "text": "kein Fehler",
+              "correct": false,
+              "explanation": "Der Effekt wurde übersehen."
+            },
+            {
+              "text": "Signifikanzniveau",
+              "correct": false,
+              "explanation": "Das Signifikanzniveau ist die maximale Wahrscheinlichkeit für einen α-Fehler."
+            }
+          ]
+        },
+        {
+          "prompt": "<p>Was passiert, wenn man α von .05 auf .001 verkleinert?</p>",
+          "options": [
+            {
+              "text": "Der β-Fehler wird größer und die Power kleiner.",
+              "correct": true,
+              "explanation": "Die „Versicherung“ gegen den α-Fehler kostet einen höheren β-Fehler."
+            },
+            {
+              "text": "Sowohl α- als auch β-Fehler werden kleiner.",
+              "correct": false,
+              "explanation": "Das ist das Dilemma: Beide lassen sich nicht gleichzeitig verkleinern (bei festem n)."
+            },
+            {
+              "text": "Die Power steigt.",
+              "correct": false,
+              "explanation": "Ein strengeres α verringert die Power."
+            },
+            {
+              "text": "Es ändert sich nichts.",
+              "correct": false,
+              "explanation": "Der Verwerfungsbereich wird kleiner."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "qm1.e07.power_relevanz",
+      "type": "multiple",
+      "topic": "Power und Ergebnisdarstellung",
+      "competency": "hypothesentests",
+      "items": [
+        {
+          "prompt": "<p>Wovon hängt die Teststärke (Power) ab?</p>",
+          "options": [
+            {
+              "text": "vom Signifikanzniveau α",
+              "correct": true,
+              "explanation": "Je kleiner α, desto weniger Power."
+            },
+            {
+              "text": "vom Stichprobenumfang n",
+              "correct": true,
+              "explanation": "Je größer n, desto mehr Power."
+            },
+            {
+              "text": "von der Größe des Effekts",
+              "correct": true,
+              "explanation": "Größere Effekte werden leichter entdeckt."
+            },
+            {
+              "text": "davon, ob die Hypothese ein- oder zweiseitig ist",
+              "correct": true,
+              "explanation": "Einseitige H<sub>1</sub> haben mehr Power."
+            },
+            {
+              "text": "vom p-Wert der Studie",
+              "correct": false,
+              "explanation": "Der p-Wert ist ein Ergebnis, kein Einflussfaktor der Power."
+            }
+          ]
+        },
+        {
+          "prompt": "<p>Welche Aussagen zur Interpretation eines Hypothesentests treffen laut Vorlesung zu?</p>",
+          "options": [
+            {
+              "text": "Bei nicht signifikantem Ergebnis wird die H<sub>0</sub> beibehalten.",
+              "correct": true,
+              "explanation": "Das ist die korrekte Formulierung."
+            },
+            {
+              "text": "Bei nicht signifikantem Ergebnis ist die H<sub>0</sub> bewiesen.",
+              "correct": false,
+              "explanation": "Falsch – die H<sub>0</sub> wird nur beibehalten."
+            },
+            {
+              "text": "Je kleiner der p-Wert, desto größer der Effekt.",
+              "correct": false,
+              "explanation": "Der p-Wert ist keine Effektgröße."
+            },
+            {
+              "text": "Mit genügend großer Stichprobe lässt sich praktisch jede H<sub>0</sub> verwerfen.",
+              "correct": true,
+              "explanation": "Deshalb sollte man praktische Relevanz (Effektgröße) mitberücksichtigen."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "qm1.e07.alpha_kumulierung",
+      "type": "numeric",
+      "topic": "α-Fehler-Kumulierung",
+      "competency": "hypothesentests",
+      "calc": "alpha_kumulierung",
+      "check": 0,
+      "contexts": []
+    },
+    {
+      "id": "qm1.e07.alpha_adjustierung",
+      "type": "numeric",
+      "topic": "α-Adjustierung",
+      "competency": "hypothesentests",
+      "calc": "bonferroni",
+      "check": 0,
+      "contexts": []
+    },
+    {
+      "id": "qm1.e07.z_test",
+      "type": "numeric",
+      "topic": "Ein-Stichproben-z-Test",
+      "competency": "hypothesentests",
+      "calc": "ztest",
+      "check": 0,
+      "contexts": []
+    },
+    {
+      "id": "qm1.e07.z_test_einseitig",
+      "type": "numeric",
+      "topic": "Ein-Stichproben-z-Test",
+      "competency": "hypothesentests",
+      "calc": "ztest2",
+      "check": 0,
+      "contexts": []
+    }
+  ]
+}

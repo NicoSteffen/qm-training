@@ -1,0 +1,308 @@
+{
+  "module": "QM1",
+  "unit": 8,
+  "title": "t-Test",
+  "tasks": [
+    {
+      "id": "qm1.e08.abhaengig_unabhaengig",
+      "type": "single",
+      "topic": "Abhängige und unabhängige Stichproben",
+      "competency": "ttest",
+      "items": [
+        {
+          "prompt": "<p>Dieselben Patient:innen füllen vor und nach einer Therapie einen Angstfragebogen aus. Welcher Test vergleicht die Mittelwerte?</p>",
+          "options": [
+            {
+              "text": "abhängiger t-Test",
+              "correct": true,
+              "explanation": "Messwiederholung an denselben Personen → abhängige Stichproben."
+            },
+            {
+              "text": "unabhängiger t-Test",
+              "correct": false,
+              "explanation": "Die Werte lassen sich paarweise zuordnen – sie sind nicht unabhängig."
+            },
+            {
+              "text": "Ein-Stichproben-t-Test",
+              "correct": false,
+              "explanation": "Es wird kein Mittelwert mit einem Referenzwert verglichen."
+            },
+            {
+              "text": "χ²-Test",
+              "correct": false,
+              "explanation": "Die AV ist metrisch, nicht nominal."
+            }
+          ]
+        },
+        {
+          "prompt": "<p>Personen werden zufällig einer Versuchs- oder Kontrollgruppe zugeteilt; danach wird die Leistung verglichen. Welcher Test?</p>",
+          "options": [
+            {
+              "text": "unabhängiger t-Test",
+              "correct": true,
+              "explanation": "Zufällige Zuteilung → keine Beziehung zwischen den Elementen der Stichproben."
+            },
+            {
+              "text": "abhängiger t-Test",
+              "correct": false,
+              "explanation": "Es gibt keine paarweise Zuordnung."
+            },
+            {
+              "text": "Ein-Stichproben-t-Test",
+              "correct": false,
+              "explanation": "Es werden zwei Gruppen verglichen."
+            },
+            {
+              "text": "Korrelation",
+              "correct": false,
+              "explanation": "Es geht um einen Mittelwertsunterschied, nicht um einen Zusammenhang."
+            }
+          ]
+        },
+        {
+          "prompt": "<p>Die Testleistung einer Stichprobe soll mit dem bekannten Normwert μ<sub>0</sub> = 100 verglichen werden; σ ist unbekannt. Welcher Test?</p>",
+          "options": [
+            {
+              "text": "Ein-Stichproben-t-Test",
+              "correct": true,
+              "explanation": "Vergleich eines Stichprobenmittelwerts mit einem vorgegebenen Wert bei unbekanntem σ²."
+            },
+            {
+              "text": "z-Test (Gauß-Test)",
+              "correct": false,
+              "explanation": "Der z-Test setzt bekanntes σ voraus."
+            },
+            {
+              "text": "unabhängiger t-Test",
+              "correct": false,
+              "explanation": "Es gibt nur eine Stichprobe."
+            },
+            {
+              "text": "abhängiger t-Test",
+              "correct": false,
+              "explanation": "Es gibt keine Messwiederholung."
+            }
+          ]
+        },
+        {
+          "prompt": "<p>Geschwisterpaare werden hinsichtlich ihrer Ängstlichkeit verglichen (jeweils ein Geschwister pro Gruppe). Welcher Test?</p>",
+          "options": [
+            {
+              "text": "abhängiger t-Test",
+              "correct": true,
+              "explanation": "Paare (z. B. Geschwister, Ehepaare) gelten als abhängige Stichproben."
+            },
+            {
+              "text": "unabhängiger t-Test",
+              "correct": false,
+              "explanation": "Die Werte lassen sich paarweise zuordnen."
+            },
+            {
+              "text": "Welch-Test",
+              "correct": false,
+              "explanation": "Der Welch-Test ist eine Variante des unabhängigen t-Tests."
+            },
+            {
+              "text": "χ²-Unabhängigkeitstest",
+              "correct": false,
+              "explanation": "Die AV ist metrisch."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "qm1.e08.voraussetzungen",
+      "type": "multiple",
+      "topic": "Voraussetzungen",
+      "competency": "ttest",
+      "items": [
+        {
+          "prompt": "<p>Welche Voraussetzungen hat der t-Test für unabhängige Stichproben (mit gepoolten Varianzen)?</p>",
+          "options": [
+            {
+              "text": "unabhängige Stichproben",
+              "correct": true,
+              "explanation": "Wird anhand des Studiendesigns beurteilt."
+            },
+            {
+              "text": "metrische AV",
+              "correct": true,
+              "explanation": "Wird anhand des Messinstruments beurteilt."
+            },
+            {
+              "text": "Normalverteilung in beiden Populationen",
+              "correct": true,
+              "explanation": "Prüfung z. B. per Histogramm, QQ-Plot oder Shapiro-Wilk-Test."
+            },
+            {
+              "text": "homogene Varianzen",
+              "correct": true,
+              "explanation": "Prüfung mit dem Levene-Test (F-Test)."
+            },
+            {
+              "text": "gleich große Gruppen",
+              "correct": false,
+              "explanation": "Die Formel erlaubt n<sub>1</sub> ≠ n<sub>2</sub>."
+            }
+          ]
+        },
+        {
+          "prompt": "<p>Der Levene-Test (F-Test) auf Varianzhomogenität ist signifikant. Was folgt daraus?</p>",
+          "options": [
+            {
+              "text": "Die Varianzen sind nicht homogen; der t-Test mit gepoolten Varianzen ist nicht anwendbar.",
+              "correct": true,
+              "explanation": "Dann nutzt man als Näherung den Welch-Test."
+            },
+            {
+              "text": "Der Welch-Test ist eine geeignete Alternative.",
+              "correct": true,
+              "explanation": "Er verwendet die einzelnen Varianzen und korrigierte Freiheitsgrade."
+            },
+            {
+              "text": "Die Mittelwerte unterscheiden sich signifikant.",
+              "correct": false,
+              "explanation": "Der F-Test prüft Varianzen, nicht Mittelwerte."
+            },
+            {
+              "text": "Man darf den t-Test trotzdem unverändert rechnen.",
+              "correct": false,
+              "explanation": "Bei verletzter Voraussetzung entspricht das reale α nicht dem vorgegebenen."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "qm1.e08.einseitig_zweiseitig",
+      "type": "single",
+      "topic": "Ein- und zweiseitige Tests",
+      "competency": "ttest",
+      "items": [
+        {
+          "prompt": "<p>Bei α = .05 und zweiseitiger Fragestellung: Welche Spalte der t-Tabelle nutzen Sie für t<sub>krit</sub>?</p>",
+          "options": [
+            {
+              "text": "1 − α/2 = 0,975",
+              "correct": true,
+              "explanation": "Die 5 % werden auf beide Seiten aufgeteilt (je 2,5 %)."
+            },
+            {
+              "text": "1 − α = 0,95",
+              "correct": false,
+              "explanation": "Das gilt für einseitige Fragestellungen."
+            },
+            {
+              "text": "α = 0,05",
+              "correct": false,
+              "explanation": "Die Tabelle ist nach der Fläche links (1 − …) aufgebaut."
+            },
+            {
+              "text": "α/2 = 0,025",
+              "correct": false,
+              "explanation": "Gesucht ist der rechte kritische Wert, also die Fläche 0,975 links davon."
+            }
+          ]
+        },
+        {
+          "prompt": "<p>Für df = 35 gibt es in der t-Tabelle keinen Eintrag. Wie gehen Sie laut Vorlesung vor?</p>",
+          "options": [
+            {
+              "text": "den nächst-kleineren df-Wert der Tabelle verwenden (hier 30)",
+              "correct": true,
+              "explanation": "Das ist die konservative Regel aus den Folien."
+            },
+            {
+              "text": "den nächst-größeren df-Wert verwenden (hier 40)",
+              "correct": false,
+              "explanation": "Das würde den kritischen Wert zu klein machen."
+            },
+            {
+              "text": "den Mittelwert der beiden Nachbarwerte bilden",
+              "correct": false,
+              "explanation": "So ist es in der Vorlesung nicht vorgesehen."
+            },
+            {
+              "text": "immer z = 1,96 verwenden",
+              "correct": false,
+              "explanation": "Bei geschätzter Varianz nutzt man die t-Verteilung."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "qm1.e08.t_einstichprobe",
+      "type": "numeric",
+      "topic": "Ein-Stichproben-t-Test",
+      "competency": "ttest",
+      "calc": "t.test1",
+      "check": 0,
+      "contexts": [
+        "In einer Studie zur Wirksamkeit eines Entspannungstrainings wurde ein Stresswert erhoben.",
+        "In einem Experiment zur Emotionsinduktion wurde die Stimmung auf einer Skala erfasst.",
+        "In einer Therapieevaluation wurde die Symptombelastung gemessen."
+      ]
+    },
+    {
+      "id": "qm1.e08.t_unabhaengig",
+      "type": "numeric",
+      "topic": "Unabhängiger t-Test",
+      "competency": "ttest",
+      "calc": "t.test",
+      "check": 0,
+      "contexts": [
+        "In einer Studie zur Wirksamkeit eines Entspannungstrainings wurde ein Stresswert erhoben.",
+        "In einem Experiment zur Emotionsinduktion wurde die Stimmung auf einer Skala erfasst.",
+        "In einer Therapieevaluation wurde die Symptombelastung gemessen."
+      ]
+    },
+    {
+      "id": "qm1.e08.t_abhaengig",
+      "type": "numeric",
+      "topic": "Abhängiger t-Test",
+      "competency": "ttest",
+      "calc": "abh_t.test",
+      "check": 1,
+      "contexts": [
+        "In einer Studie zur Wirksamkeit eines Entspannungstrainings wurde ein Stresswert erhoben.",
+        "In einem Experiment zur Emotionsinduktion wurde die Stimmung auf einer Skala erfasst.",
+        "In einer Therapieevaluation wurde die Symptombelastung gemessen."
+      ]
+    },
+    {
+      "id": "qm1.e08.f_test",
+      "type": "numeric",
+      "topic": "F-Test (Levene-Test)",
+      "competency": "ttest",
+      "calc": "levene",
+      "check": 0,
+      "contexts": [
+        "In zwei Gruppen wurde die Leistung in einem Gedächtnistest erfasst."
+      ]
+    },
+    {
+      "id": "qm1.e08.welch",
+      "type": "numeric",
+      "topic": "Welch-Test",
+      "competency": "ttest",
+      "calc": "welch",
+      "check": 0,
+      "contexts": []
+    },
+    {
+      "id": "qm1.e08.cohens_d",
+      "type": "numeric",
+      "topic": "Cohen's d",
+      "competency": "ttest",
+      "calc": "cohend",
+      "check": 0,
+      "contexts": [
+        "In einer Studie zur Wirksamkeit eines Entspannungstrainings wurde ein Stresswert erhoben.",
+        "In einem Experiment zur Emotionsinduktion wurde die Stimmung auf einer Skala erfasst.",
+        "In einer Therapieevaluation wurde die Symptombelastung gemessen."
+      ]
+    }
+  ]
+}

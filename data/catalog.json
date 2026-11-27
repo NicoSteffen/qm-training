@@ -38,32 +38,32 @@
         {
           "n": 7,
           "title": "Hypothesen und Hypothesentests",
-          "file": null
+          "file": "qm1/einheit07.json"
         },
         {
           "n": 8,
           "title": "t-Test",
-          "file": null
+          "file": "qm1/einheit08.json"
         },
         {
           "n": 9,
           "title": "Korrelation",
-          "file": null
+          "file": "qm1/einheit09.json"
         },
         {
           "n": 10,
           "title": "Verfahren für Nominaldaten – χ²-Test",
-          "file": null
+          "file": "qm1/einheit10.json"
         },
         {
           "n": 11,
           "title": "Effektstärke und Power",
-          "file": null
+          "file": "qm1/einheit11.json"
         },
         {
           "n": 12,
           "title": "Übungsaufgaben Schritt-für-Schritt",
-          "file": null
+          "file": "qm1/einheit12.json"
         }
       ],
       "competencies": [

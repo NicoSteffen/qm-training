@@ -1,0 +1,364 @@
+{
+  "module": "QM1",
+  "unit": 9,
+  "title": "Korrelation",
+  "tasks": [
+    {
+      "id": "qm1.e09.cohen_r",
+      "type": "single",
+      "topic": "Interpretation von r",
+      "competency": "korrelation",
+      "items": [
+        {
+          "prompt": "<p>Eine Studie findet r = −0,62. Wie ist die Stärke des Zusammenhangs nach Cohen (1992) einzuordnen?</p>",
+          "options": [
+            {
+              "text": "kein bzw. vernachlässigbarer Zusammenhang",
+              "correct": false,
+              "explanation": "Grenzen nach Cohen: |r| ≥ .10 klein, ≥ .30 mittel, ≥ .50 groß."
+            },
+            {
+              "text": "kleiner (schwacher) Zusammenhang",
+              "correct": false,
+              "explanation": "Grenzen nach Cohen: |r| ≥ .10 klein, ≥ .30 mittel, ≥ .50 groß."
+            },
+            {
+              "text": "mittlerer Zusammenhang",
+              "correct": false,
+              "explanation": "Grenzen nach Cohen: |r| ≥ .10 klein, ≥ .30 mittel, ≥ .50 groß."
+            },
+            {
+              "text": "großer (starker) Zusammenhang",
+              "correct": true,
+              "explanation": "|r| = .62 ≥ .50 → großer Zusammenhang; das negative Vorzeichen gibt nur die Richtung an."
+            }
+          ]
+        },
+        {
+          "prompt": "<p>Eine Studie findet r = 0,34. Wie ist die Stärke des Zusammenhangs nach Cohen (1992) einzuordnen?</p>",
+          "options": [
+            {
+              "text": "kein bzw. vernachlässigbarer Zusammenhang",
+              "correct": false,
+              "explanation": "Grenzen nach Cohen: |r| ≥ .10 klein, ≥ .30 mittel, ≥ .50 groß."
+            },
+            {
+              "text": "kleiner (schwacher) Zusammenhang",
+              "correct": false,
+              "explanation": "Grenzen nach Cohen: |r| ≥ .10 klein, ≥ .30 mittel, ≥ .50 groß."
+            },
+            {
+              "text": "mittlerer Zusammenhang",
+              "correct": true,
+              "explanation": "|r| = .34 liegt zwischen .30 und .50."
+            },
+            {
+              "text": "großer (starker) Zusammenhang",
+              "correct": false,
+              "explanation": "Grenzen nach Cohen: |r| ≥ .10 klein, ≥ .30 mittel, ≥ .50 groß."
+            }
+          ]
+        },
+        {
+          "prompt": "<p>Eine Studie findet r = 0,18. Wie ist die Stärke des Zusammenhangs nach Cohen (1992) einzuordnen?</p>",
+          "options": [
+            {
+              "text": "kein bzw. vernachlässigbarer Zusammenhang",
+              "correct": false,
+              "explanation": "Grenzen nach Cohen: |r| ≥ .10 klein, ≥ .30 mittel, ≥ .50 groß."
+            },
+            {
+              "text": "kleiner (schwacher) Zusammenhang",
+              "correct": true,
+              "explanation": "|r| = .18 liegt zwischen .10 und .30."
+            },
+            {
+              "text": "mittlerer Zusammenhang",
+              "correct": false,
+              "explanation": "Grenzen nach Cohen: |r| ≥ .10 klein, ≥ .30 mittel, ≥ .50 groß."
+            },
+            {
+              "text": "großer (starker) Zusammenhang",
+              "correct": false,
+              "explanation": "Grenzen nach Cohen: |r| ≥ .10 klein, ≥ .30 mittel, ≥ .50 groß."
+            }
+          ]
+        },
+        {
+          "prompt": "<p>Eine Studie findet r = −0,05. Wie ist die Stärke des Zusammenhangs nach Cohen (1992) einzuordnen?</p>",
+          "options": [
+            {
+              "text": "kein bzw. vernachlässigbarer Zusammenhang",
+              "correct": true,
+              "explanation": "|r| = .05 < .10."
+            },
+            {
+              "text": "kleiner (schwacher) Zusammenhang",
+              "correct": false,
+              "explanation": "Grenzen nach Cohen: |r| ≥ .10 klein, ≥ .30 mittel, ≥ .50 groß."
+            },
+            {
+              "text": "mittlerer Zusammenhang",
+              "correct": false,
+              "explanation": "Grenzen nach Cohen: |r| ≥ .10 klein, ≥ .30 mittel, ≥ .50 groß."
+            },
+            {
+              "text": "großer (starker) Zusammenhang",
+              "correct": false,
+              "explanation": "Grenzen nach Cohen: |r| ≥ .10 klein, ≥ .30 mittel, ≥ .50 groß."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "qm1.e09.kovarianz_korrelation",
+      "type": "multiple",
+      "topic": "Kovarianz und Korrelation",
+      "competency": "korrelation",
+      "items": [
+        {
+          "prompt": "<p>Welche Aussagen zur Kovarianz treffen zu?</p>",
+          "options": [
+            {
+              "text": "Sie kann auch negative Werte annehmen.",
+              "correct": true,
+              "explanation": "Bei gegenläufigen Abweichungen ist sie negativ."
+            },
+            {
+              "text": "Ihre Höhe hängt vom Maßstab der Variablen ab.",
+              "correct": true,
+              "explanation": "In cm statt m gemessen ergibt sich eine höhere Kovarianz."
+            },
+            {
+              "text": "Ihr Betrag ist höchstens σ̂<sub>x</sub> · σ̂<sub>y</sub>.",
+              "correct": true,
+              "explanation": "|cov<sub>max</sub>| = σ̂<sub>x</sub> · σ̂<sub>y</sub>."
+            },
+            {
+              "text": "Man kann mit ihr die Stärke verschiedener Zusammenhänge direkt vergleichen.",
+              "correct": false,
+              "explanation": "Dafür braucht man das standardisierte Maß r."
+            }
+          ]
+        },
+        {
+          "prompt": "<p>Welche Aussagen zum Korrelationskoeffizienten r treffen zu?</p>",
+          "options": [
+            {
+              "text": "r liegt immer zwischen −1 und +1.",
+              "correct": true,
+              "explanation": "Er ist die an der maximalen Kovarianz relativierte Kovarianz."
+            },
+            {
+              "text": "r = 0,8 ist doppelt so stark wie r = 0,4.",
+              "correct": false,
+              "explanation": "r ist nicht intervallskaliert; Äquidistanz ist nicht gegeben."
+            },
+            {
+              "text": "r ist maßstabsunabhängig.",
+              "correct": true,
+              "explanation": "Die Kovarianz wird von der Streuung der Merkmale bereinigt."
+            },
+            {
+              "text": "r = 0 bedeutet, dass kein (linearer) Zusammenhang besteht.",
+              "correct": true,
+              "explanation": "Nullkorrelation."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "qm1.e09.pearson_spearman",
+      "type": "single",
+      "topic": "Pearson oder Spearman",
+      "competency": "korrelation",
+      "items": [
+        {
+          "prompt": "<p>Zwei Personen bringen zehn Filme in eine Rangreihe (Platz 1–10). Welche Korrelation berechnen Sie?</p>",
+          "options": [
+            {
+              "text": "Rangkorrelation (Spearman, r<sub>s</sub>)",
+              "correct": true,
+              "explanation": "Rangreihen sind ordinalskaliert."
+            },
+            {
+              "text": "Produkt-Moment-Korrelation (Pearson, r)",
+              "correct": false,
+              "explanation": "Pearson setzt intervallskalierte Variablen voraus."
+            },
+            {
+              "text": "Kovarianz",
+              "correct": false,
+              "explanation": "Die Kovarianz ist unstandardisiert und für Rangdaten nicht vorgesehen."
+            },
+            {
+              "text": "Phi-Koeffizient",
+              "correct": false,
+              "explanation": "φ ist für zwei dichotome Variablen."
+            }
+          ]
+        },
+        {
+          "prompt": "<p>Zwei intervallskalierte Variablen enthalten einen deutlichen Ausreißer. Was empfiehlt die Vorlesung?</p>",
+          "options": [
+            {
+              "text": "die Rangkorrelation (Spearman)",
+              "correct": true,
+              "explanation": "Pearson nutzt Standardabweichungen, die stark von Ausreißern beeinflusst sind."
+            },
+            {
+              "text": "trotzdem Pearson",
+              "correct": false,
+              "explanation": "Ausreißer verzerren r stark."
+            },
+            {
+              "text": "die Kovarianz",
+              "correct": false,
+              "explanation": "Sie ist ebenso empfindlich gegenüber Ausreißern und nicht standardisiert."
+            },
+            {
+              "text": "einen χ²-Test",
+              "correct": false,
+              "explanation": "Der χ²-Test ist für nominale Daten."
+            }
+          ]
+        },
+        {
+          "prompt": "<p>Eine intervallskalierte Variable soll mit einer ordinalen Variable korreliert werden. Was tun Sie?</p>",
+          "options": [
+            {
+              "text": "die intervallskalierte Variable in Ränge umwandeln und r<sub>s</sub> berechnen",
+              "correct": true,
+              "explanation": "Die Variable wird auf Rangskalenniveau herabgestuft."
+            },
+            {
+              "text": "die ordinale Variable als intervallskaliert behandeln und r berechnen",
+              "correct": false,
+              "explanation": "Hochskalieren ist nicht zulässig."
+            },
+            {
+              "text": "keine Korrelation berechnen",
+              "correct": false,
+              "explanation": "Mit der Rangkorrelation ist das möglich."
+            },
+            {
+              "text": "die Kovarianz berechnen",
+              "correct": false,
+              "explanation": "Die Kovarianz ist unstandardisiert."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "qm1.e09.kausalitaet",
+      "type": "single",
+      "topic": "Korrelation und Kausalität",
+      "competency": "korrelation",
+      "items": [
+        {
+          "prompt": "<p>Nach dem 1. Weltkrieg nahmen in Deutschland Storchenzahl und Geburtenrate gleichermaßen ab. Was folgt daraus?</p>",
+          "options": [
+            {
+              "text": "Es kann eine Scheinkorrelation durch ein drittes Merkmal vorliegen.",
+              "correct": true,
+              "explanation": "Gemeinsames Auftreten beweist keine Ursache-Wirkungs-Beziehung."
+            },
+            {
+              "text": "Störche bringen die Kinder.",
+              "correct": false,
+              "explanation": "Eine Korrelation darf nicht als Kausalbeweis gelten."
+            },
+            {
+              "text": "Die Geburtenrate beeinflusst die Zahl der Störche.",
+              "correct": false,
+              "explanation": "Auch diese Richtung ist durch die Korrelation nicht belegt."
+            },
+            {
+              "text": "Die Korrelation muss 0 sein.",
+              "correct": false,
+              "explanation": "Beide nehmen ab – die Korrelation ist positiv."
+            }
+          ]
+        },
+        {
+          "prompt": "<p>Depressivität und Schlafdauer korrelieren negativ. Welche Aussage ist zulässig?</p>",
+          "options": [
+            {
+              "text": "Personen mit höherer Depressivität schlafen tendenziell kürzer.",
+              "correct": true,
+              "explanation": "Das beschreibt den Zusammenhang, ohne Kausalität zu behaupten."
+            },
+            {
+              "text": "Depressivität verursacht kürzeren Schlaf.",
+              "correct": false,
+              "explanation": "Die Wirkrichtung ist durch die Korrelation nicht belegt (Y könnte X verursachen oder ein Drittmerkmal beide)."
+            },
+            {
+              "text": "Kurzer Schlaf verursacht Depressivität.",
+              "correct": false,
+              "explanation": "Auch diese Richtung ist nicht belegt."
+            },
+            {
+              "text": "Es gibt keinen Zusammenhang.",
+              "correct": false,
+              "explanation": "Eine negative Korrelation ist ein Zusammenhang."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "qm1.e09.kovarianz",
+      "type": "numeric",
+      "topic": "Kovarianz",
+      "competency": "korrelation",
+      "calc": "cov",
+      "check": 0,
+      "contexts": [
+        "Eine Psychologin erfasst Schlafdauer (X, in Stunden) und Konzentrationsleistung (Y, Punkte).",
+        "Erfasst wurden Lerndauer (X, Stunden) und Prüfungsleistung (Y, Punkte).",
+        "Erfasst wurden Stresserleben (X) und Schlafqualität (Y) von Studierenden."
+      ]
+    },
+    {
+      "id": "qm1.e09.pearson",
+      "type": "numeric",
+      "topic": "Pearson-Korrelation",
+      "competency": "korrelation",
+      "calc": "cor_pearson",
+      "check": 0,
+      "contexts": [
+        "Eine Psychologin erfasst Schlafdauer (X, in Stunden) und Konzentrationsleistung (Y, Punkte).",
+        "Erfasst wurden Lerndauer (X, Stunden) und Prüfungsleistung (Y, Punkte).",
+        "Erfasst wurden Stresserleben (X) und Schlafqualität (Y) von Studierenden."
+      ]
+    },
+    {
+      "id": "qm1.e09.spearman",
+      "type": "numeric",
+      "topic": "Spearman-Korrelation",
+      "competency": "korrelation",
+      "calc": "cor_spearman",
+      "check": 0,
+      "contexts": [
+        "Zwei Ratergruppen haben Filme nach ihrer Lustigkeit in eine Rangreihe gebracht."
+      ]
+    },
+    {
+      "id": "qm1.e09.r_signifikanz",
+      "type": "numeric",
+      "topic": "Signifikanztest r",
+      "competency": "korrelation",
+      "calc": "cor_sig2",
+      "check": 0,
+      "contexts": [
+        "Eine Psychologin erfasst Schlafdauer (X, in Stunden) und Konzentrationsleistung (Y, Punkte).",
+        "Erfasst wurden Lerndauer (X, Stunden) und Prüfungsleistung (Y, Punkte).",
+        "Erfasst wurden Stresserleben (X) und Schlafqualität (Y) von Studierenden."
+      ]
+    }
+  ]
+}

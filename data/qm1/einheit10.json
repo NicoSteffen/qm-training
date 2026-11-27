@@ -1,0 +1,210 @@
+{
+  "module": "QM1",
+  "unit": 10,
+  "title": "Verfahren für Nominaldaten – χ²-Test",
+  "tasks": [
+    {
+      "id": "qm1.e10.chi2_grundlagen",
+      "type": "multiple",
+      "topic": "χ²-Tests",
+      "competency": "chi2",
+      "items": [
+        {
+          "prompt": "<p>Welche Aussagen zu χ²-Tests treffen zu?</p>",
+          "options": [
+            {
+              "text": "Sie werden bei nominalskalierter AV eingesetzt.",
+              "correct": true,
+              "explanation": "Kategorien werden ausgezählt; Lage- und Streuungsmaße lassen sich nicht berechnen."
+            },
+            {
+              "text": "Verglichen werden beobachtete und unter H<sub>0</sub> erwartete Häufigkeiten.",
+              "correct": true,
+              "explanation": "Das ist das Prinzip aller χ²-Tests."
+            },
+            {
+              "text": "χ² kann negativ werden.",
+              "correct": false,
+              "explanation": "Durch die Quadrierung kann χ² nur positive Werte (bzw. 0) annehmen."
+            },
+            {
+              "text": "Jede begründete Annahme über die Verteilung kann als H<sub>0</sub> dienen.",
+              "correct": true,
+              "explanation": "Eine Besonderheit des χ²-Tests (z. B. Gleichverteilung oder 30 % vs. 70 %)."
+            },
+            {
+              "text": "χ² = 0, wenn beobachtete und erwartete Häufigkeiten übereinstimmen.",
+              "correct": true,
+              "explanation": "Dann sind alle Abweichungen 0."
+            }
+          ]
+        },
+        {
+          "prompt": "<p>Welche Voraussetzungen haben χ²-Tests laut Vorlesung?</p>",
+          "options": [
+            {
+              "text": "Die Einzelbeobachtungen sind unabhängig voneinander.",
+              "correct": true,
+              "explanation": "1. Voraussetzung."
+            },
+            {
+              "text": "Jede Person ist eindeutig einer Kategorie(nkombination) zugeordnet.",
+              "correct": true,
+              "explanation": "2. Voraussetzung."
+            },
+            {
+              "text": "Die erwarteten Häufigkeiten in den Zellen sind größer als 5.",
+              "correct": true,
+              "explanation": "Sonst nutzt man den exakten Test nach Fisher."
+            },
+            {
+              "text": "Die AV ist normalverteilt.",
+              "correct": false,
+              "explanation": "Normalverteilung ist keine Voraussetzung des χ²-Tests."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "qm1.e10.chi2_gerichtet",
+      "type": "single",
+      "topic": "Gerichteter χ²-Test",
+      "competency": "chi2",
+      "items": [
+        {
+          "prompt": "<p>Wann kann ein χ²-Test gerichtet (einseitig) getestet werden?</p>",
+          "options": [
+            {
+              "text": "beim eindimensionalen χ²-Test mit genau 2 Stufen",
+              "correct": true,
+              "explanation": "Dann ist die Richtung der Abweichung eindeutig."
+            },
+            {
+              "text": "beim zweidimensionalen χ²-Test mit 3 × 4 Zellen",
+              "correct": false,
+              "explanation": "Bei mehr Stufen geht die Richtungsinformation durch das Quadrieren verloren."
+            },
+            {
+              "text": "immer",
+              "correct": false,
+              "explanation": "χ²-Tests sind normalerweise ungerichtet."
+            },
+            {
+              "text": "nie",
+              "correct": false,
+              "explanation": "Es gibt den Spezialfall mit genau zwei Stufen."
+            }
+          ]
+        },
+        {
+          "prompt": "<p>Bei einem gerichteten eindimensionalen χ²-Test mit α = .05: Welchen Wert nehmen Sie in der Tabelle an?</p>",
+          "options": [
+            {
+              "text": "α = .10 (das Signifikanzniveau wird verdoppelt)",
+              "correct": true,
+              "explanation": "So in den Folien; χ²<sub>krit</sub> wird dadurch kleiner."
+            },
+            {
+              "text": "α = .025",
+              "correct": false,
+              "explanation": "Das wäre eine Halbierung."
+            },
+            {
+              "text": "α = .05 wie beim ungerichteten Test",
+              "correct": false,
+              "explanation": "Für den gerichteten Test wird α in der Tabelle verdoppelt."
+            },
+            {
+              "text": "α = .01",
+              "correct": false,
+              "explanation": "Das hat mit der Richtung nichts zu tun."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "qm1.e10.df",
+      "type": "numeric",
+      "topic": "Freiheitsgrade",
+      "competency": "chi2",
+      "calc": "chi2_df",
+      "check": 0,
+      "contexts": []
+    },
+    {
+      "id": "qm1.e10.gleichverteilung",
+      "type": "numeric",
+      "topic": "Eindimensionaler χ²-Test",
+      "competency": "chi2",
+      "calc": "chi2_gleich",
+      "check": 0,
+      "contexts": [
+        "In einer Ambulanz wurde ausgezählt, an welchem Wochentag Erstgespräche stattfanden."
+      ]
+    },
+    {
+      "id": "qm1.e10.verhaeltnis",
+      "type": "numeric",
+      "topic": "Eindimensionaler χ²-Test",
+      "competency": "chi2",
+      "calc": "chi2_verh",
+      "check": 0,
+      "contexts": [
+        "Geprüft wird, ob die Verteilung einer Diagnose der aus der Literatur erwarteten Verteilung entspricht."
+      ]
+    },
+    {
+      "id": "qm1.e10.zweidimensional",
+      "type": "numeric",
+      "topic": "Zweidimensionaler χ²-Test",
+      "competency": "chi2",
+      "calc": "chi2_2d",
+      "check": 0,
+      "contexts": [
+        "Untersucht wird, ob Behandlungsgruppe (A/B) und Therapieergebnis (Kategorien K) zusammenhängen."
+      ]
+    },
+    {
+      "id": "qm1.e10.vierfelder",
+      "type": "numeric",
+      "topic": "Vierfelder-χ²-Test",
+      "competency": "chi2",
+      "calc": "chi2_4feld",
+      "check": 0,
+      "contexts": [
+        "Untersucht wird, ob Therapieform (A/B) und Rückfall (K1 = ja, K2 = nein) zusammenhängen."
+      ]
+    },
+    {
+      "id": "qm1.e10.w2",
+      "type": "numeric",
+      "topic": "Effektstärke ŵ²",
+      "competency": "chi2",
+      "calc": "w2",
+      "check": 0,
+      "contexts": []
+    },
+    {
+      "id": "qm1.e10.phi",
+      "type": "numeric",
+      "topic": "Phi-Koeffizient",
+      "competency": "chi2",
+      "calc": "phi",
+      "check": 0,
+      "contexts": [
+        "Erfasst wurden Therapie (X = 1) vs. Warteliste (X = 0) und Therapieerfolg (Y = 1) vs. kein Erfolg (Y = 0)."
+      ]
+    },
+    {
+      "id": "qm1.e10.cramers_index",
+      "type": "numeric",
+      "topic": "Cramérs Index",
+      "competency": "chi2",
+      "calc": "cramersv",
+      "check": 0,
+      "contexts": []
+    }
+  ]
+}

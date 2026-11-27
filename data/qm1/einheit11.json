@@ -1,0 +1,265 @@
+{
+  "module": "QM1",
+  "unit": 11,
+  "title": "Effektstärke und Power",
+  "tasks": [
+    {
+      "id": "qm1.e11.effektstaerke_familien",
+      "type": "single",
+      "topic": "Effektstärken",
+      "competency": "effektstaerke",
+      "items": [
+        {
+          "prompt": "<p>Zu welcher Familie gehört Cohen's d?</p>",
+          "options": [
+            {
+              "text": "d-Familie (Unterschiede zwischen Gruppen)",
+              "correct": true,
+              "explanation": "Cohen's d, Hedges' g und Glass' Δ beschreiben Mittelwertsunterschiede relativ zur Streuung."
+            },
+            {
+              "text": "r-Familie (Zusammenhänge)",
+              "correct": false,
+              "explanation": "Zur r-Familie gehören Korrelationskoeffizienten und Maße aufgeklärter Varianz."
+            },
+            {
+              "text": "χ²-Familie",
+              "correct": false,
+              "explanation": "Diese Einteilung gibt es in der Vorlesung nicht."
+            },
+            {
+              "text": "p-Wert-Familie",
+              "correct": false,
+              "explanation": "p-Werte sind keine Effektstärken."
+            }
+          ]
+        },
+        {
+          "prompt": "<p>Was unterscheidet Glass' Δ von Cohen's d?</p>",
+          "options": [
+            {
+              "text": "Glass' Δ verwendet nur die Standardabweichung der Kontrollgruppe.",
+              "correct": true,
+              "explanation": "Die Kontrollgruppe hat kein Treatment erhalten und gibt die Streuung der Grundgesamtheit eher wieder."
+            },
+            {
+              "text": "Glass' Δ verwendet den Median statt des Mittelwerts.",
+              "correct": false,
+              "explanation": "Auch Glass' Δ nutzt die Mittelwertsdifferenz."
+            },
+            {
+              "text": "Glass' Δ ist auf −1 bis +1 beschränkt.",
+              "correct": false,
+              "explanation": "Wie d ist Δ nicht beschränkt."
+            },
+            {
+              "text": "Glass' Δ gehört zur r-Familie.",
+              "correct": false,
+              "explanation": "Es gehört zur d-Familie."
+            }
+          ]
+        },
+        {
+          "prompt": "<p>Was gilt für den Wertebereich von Cohen's d?</p>",
+          "options": [
+            {
+              "text": "d kann alle reellen Zahlen annehmen, auch Werte über 1.",
+              "correct": true,
+              "explanation": "d ist von −∞ bis +∞ definiert; das Vorzeichen gibt nur die Richtung an."
+            },
+            {
+              "text": "d liegt immer zwischen −1 und +1.",
+              "correct": false,
+              "explanation": "Das gilt für r, nicht für d."
+            },
+            {
+              "text": "d kann nicht negativ sein.",
+              "correct": false,
+              "explanation": "Negative Werte zeigen einen Effekt in die umgekehrte Richtung."
+            },
+            {
+              "text": "d liegt zwischen 0 und 1.",
+              "correct": false,
+              "explanation": "Das gilt z. B. für aufgeklärte Varianz."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "qm1.e11.cohen_d_faustregel",
+      "type": "single",
+      "topic": "Interpretation von d",
+      "competency": "effektstaerke",
+      "items": [
+        {
+          "prompt": "<p>Eine Studie berichtet d = 0,35. Wie ist der Effekt nach Cohen (1988) einzuordnen?</p>",
+          "options": [
+            {
+              "text": "kein nennenswerter Effekt",
+              "correct": false,
+              "explanation": "Faustregel: klein ab 0,2, mittel ab 0,5, groß ab 0,8 (Betrag)."
+            },
+            {
+              "text": "kleiner Effekt",
+              "correct": true,
+              "explanation": "0,35 liegt zwischen 0,2 und 0,5."
+            },
+            {
+              "text": "mittlerer Effekt",
+              "correct": false,
+              "explanation": "Faustregel: klein ab 0,2, mittel ab 0,5, groß ab 0,8 (Betrag)."
+            },
+            {
+              "text": "großer Effekt",
+              "correct": false,
+              "explanation": "Faustregel: klein ab 0,2, mittel ab 0,5, groß ab 0,8 (Betrag)."
+            }
+          ]
+        },
+        {
+          "prompt": "<p>Eine Studie berichtet d = −0,9. Wie ist der Effekt nach Cohen (1988) einzuordnen?</p>",
+          "options": [
+            {
+              "text": "kein nennenswerter Effekt",
+              "correct": false,
+              "explanation": "Faustregel: klein ab 0,2, mittel ab 0,5, groß ab 0,8 (Betrag)."
+            },
+            {
+              "text": "kleiner Effekt",
+              "correct": false,
+              "explanation": "Faustregel: klein ab 0,2, mittel ab 0,5, groß ab 0,8 (Betrag)."
+            },
+            {
+              "text": "mittlerer Effekt",
+              "correct": false,
+              "explanation": "Faustregel: klein ab 0,2, mittel ab 0,5, groß ab 0,8 (Betrag)."
+            },
+            {
+              "text": "großer Effekt",
+              "correct": true,
+              "explanation": "|−0,9| ≥ 0,8; das Vorzeichen zeigt nur die Richtung."
+            }
+          ]
+        },
+        {
+          "prompt": "<p>Eine Studie berichtet d = 0,6. Wie ist der Effekt nach Cohen (1988) einzuordnen?</p>",
+          "options": [
+            {
+              "text": "kein nennenswerter Effekt",
+              "correct": false,
+              "explanation": "Faustregel: klein ab 0,2, mittel ab 0,5, groß ab 0,8 (Betrag)."
+            },
+            {
+              "text": "kleiner Effekt",
+              "correct": false,
+              "explanation": "Faustregel: klein ab 0,2, mittel ab 0,5, groß ab 0,8 (Betrag)."
+            },
+            {
+              "text": "mittlerer Effekt",
+              "correct": true,
+              "explanation": "0,6 liegt zwischen 0,5 und 0,8."
+            },
+            {
+              "text": "großer Effekt",
+              "correct": false,
+              "explanation": "Faustregel: klein ab 0,2, mittel ab 0,5, groß ab 0,8 (Betrag)."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "qm1.e11.power",
+      "type": "multiple",
+      "topic": "Statistische Power",
+      "competency": "effektstaerke",
+      "items": [
+        {
+          "prompt": "<p>Welche Aussagen zur statistischen Power treffen zu?</p>",
+          "options": [
+            {
+              "text": "Power = 1 − β",
+              "correct": true,
+              "explanation": "β ist die Wahrscheinlichkeit für einen Fehler 2. Art."
+            },
+            {
+              "text": "Power ist die Wahrscheinlichkeit, eine falsche Nullhypothese korrekt zurückzuweisen.",
+              "correct": true,
+              "explanation": "So die Definition in den Folien."
+            },
+            {
+              "text": "Bei hoher Power werden auch kleine, praktisch unbedeutende Effekte schnell signifikant.",
+              "correct": true,
+              "explanation": "Deshalb sollte man zusätzlich Effektstärken betrachten."
+            },
+            {
+              "text": "Power hängt nicht von der Stichprobengröße ab.",
+              "correct": false,
+              "explanation": "Power ist eine Funktion von Effektstärke, N, Verfahren und α."
+            }
+          ]
+        },
+        {
+          "prompt": "<p>Was wird bei einer Poweranalyse zur Stichprobenplanung immer berücksichtigt?</p>",
+          "options": [
+            {
+              "text": "das Signifikanzniveau (i. d. R. α = .05)",
+              "correct": true,
+              "explanation": "1. Faktor."
+            },
+            {
+              "text": "die gewünschte Power (i. d. R. mindestens 0,8)",
+              "correct": true,
+              "explanation": "2. Faktor."
+            },
+            {
+              "text": "die vermutete Effektstärke",
+              "correct": true,
+              "explanation": "3. Faktor – etwa aus Vor- oder Pilotstudien."
+            },
+            {
+              "text": "der p-Wert der geplanten Studie",
+              "correct": false,
+              "explanation": "Der ist vor der Studie noch nicht bekannt."
+            },
+            {
+              "text": "Die Poweranalyse sollte nach der Datenerhebung erfolgen.",
+              "correct": false,
+              "explanation": "Sie sollte vor der Studie durchgeführt werden."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "qm1.e11.cohens_d",
+      "type": "numeric",
+      "topic": "Cohen's d",
+      "competency": "effektstaerke",
+      "calc": "cohend",
+      "check": 0,
+      "contexts": [
+        "In einer Studie wurde die Zufriedenheit von zwei unterschiedlich vergüteten Versuchspersonengruppen erfasst."
+      ]
+    },
+    {
+      "id": "qm1.e11.d_aus_t",
+      "type": "numeric",
+      "topic": "Cohen's d aus t",
+      "competency": "effektstaerke",
+      "calc": "d_aus_t",
+      "check": 0,
+      "contexts": []
+    },
+    {
+      "id": "qm1.e11.aufgeklaerte_varianz",
+      "type": "numeric",
+      "topic": "Aufgeklärte Varianz",
+      "competency": "effektstaerke",
+      "calc": "r2",
+      "check": 0,
+      "contexts": []
+    }
+  ]
+}

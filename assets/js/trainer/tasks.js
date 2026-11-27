@@ -711,7 +711,7 @@ const C2k = subsup(mi('χ'), mt('krit'), mn(2));
 const FCHI1 = M(C2, mo('='), SIGMA(row(mi('i'), mo('='), mn(1)), mi('k')), frac(sq(row(sub(mi('f'), mi('bi')), mo('−'), sub(mi('f'), mi('ei')))), sub(mi('f'), mi('ei'))), mo(','), sp, mi('df'), mo('='), mi('k'), mo('−'), mn(1));
 
 def('χ²-Tests', 'chi2_df', 'Freiheitsgrade beim χ²-Test', (R) => {
-  const twoD = R.next() < 0.6; const k = R.int(2, 5); const l = R.int(2, 5);
+  const twoD = R.next() < 0.6; const k = R.int(2, 8); const l = R.int(2, 6);
   const df = twoD ? (k - 1) * (l - 1) : k - 1;
   return { prompt: twoD ? P(`Für einen zweidimensionalen χ²-Test liegt eine Kreuztabelle mit k = ${k} Zeilen und l = ${l} Spalten vor. Wie viele Freiheitsgrade hat der Test?`)
       : P(`Ein eindimensionaler χ²-Test prüft die Verteilung einer Variable mit k = ${k} Kategorien. Wie viele Freiheitsgrade hat der Test?`),
@@ -795,21 +795,21 @@ def('χ²-Tests', 'chi2_4feld', 'Vierfelder-χ²-Test', (R) => {
 
 /* ---------- Multiples Testen ---------- */
 def('Multiples Testen', 'alpha_kumulierung', 'α-Fehler-Kumulierung', (R) => {
-  const k = R.int(2, 10); const res = r4(1 - 0.95 ** k);
+  const k = R.int(2, 20); const al = R.pick([0.05, 0.05, 0.01, 0.1]); const q = 1 - al; const res = r4(1 - q ** k);
   const Pm = row(mi('P'), par(mt('mind. 1 Fehler 1. Art')));
-  return { prompt: P(`Eine Forscherin führt statt einem Test insgesamt k = ${k} Tests durch, jeweils zum Signifikanzniveau α = .05. Berechnen Sie die Wahrscheinlichkeit, mindestens einen Fehler 1. Art zu begehen.`),
+  return { prompt: P(`Eine Forscherin führt statt einem Test insgesamt k = ${k} unabhängige Tests durch, jeweils zum Signifikanzniveau α = ${num(al)}. Berechnen Sie die Wahrscheinlichkeit, mindestens einen Fehler 1. Art zu begehen.`),
     formula: M(sup(mi('α'), mo('′')), mo('='), mn(1), mo('−'), sup(par(row(mn(1), mo('−'), mi('α'))), mi('k'))),
-    steps: M(Pm, mo('='), mn(1), mo('−'), sup(mn('0,95'), mn(k)), mo('='), mn(1), mo('−'), mn(r4(0.95 ** k), 4), mo('='), mn(res, 4)),
+    steps: M(Pm, mo('='), mn(1), mo('−'), sup(mn(q), mn(k)), mo('='), mn(1), mo('−'), mn(r4(q ** k), 4), mo('='), mn(res, 4)),
     solution: M(Pm, mo('='), mn(res, 4)), checks: [chk('Wahrscheinlichkeit', res, 0.002)] };
 });
 // Formel wie in den Folien (QM I, Einheit 7: „α-Fehler Adjustierung nach Bonferroni“).
 def('Multiples Testen', 'bonferroni', 'α-Adjustierung nach Bonferroni', (R) => {
-  const k = R.int(2, 10); const inner = r4(0.95 ** (1 / k)); const res = r4(1 - 0.95 ** (1 / k));
+  const k = R.int(2, 20); const al = R.pick([0.05, 0.05, 0.01, 0.1]); const q = 1 - al; const inner = r4(q ** (1 / k)); const res = r4(1 - q ** (1 / k));
   const A = sub(mi('α'), mt('adj'));
-  return { prompt: P(`Eine Forscherin führt insgesamt k = ${k} Tests zur Prüfung einer Hypothese durch. Berechnen Sie das adjustierte Signifikanzniveau α<sub>adj</sub> nach Bonferroni für α = .05 (Formel aus der Vorlesung).`),
+  return { prompt: P(`Eine Forscherin führt insgesamt k = ${k} Tests zur Prüfung einer Hypothese durch. Berechnen Sie das adjustierte Signifikanzniveau α<sub>adj</sub> nach Bonferroni für α = ${num(al)} (Formel aus der Vorlesung).`),
     formula: M(A, mo('='), mn(1), mo('−'), sup(par(row(mn(1), mo('−'), mi('α'))), row(mn(1), mo('/'), mi('k')))),
-    steps: M(A, mo('='), mn(1), mo('−'), sup(par(row(mn(1), mo('−'), mn('0,05'))), row(mn(1), mo('/'), mn(k))), mo('='), mn(1), mo('−'), mn(inner, 4), mo('='), mn(res, 4)),
-    solution: M(A, mo('='), mn(res, 4)) + P(`<span class="small muted">Zum Vergleich: Die vereinfachte Variante α / k ergäbe ${num(0.05 / k, 4)}.</span>`),
+    steps: M(A, mo('='), mn(1), mo('−'), sup(par(row(mn(1), mo('−'), mn(al))), row(mn(1), mo('/'), mn(k))), mo('='), mn(1), mo('−'), mn(inner, 4), mo('='), mn(res, 4)),
+    solution: M(A, mo('='), mn(res, 4)) + P(`<span class="small muted">Zum Vergleich: Die vereinfachte Variante α / k ergäbe ${num(al / k, 4)}.</span>`),
     checks: [chk(m(A), res, 0.0006)] };
 });
 def('Multiples Testen', 'fdr', 'FDR-Korrektur (Benjamini-Hochberg)', (R) => {

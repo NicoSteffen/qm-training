@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>QM-Training – Dozentenseite</title>
+  <link rel="stylesheet" href="../assets/css/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <span class="title">QM-Training · Dozentenseite</span>
+    <div class="brand"><strong>Charlotte Fresenius</strong>Hochschule · Psychologische Methodenlehre</div>
+  </header>
+  <main>
+    <hr class="rule" style="margin-top:0">
+
+    <p class="notice mock small">Prototyp: Der geschützte Endpunkt ist noch simuliert und akzeptiert jedes nicht leere Zugangstoken.
+      Im Live-Betrieb prüft der Cloudflare Worker das Token und liefert <strong>ausschließlich</strong> Code und Fortschritt in %.</p>
+
+    <form class="login-form" id="admin-form" autocomplete="off" style="max-width:520px">
+      <input type="password" id="token" placeholder="Zugangstoken" aria-label="Zugangstoken" required>
+      <button type="submit">Fortschritt laden</button>
+    </form>
+    <p id="admin-msg" class="error-text" role="alert"></p>
+
+    <section id="result" hidden>
+      <h2>Fortschritt nach Code</h2>
+      <p class="muted small">Angezeigt werden nur Code und Fortschritt (Anteil richtig gelöster Aufgaben). Einzelantworten, Fehler und Analysen sind nicht abrufbar.</p>
+      <table class="admin-table">
+        <thead><tr><th scope="col">Code</th><th scope="col" class="num">Fortschritt</th></tr></thead>
+        <tbody id="rows"></tbody>
+      </table>
+      <div class="actions"><button type="button" class="secondary" id="csv">Als CSV exportieren</button></div>
+    </section>
+  </main>
+
+  <script type="module">
+    import { mockServer } from '../assets/js/backend.js';
+
+    let data = [];
+    document.getElementById('admin-form').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const msg = document.getElementById('admin-msg');
+      msg.textContent = '';
+      try {
+        data = await mockServer.adminProgress(document.getElementById('token').value.trim());
+      } catch {
+        msg.textContent = 'Zugriff verweigert.';
+        return;
+      }
+      const tbody = document.getElementById('rows');
+      tbody.innerHTML = '';
+      for (const row of data) {
+        const tr = document.createElement('tr');
+        const c = document.createElement('td'); c.textContent = row.code;
+        const p = document.createElement('td'); p.className = 'num'; p.textContent = `${row.progress} %`;
+        tr.append(c, p);
+        tbody.appendChild(tr);
+      }
+      document.getElementById('result').hidden = false;
+    });
+
+    document.getElementById('csv').addEventListener('click', () => {
+      const csv = 'code;fortschritt_prozent\n' + data.map((r) => `${r.code};${r.progress}`).join('\n');
+      const url = URL.createObjectURL(new Blob(['﻿' + csv], { type: 'text/csv;charset=utf-8' }));
+      const a = Object.assign(document.createElement('a'), { href: url, download: 'qm-training-fortschritt.csv' });
+      a.click();
+      URL.revokeObjectURL(url);
+    });
+  </script>
+</body>
+</html>

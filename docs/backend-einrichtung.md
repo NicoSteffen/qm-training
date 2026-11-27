@@ -1,0 +1,145 @@
+# Backend und Veröffentlichung einrichten (Cloudflare)
+
+Ein einziger Cloudflare Worker liefert **die App und die API** aus. Die Daten liegen in einer D1-Datenbank,
+deren Speicherort auf die **EU** beschränkt ist. Zeitaufwand beim ersten Mal: etwa 30–45 Minuten.
+
+> Alle Befehle werden im **Terminal** ausgeführt (Mac: Programme → Dienstprogramme → Terminal).
+> Wenn etwas nicht klappt: die komplette Fehlermeldung kopieren und an Claude schicken.
+
+---
+
+## Schritt 1 – Voraussetzungen prüfen
+
+```bash
+node -v
+```
+
+Es sollte eine Versionsnummer ab `v20` erscheinen. Falls „command not found“: Node.js (LTS) von nodejs.org installieren.
+
+## Schritt 2 – In den Worker-Ordner wechseln und Werkzeuge installieren
+
+```bash
+cd "/Users/nicosteffen/Documents/01 Arbeit/01 CFH/01 Stephan Goerigk/R/Github Repositories/qm-training/qm-training/worker"
+```
+
+```bash
+npm install
+```
+
+Hinweise wie „install scripts blocked“ können ignoriert werden.
+
+## Schritt 3 – Mit Cloudflare verbinden
+
+```bash
+npx wrangler login
+```
+
+Ein Browserfenster öffnet sich → mit dem Cloudflare-Konto anmelden → **Allow**. Im Terminal erscheint „Successfully logged in“.
+
+## Schritt 4 – Datenbank anlegen (nur in der EU)
+
+```bash
+npx wrangler d1 create qm-training --jurisdiction eu
+```
+
+Die Ausgabe enthält eine Zeile `database_id = "…"`. Diese ID in `worker/wrangler.toml` bei
+`database_id = "HIER-DIE-DATABASE-ID-EINTRAGEN"` einsetzen (die ID ist kein Geheimnis und darf ins Repository).
+
+## Schritt 5 – Tabellen anlegen
+
+```bash
+npx wrangler d1 execute qm-training --remote --file=schema.sql
+```
+
+Erwartet: „… commands executed successfully“.
+
+## Schritt 6 – App und API veröffentlichen
+
+```bash
+npx wrangler deploy
+```
+
+Beim allerersten Mal fragt Cloudflare evtl. nach einer **workers.dev-Subdomain** (frei wählbar, z. B. `cfh-methoden`).
+Am Ende steht die Adresse, z. B. `https://qm-training.cfh-methoden.workers.dev`. Sie ist ab jetzt erreichbar.
+
+## Schritt 7 – Zugangstoken für die Dozentenseite festlegen
+
+Ein zufälliges Token erzeugen und **im Passwortmanager speichern**:
+
+```bash
+openssl rand -base64 24
+```
+
+Dann bei Cloudflare hinterlegen (der Befehl fragt nach dem Wert – das Token einfügen, Enter):
+
+```bash
+npx wrangler secret put ADMIN_TOKEN
+```
+
+Das Token liegt nur bei Cloudflare, nie im Repository.
+
+## Schritt 8 – Codes für das Semester erzeugen und einspielen
+
+Beispiel: 120 Codes für QM I im Wintersemester 2026:
+
+```bash
+npm run codes -- QM1 WS2026 120
+```
+
+Es entstehen zwei Dateien im Ordner `worker/` (beide vom Repository ausgeschlossen):
+
+- `codes-QM1-WS2026.sql` – in die Datenbank einspielen:
+
+  ```bash
+  npx wrangler d1 execute qm-training --remote --file=codes-QM1-WS2026.sql
+  ```
+
+- `codes-QM1-WS2026.csv` – Liste zum Verteilen. **Die Zuordnung Code ↔ Person** führt der Lehrstuhl intern
+  (z. B. auf dem Lehrstuhl-Laufwerk) – nie im Repository, nie in Cloudflare.
+
+Danach die `.sql`-Datei löschen und die `.csv` an den internen Ablageort verschieben.
+
+## Schritt 9 – Testen
+
+1. Adresse aus Schritt 6 öffnen, mit einem Code aus der CSV anmelden, eine Aufgabe lösen.
+2. `…/admin/` öffnen, Token aus Schritt 7 eingeben → Tabelle mit Code und Fortschritt.
+3. Mit `test` anmelden → funktioniert wie bisher, speichert nur im Browser.
+
+---
+
+## Später: Änderungen veröffentlichen
+
+Nach jeder Änderung an Aufgaben oder App (im Ordner `worker/`):
+
+```bash
+npx wrangler deploy
+```
+
+## Lokal testen mit echtem Backend (optional)
+
+```bash
+npx wrangler d1 execute qm-training --local --file=schema.sql
+```
+
+```bash
+npx wrangler dev
+```
+
+Dann <http://localhost:8787> öffnen (lokale Testdatenbank, eigenes Token in `worker/.dev.vars`: `ADMIN_TOKEN=…`).
+Der bisherige Weg (`python3 -m http.server 8000`) nutzt weiterhin den simulierten Mock mit `demo1`–`demo3`.
+
+## Löschen am Semesterende
+
+Alle Daten eines Semesters (Versuche werden über die Codes mitgelöscht):
+
+```bash
+npx wrangler d1 execute qm-training --remote --command="PRAGMA foreign_keys = ON; DELETE FROM attempts WHERE code IN (SELECT code FROM codes WHERE semester = 'WS2026'); DELETE FROM codes WHERE semester = 'WS2026';"
+```
+
+## Was gespeichert wird (Datenschutz)
+
+- `codes`: Code, Modul, Semester, Anlagedatum.
+- `attempts`: Code, Aufgaben-ID, Variante, Runde, richtig/falsch, „Lösung angezeigt“, Versuchsnummer, Zeitpunkt (minutengenau).
+- Keine Namen, keine E-Mail-Adressen, keine IP-Adressen; Worker-Logs sind abgeschaltet (`observability.enabled = false`).
+- Die Dozentenseite erhält vom Server **nur** Code und Fortschritt in %.
+- Speicherort der Datenbank: EU (`--jurisdiction eu`).

@@ -1,7 +1,7 @@
 # QM-Training (Prototyp)
 
 Interaktive Übungsplattform für Quantitative Methoden I und II (Bachelor Psychologie, CFH).
-Statisches HTML/CSS/JS ohne Build-Schritt; später auf GitHub Pages. Konzept und Regeln: `CLAUDE.md`, `docs/`.
+Statisches HTML/CSS/JS ohne Build-Schritt; veröffentlicht über einen Cloudflare Worker (App + API, siehe `docs/backend-einrichtung.md`). Konzept und Regeln: `CLAUDE.md`, `docs/`.
 
 ## Lokal öffnen
 
@@ -88,7 +88,7 @@ Gespeichert wird je Versuch nur: `task_id`, `variant`, `round`, `correct`, `reve
 
 ## Noch offen
 
-- Cloudflare Worker + D1 (`worker/`) ersetzen den MockServer; Schnittstelle bleibt `login / getAttempts / saveAttempt / adminProgress`.
+- Backend ist vorbereitet (`worker/`), Einrichtung bei Cloudflare: `docs/backend-einrichtung.md`. Lokal (Port ≠ 8787) läuft weiter der Mock.
 - Schriften (Cabin, Noto Sans) selbst hosten – kein Google-Fonts-CDN.
 - Änderungen gegenüber den Altaufgaben: `docs/prototyp-aenderungen.md`.
 - Statistiktrainer: Formeln und Rundungsregeln 1:1 aus der Shiny-App übernommen – noch mit den Folien abgleichen.

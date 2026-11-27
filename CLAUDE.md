@@ -20,8 +20,10 @@ Ersetzt die bisherigen learnr/exams2learnr-Übungen (liegen unter `legacy/`).
 - Design orientiert sich an den Folien des Lehrstuhls.
 
 ## Architektur
-- Frontend: statisch, GitHub Pages (öffentliches Repo). Keine Geheimnisse im Repo.
-- Backend: Cloudflare Worker (`worker/`) + Cloudflare D1.
+- Veröffentlichung: Cloudflare Worker mit Static Assets (`worker/`) liefert App **und** API unter einer Adresse aus
+  (Entscheidung 27.11.2026 statt GitHub Pages). Veröffentlicht wird nur, was `worker/scripts/build.mjs` kopiert.
+  Keine Geheimnisse im Repo (Dozenten-Token nur als Cloudflare-Secret). Einrichtung: `docs/backend-einrichtung.md`.
+- Backend: Cloudflare Worker (`worker/src/index.js`) + Cloudflare D1 (`worker/schema.sql`, Speicherort EU).
   - Tabelle `codes`: gültige Codes + Modul (QM1/QM2). Codes nur in D1, nie im Repo.
   - Tabelle `attempts`: code, task_id, variant, correct, attempt_no, timestamp.
 - Code `test`: kein Schreiben ins Backend, Fortschritt nur im localStorage.

@@ -35,13 +35,14 @@
 
       <p class="small">Ohne Anmeldung frei rechnen üben: <a href="trainer.html">Statistiktrainer</a> (zählt nicht in den Fortschritt).</p>
 
-      <p class="notice mock small">Prototyp: Das Backend ist noch simuliert. Demo-Codes: <code>demo1</code>, <code>demo2</code>, <code>demo3</code> (QM I).
+      <p class="notice mock small" id="mock-note">Prototyp: Das Backend ist noch simuliert. Demo-Codes: <code>demo1</code>, <code>demo2</code>, <code>demo3</code> (QM I).
         Daten bleiben in diesem Browser.</p>
     </div>
   </main>
 
   <script type="module">
-    import { login, session } from './assets/js/backend.js';
+    import { login, session, isMock } from './assets/js/backend.js';
+    document.getElementById('mock-note').hidden = !isMock;
     import { loadCatalog } from './assets/js/catalog.js';
 
     const form = document.getElementById('login-form');

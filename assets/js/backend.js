@@ -13,6 +13,7 @@
 // revealed = true markiert „Lösung anzeigen“ (zählt nie als gelöst).
 
 import { loadAllTasks } from './catalog.js';
+import { BACKEND, API_BASE } from './config.js';
 
 export const TEST_CODE = 'test';
 
@@ -148,22 +149,56 @@ class MockServer {
   async resetAll() { try { localStorage.removeItem(MOCK_KEY); } catch { /* egal */ } }
 }
 
+/* ------------------------------------------------------------------ */
+/* Echtes Backend: Cloudflare Worker + D1 (worker/src/index.js)        */
+/* ------------------------------------------------------------------ */
+class WorkerBackend {
+  async call(path, { method = 'GET', token, body } = {}) {
+    const res = await fetch(`${API_BASE}/api${path}`, {
+      method,
+      headers: { 'Content-Type': 'application/json', ...(token ? { Authorization: `Bearer ${token}` } : {}) },
+      body: body ? JSON.stringify(body) : undefined,
+      cache: 'no-store',
+    });
+    const data = await res.json().catch(() => ({}));
+    if (!res.ok) { const e = new Error(data.error || `HTTP ${res.status}`); e.status = res.status; throw e; }
+    return data;
+  }
+  async login(code) {
+    try { return await this.call('/login', { method: 'POST', body: { code } }); } catch (e) { if (e.status === 401) return { ok: false }; throw e; }
+  }
+  getAttempts(code) { return this.call('/attempts', { token: code }); }
+  saveAttempt(code, _module, attempt) { return this.call('/attempts', { method: 'POST', token: code, body: attempt }); }
+  async adminProgress(token) {
+    const cat = await (await fetch(new URL('../../data/catalog.json', import.meta.url), { cache: 'no-cache' })).json();
+    const tasks = {};
+    for (const [id, m] of Object.entries(cat.modules)) {
+      if (!m.available) continue;
+      try { tasks[id] = (await loadAllTasks(id)).map((t) => t.id); } catch { tasks[id] = []; }
+    }
+    return this.call('/admin/progress', { method: 'POST', token, body: { tasks } });
+  }
+}
+
 const local = new LocalBackend();
 export const mockServer = new MockServer();
+/** Backend für Codes ≠ test: Mock (lokal) oder Worker (veröffentlicht), siehe config.js */
+export const server = BACKEND === 'worker' ? new WorkerBackend() : mockServer;
+export const isMock = BACKEND !== 'worker';
 
 /** Anmeldung: `test` braucht kein Backend */
 export async function login(rawCode) {
   const code = normalizeCode(rawCode);
   if (!code) return { ok: false, reason: 'leer' };
   if (code === TEST_CODE) return { ok: true, code, module: null, isTest: true };
-  const res = await mockServer.login(code);
+  const res = await server.login(code);
   return res.ok ? { ok: true, code, module: res.module, isTest: false } : { ok: false, reason: 'unbekannt' };
 }
 
 /** Backend für die aktuelle Sitzung */
 export function backendFor(sess) {
   const isTest = sess.code === TEST_CODE;
-  const impl = isTest ? local : mockServer;
+  const impl = isTest ? local : server;
   return {
     isTest,
     getAttempts: () => impl.getAttempts(sess.code, sess.module),
@@ -175,7 +210,7 @@ export function backendFor(sess) {
           ...attempt, attempt_no: prior + 1, timestamp: new Date().toISOString(),
         });
       }
-      return mockServer.saveAttempt(sess.code, sess.module, attempt);
+      return server.saveAttempt(sess.code, sess.module, attempt);
     },
     reset: isTest ? () => local.reset(sess.module) : null,
   };

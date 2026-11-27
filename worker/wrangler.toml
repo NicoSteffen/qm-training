@@ -1,0 +1,36 @@
+# Cloudflare Worker für das QM-Training.
+# Keine Geheimnisse in dieser Datei! Das Dozenten-Token wird mit
+#   npx wrangler secret put ADMIN_TOKEN
+# gesetzt und liegt nur bei Cloudflare.
+
+name = "qm-training"   # Adresse: https://qm-training.<ihr-subdomain>.workers.dev
+main = "src/index.js"
+compatibility_date = "2025-09-01"
+
+# Vor jedem Start/Deployment die öffentlichen Dateien nach worker/dist kopieren
+[build]
+command = "node scripts/build.mjs"
+watch_dir = ["../assets", "../data", "../admin"]
+
+# Datensparsam: keine Worker-Logs (Cloudflare würde sonst Anfragen inkl. Metadaten protokollieren).
+[observability]
+enabled = false
+
+# Die App selbst (HTML/CSS/JS/Aufgaben) wird vom selben Worker ausgeliefert ("Static Assets").
+# Damit laufen App und API unter derselben Adresse – kein CORS, ein Deployment.
+# Veröffentlicht wird nur worker/dist – das erzeugt `npm run build` aus den öffentlichen Dateien
+# (index.html, app.html, trainer.html, admin/, assets/, data/). Folien, Altaufgaben usw. landen nie online.
+[assets]
+directory = "dist"
+not_found_handling = "404-page"
+
+[vars]
+# Nur nötig, wenn die App von einer ANDEREN Adresse aus die API aufruft (z. B. lokaler Python-Server).
+# Bei Auslieferung über diesen Worker (Normalfall) ist nichts einzutragen.
+ALLOWED_ORIGINS = "http://localhost:8000"
+
+[[d1_databases]]
+binding = "DB"
+database_name = "qm-training"
+# Wird beim Einrichten durch die ID ersetzt, die `npx wrangler d1 create` ausgibt (Schritt 4 der Anleitung).
+database_id = "HIER-DIE-DATABASE-ID-EINTRAGEN"

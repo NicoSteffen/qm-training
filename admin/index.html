@@ -15,7 +15,7 @@
   <main>
     <hr class="rule" style="margin-top:0">
 
-    <p class="notice mock small">Prototyp: Der geschützte Endpunkt ist noch simuliert und akzeptiert jedes nicht leere Zugangstoken.
+    <p class="notice mock small" id="mock-note">Prototyp: Der geschützte Endpunkt ist noch simuliert und akzeptiert jedes nicht leere Zugangstoken.
       Im Live-Betrieb prüft der Cloudflare Worker das Token und liefert <strong>ausschließlich</strong> Code und Fortschritt in %.</p>
 
     <form class="login-form" id="admin-form" autocomplete="off" style="max-width:520px">
@@ -36,7 +36,8 @@
   </main>
 
   <script type="module">
-    import { mockServer } from '../assets/js/backend.js';
+    import { server, isMock } from '../assets/js/backend.js';
+    document.getElementById('mock-note').hidden = !isMock;
 
     let data = [];
     document.getElementById('admin-form').addEventListener('submit', async (e) => {
@@ -44,7 +45,7 @@
       const msg = document.getElementById('admin-msg');
       msg.textContent = '';
       try {
-        data = await mockServer.adminProgress(document.getElementById('token').value.trim());
+        data = await server.adminProgress(document.getElementById('token').value.trim());
       } catch {
         msg.textContent = 'Zugriff verweigert.';
         return;

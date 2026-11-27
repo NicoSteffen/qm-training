@@ -487,9 +487,9 @@ def('t-Tests & Varianzvergleich', 't.test', 'Unabhängiger t-Test (zweiseitig)',
 def('t-Tests & Varianzvergleich', 't.test2', 'Unabhängiger t-Test (einseitig)', (R) => ttestInd(R, false));
 
 function ttestDep(R, two) {
-  const d = genGroups(R, 2); const [t0, t1] = d.groups; const n = t0.length;
-  const diff = t0.map((v, i) => v - t1[i]);
-  if (!hasSpread(diff)) diff[0] += 1;
+  let d; let diff;
+  do { d = genGroups(R, 2); diff = d.groups[0].map((v, i) => v - d.groups[1][i]); } while (!hasSpread(diff));
+  const [t0, t1] = d.groups; const n = t0.length;
   const md = r2(S.mean(diff)); const sdd = r2(S.sd(diff)); const sqn = r2(Math.sqrt(n)); const se = r2(sdd / sqn); const temp = r2(md / se);
   const df = n - 1; const crit = r3(S.qt(two ? 0.975 : 0.95, df));
   const pv = r3(two ? 2 * S.pt(-Math.abs(temp), df) : 1 - S.pt(temp, df));

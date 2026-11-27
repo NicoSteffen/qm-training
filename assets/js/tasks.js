@@ -6,7 +6,9 @@ import { generators } from './generators.js';
 import { loadPool } from './catalog.js';
 import { renderNvModule } from './nv.js';
 
-const REVEAL_AFTER = 3; // Fehlversuche, nach denen „Lösung anzeigen“ erscheint
+// Nur bei Freitext-/Zahleneingabe: nach so vielen Fehlversuchen erscheint „Lösung anzeigen“.
+// Bei Choice-Aufgaben und im interaktiven Modul gibt es diesen Button nicht.
+const REVEAL_AFTER = 3;
 
 const TYPE_LABEL = {
   single: 'Single Choice',
@@ -83,7 +85,7 @@ export async function renderTask(root, task, ctx) {
   } else if (task.type === 'numeric') {
     renderNumeric(wrap, spec, ctx);
   } else if (task.type === 'nv') {
-    renderNvModule(wrap, spec, rng, ctx, { el, REVEAL_AFTER });
+    renderNvModule(wrap, spec, rng, ctx, { el });
   }
 }
 
@@ -133,9 +135,9 @@ function renderChoice(wrap, spec, mode, rng, ctx) {
   wrap.appendChild(list);
 
   const actions = el('div', { class: 'actions' });
+  // Bei Choice-Aufgaben gibt es bewusst kein „Lösung anzeigen“ (nur bei Freitext/Zahleneingabe).
   const check = el('button', { type: 'button' }, 'Antwort prüfen');
-  const reveal = el('button', { type: 'button', class: 'secondary', hidden: true }, 'Lösung anzeigen');
-  actions.append(check, reveal);
+  actions.append(check);
   wrap.appendChild(actions);
   const fb = el('div', { 'aria-live': 'polite' });
   wrap.appendChild(fb);
@@ -147,7 +149,6 @@ function renderChoice(wrap, spec, mode, rng, ctx) {
       inp.closest('.option').classList.add('locked');
     });
     check.hidden = true;
-    reveal.hidden = true;
   };
 
   let tries = ctx.state.tries;
@@ -159,7 +160,6 @@ function renderChoice(wrap, spec, mode, rng, ctx) {
     wrap.appendChild(el('div', { class: 'actions' })).appendChild(nextButton(ctx));
     return;
   }
-  if (tries >= REVEAL_AFTER) reveal.hidden = false;
 
   check.addEventListener('click', async () => {
     const chosen = inputs.map((inp) => inp.checked);
@@ -184,15 +184,7 @@ function renderChoice(wrap, spec, mode, rng, ctx) {
       fb.innerHTML = mode === 'single'
         ? '<p><strong>Leider nicht richtig.</strong> Versuchen Sie es noch einmal.</p>'
         : `<p><strong>Noch nicht richtig:</strong> ${wrong} von ${options.length} Aussagen ${wrong === 1 ? 'ist' : 'sind'} falsch beurteilt. Versuchen Sie es noch einmal.</p>`;
-      if (tries >= REVEAL_AFTER) reveal.hidden = false;
     }
-  });
-
-  reveal.addEventListener('click', () => {
-    fb.className = 'feedback bad';
-    fb.innerHTML = '<p><strong>Lösung:</strong> Lesen Sie die Erklärungen und wählen Sie dann die richtige Antwort aus – die Aufgabe zählt als erledigt, sobald Sie sie richtig beantwortet haben.</p>';
-    fb.appendChild(explanationList(options, mode));
-    reveal.hidden = true;
   });
 }
 

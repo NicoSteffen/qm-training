@@ -42,7 +42,7 @@ function curvePath(mu, s) {
   };
 }
 
-export function renderNvModule(wrap, spec, rng, ctx, { el, REVEAL_AFTER }) {
+export function renderNvModule(wrap, spec, rng, ctx, { el }) {
   // Startwerte je Variante, nie bereits die Lösung. Intern in Zehnteln (ganzzahlig), um Rundungsfehler zu vermeiden.
   const muStart = rng.pick([-30, -25, -20, -15, -10, 10, 15, 20, 25, 30]);
   const sStart = rng.pick([5, 6, 15, 20, 25, 30]);
@@ -94,8 +94,7 @@ export function renderNvModule(wrap, spec, rng, ctx, { el, REVEAL_AFTER }) {
 
   const actions = el('div', { class: 'actions' });
   const confirm = el('button', { type: 'button' }, 'Bestätigen');
-  const reveal = el('button', { type: 'button', class: 'secondary', hidden: true }, 'Lösung anzeigen');
-  actions.append(confirm, reveal);
+  actions.append(confirm);
   wrap.appendChild(actions);
   const fb = el('div', { 'aria-live': 'polite' });
   wrap.appendChild(fb);
@@ -104,7 +103,6 @@ export function renderNvModule(wrap, spec, rng, ctx, { el, REVEAL_AFTER }) {
     muIn.disabled = true;
     sIn.disabled = true;
     confirm.hidden = true;
-    reveal.hidden = true;
     fb.className = 'feedback ok';
     fb.innerHTML = `<p><strong>${title}</strong></p>${spec.solution}`;
     const next = el('button', { type: 'button', onclick: () => ctx.onNext() }, 'Weiter →');
@@ -122,7 +120,6 @@ export function renderNvModule(wrap, spec, rng, ctx, { el, REVEAL_AFTER }) {
   muIn.value = String(muStart);
   sIn.value = String(sStart);
   draw();
-  if (tries >= REVEAL_AFTER) reveal.hidden = false;
 
   confirm.addEventListener('click', async () => {
     const muOk = Number(muIn.value) === 0;
@@ -140,12 +137,5 @@ export function renderNvModule(wrap, spec, rng, ctx, { el, REVEAL_AFTER }) {
     parts.push(sOk ? 'Die Breite (σ) stimmt.' : 'Die Breite der Kurve (σ) stimmt noch nicht.');
     fb.className = 'feedback bad';
     fb.innerHTML = `<p><strong>Noch nicht die Standardnormalverteilung.</strong> ${parts.join(' ')}</p>`;
-    if (tries >= REVEAL_AFTER) reveal.hidden = false;
-  });
-
-  reveal.addEventListener('click', () => {
-    fb.className = 'feedback bad';
-    fb.innerHTML = '<p><strong>Lösung:</strong> Die Standardnormalverteilung hat μ = 0 und σ = 1, also N(0, 1). Stellen Sie diese Werte ein und bestätigen Sie, um die Aufgabe abzuschließen.</p>';
-    reveal.hidden = true;
   });
 }

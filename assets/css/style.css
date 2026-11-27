@@ -152,6 +152,7 @@ input:focus-visible, button:focus-visible, .btn:focus-visible, a:focus-visible {
 .unit-list button.active { border-left-color: var(--accent); color: var(--primary); font-weight: 600; background: var(--bg-soft); }
 .unit-list button:disabled { color: #aaa; opacity: 1; }
 .unit-list .pct { color: var(--muted); font-size: .82rem; white-space: nowrap; }
+.unit-list button > span:first-child { min-width: 0; overflow-wrap: anywhere; hyphens: auto; }
 
 .unit-head h2 { margin-bottom: .2rem; }
 .unit-head p { margin: 0; color: var(--muted); }
@@ -257,7 +258,8 @@ pre.r-output {
 .nv-plot .axis { stroke: #333; stroke-width: 1; }
 .nv-plot .grid { stroke: #e6e6e6; stroke-width: 1; }
 .nv-plot .tick { font-size: 12px; fill: #333; font-family: var(--font-text); }
-.nv-plot .curve { fill: rgba(98, 28, 55, .12); stroke: var(--primary); stroke-width: 2.5; }
+.nv-plot .curve-fill { fill: rgba(98, 28, 55, .12); stroke: none; }
+.nv-plot .curve { fill: none; stroke: var(--primary); stroke-width: 2.5; }
 .nv-plot .mu-line { stroke: var(--accent); stroke-dasharray: 5 4; stroke-width: 1.5; }
 .nv-controls { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 1rem 2rem; margin-top: .8rem; }
 .nv-controls label { display: flex; justify-content: space-between; font-weight: 600; }

@@ -36,7 +36,10 @@ function curvePath(mu, s) {
     const x = X_MIN + (i / steps) * (X_MAX - X_MIN);
     pts.push(`${sx(x).toFixed(1)},${sy(Math.min(dnorm(x, mu, s), Y_MAX)).toFixed(1)}`);
   }
-  return `M${sx(X_MIN)},${sy(0)} L${pts.join(' L')} L${sx(X_MAX)},${sy(0)} Z`;
+  return {
+    fill: `M${sx(X_MIN)},${sy(0)} L${pts.join(' L')} L${sx(X_MAX)},${sy(0)} Z`,
+    line: `M${pts.join(' L')}`,
+  };
 }
 
 export function renderNvModule(wrap, spec, rng, ctx, { el, REVEAL_AFTER }) {
@@ -49,6 +52,7 @@ export function renderNvModule(wrap, spec, rng, ctx, { el, REVEAL_AFTER }) {
     <svg class="nv-plot" viewBox="0 0 ${W} ${H}" role="img" aria-label="Dichtefunktion der eingestellten Normalverteilung">
       ${axesSvg()}
       <line class="mu-line" x1="0" x2="0" y1="${sy(0)}" y2="${sy(Y_MAX)}"/>
+      <path class="curve-fill" d=""/>
       <path class="curve" d=""/>
     </svg>
     <p class="nv-label math" aria-live="polite"></p>
@@ -67,13 +71,16 @@ export function renderNvModule(wrap, spec, rng, ctx, { el, REVEAL_AFTER }) {
   const muIn = box.querySelector('#nv-mu');
   const sIn = box.querySelector('#nv-sigma');
   const path = box.querySelector('.curve');
+  const fillPath = box.querySelector('.curve-fill');
   const muLine = box.querySelector('.mu-line');
   const label = box.querySelector('.nv-label');
 
   const draw = () => {
     const mu = Number(muIn.value) / 10;
     const s = Number(sIn.value) / 10;
-    path.setAttribute('d', curvePath(mu, s));
+    const c = curvePath(mu, s);
+    path.setAttribute('d', c.line);
+    fillPath.setAttribute('d', c.fill);
     muLine.setAttribute('x1', sx(mu));
     muLine.setAttribute('x2', sx(mu));
     box.querySelector('#nv-mu-out').textContent = fmt(mu, 1);

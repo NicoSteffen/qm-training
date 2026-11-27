@@ -14,7 +14,9 @@ Ersetzt die bisherigen learnr/exams2learnr-Übungen (liegen unter `legacy/`).
 - Gesamte Oberfläche und alle Aufgaben auf Deutsch.
 - Aufgaben beziehen sich auf psychologische Fragestellungen (klinisch, Diagnostik, Therapie, Kognition …).
 - Begriffe, Formeln und Notation exakt wie in den Vorlesungsfolien (`materials/`).
-  Bei Abweichungen zwischen Lehrbuchstandard und Folien: nachfragen, nicht selbst entscheiden.
+  Die Folien sind maßgeblich und können sich zwischenzeitlich geändert haben: Weichen Aufgaben (auch
+  Altaufgaben) von den aktuellen Folien ab, Aufgaben direkt an die Folien anpassen und die Änderung
+  dokumentieren (`docs/prototyp-aenderungen.md`). Nur wenn die Folien selbst unklar oder widersprüchlich sind: nachfragen.
 - Design orientiert sich an den Folien des Lehrstuhls.
 
 ## Architektur
@@ -31,6 +33,8 @@ Ersetzt die bisherigen learnr/exams2learnr-Übungen (liegen unter `legacy/`).
 - Ein Code pro Modul (QM1 und QM2 getrennt). Code-Format kurz, aber nicht erratbar (Details offen).
 - Alle Einheiten sofort freigeschaltet.
 - Aufgabe gilt als abgeschlossen, sobald sie richtig gelöst wurde (beliebig viele Versuche).
+- „Lösung anzeigen“ (nach 3 Fehlversuchen) nur bei Freitext-/Zahleneingaben, **nicht** bei
+  Single/Multiple Choice, Output-MC oder interaktiven Modulen.
   Quote „auf Anhieb richtig“ ist nur für Studierende sichtbar.
 - Studierende sehen: Fortschritt in % (gesamt/Einheit), Kompetenzprofil nach Themen,
   Übungsbedarf, Wiederholung falscher Aufgaben, Weitermachen an der letzten Stelle.
@@ -48,7 +52,8 @@ Ersetzt die bisherigen learnr/exams2learnr-Übungen (liegen unter `legacy/`).
 
 ## Arbeitsweise
 - Iterativ: erst Prototyp (Login, eine Einheit, 3–4 Aufgabentypen, Fortschrittspanel, Dozentenseite), dann ausbauen.
-- Vor Änderungen an Inhalten, die Definitionssache sein könnten: Folien prüfen oder nachfragen.
+- Vor Änderungen an Inhalten, die Definitionssache sein könnten: Folien prüfen; die Folien entscheiden.
+- Reihenfolge der Aufgaben einer Einheit folgt der Reihenfolge der Folien.
 - Commits klein und beschreibend.
 - Varianten: JavaScript für interaktive und einfache Rechenaufgaben; in R vorab erzeugte Variantenpools
   (JSON) für Aufgaben mit echten R-Outputs (Details in `docs/konzept.md`, Abschnitt 3).

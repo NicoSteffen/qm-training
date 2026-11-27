@@ -28,9 +28,15 @@ Erklärung, die zusammen mit dem Aussagetext angezeigt wird (vorher nur „Richt
 | `qm1.e01.output_haeufigkeit` | Output-Interpretation `table()` / `prop.table()` (Leitlinienverfahren, vgl. Folie „Aufgabe 4“); 50 Varianten aus `tools/generate_pools.R`. |
 | `qm1.e05.nv_standardnormal` | Freigegebenes Normalverteilungs-Modul (Einheit 5). |
 
-## Vorerst weggelassen (Rückfrage)
+| `qm1.e01.begriffe_variable` | `VO1_MC_Alter` | Schlüssel wertete „Variable“ **und** „Daten“ als richtig. Nach den Folien („Variable = interessierendes Merkmal …“, „Merkmalsausprägung = konkrete Erscheinungsform“) neu formuliert: Das *Merkmal* „Alter“ ist eine Variable; eindeutige Distraktoren Merkmalsausprägung, Datensatz, Datenbank, statistisches Verfahren. |
+
+## Verschoben
 
 | Altaufgabe | Grund |
 |---|---|
-| `VO1_MC_Hypothesen1–4` | Kriterien wissenschaftlicher Hypothesen stehen in den aktuellen Folien erst in Einheit 7 (die Wiederholungsfolie in Einheit 2 nennt sie dagegen als Stoff von Einheit 1). |
-| `VO1_MC_Alter` | Schlüssel wertet „Variable“ **und** „Daten“ als richtig – Definitionsfrage (Folie: Daten = „Beobachtungen der gesamten zu interessierenden Eigenschaften“). |
+| `VO1_MC_Hypothesen1–4` | Kriterien wissenschaftlicher Hypothesen stehen in den aktuellen Folien in Einheit 7 („Hypothesen und Hypothesentests“) → werden dort umgesetzt. |
+
+## Weitere Anpassungen
+
+- Reihenfolge der Aufgaben folgt jetzt der Folienreihenfolge von Einheit 1 (Begriffe → Variablen → Population/Stichprobe → Deskriptiv/Inferenz → Summenzeichen → Häufigkeiten).
+- „Lösung anzeigen“ nach 3 Fehlversuchen nur noch bei Zahleneingaben, nicht bei Choice-Aufgaben und nicht im NV-Modul.

@@ -130,8 +130,13 @@ function quartileStep(xs, alpha) {
   return { q: q.value, html: a + b };
 }
 
-const tolAbs = (v, rel = 0.02, min = 0.02) => Math.max(min, Math.abs(v) * rel);
-const chk = (label, value, tol) => ({ label, value, tol: tol ?? tolAbs(value) });
+// Folien („Prüfung: Hinweise zu Rechenaufgaben“): Endergebnis auf 2 Nachkommastellen; Zwischenergebnisse
+// entweder exakt oder auf 2 Nachkommastellen gerundet – beides richtig. Die Lösungswege hier zeigen den
+// gerundeten Weg; geprüft wird gegen beide Werte (value = gerundeter Weg, exact = exakter Weg).
+/** Varianz mit auf 2 Nachkommastellen gerundetem Mittelwert (Rechenweg b der Folien) */
+const varRounded = (x) => { const mb = r2(S.mean(x)); return r2(S.sum(x.map((v) => (v - mb) ** 2)) / (x.length - 1)); };
+const tolAbs = (v, rel = 0.01, min = 0.015) => Math.max(min, Math.abs(v) * rel);
+const chk = (label, value, tol, exact) => ({ label, value, tol: tol ?? tolAbs(value), alt: exact === undefined ? [] : [exact] });
 
 /* ------------------------------------------------------------------ */
 /* Formeln (wie im Original)                                            */
@@ -208,7 +213,7 @@ def('Deskriptive Statistik', 'median', 'Median', (R) => {
 def('Deskriptive Statistik', 'spannweite', 'Spannweite', (R) => {
   const d = genX(R); const mx = Math.max(...d.x); const mnv = Math.min(...d.x);
   return { prompt: P('Berechnen Sie die Spannweite (R) der Variable X.'), data: hTable([ids(d.n), ['X', ...d.x]]),
-    formula: M(mi('R'), mo('='), sub(mi('x'), mt('max')), mo('−'), sub(mi('x'), mt('min'))),
+    formula: M(mi('R'), mo('='), sub(mi('x'), mi('n')), mo('−'), sub(mi('x'), mn(1)), sp, mt('(sortierte Werte)')),
     steps: sortedStep(d.x) + M(mi('R'), mo('='), mn(mx), mo('−'), mn(mnv), mo('='), mn(mx - mnv)),
     solution: M(mi('R'), mo('='), mn(mx - mnv)), checks: [chk('R', mx - mnv, 0)] };
 });
@@ -216,24 +221,24 @@ def('Deskriptive Statistik', 'spannweite', 'Spannweite', (R) => {
 def('Deskriptive Statistik', 'var', 'Varianz', (R) => {
   const d = genX(R); const v = r2(S.variance(d.x));
   return { prompt: P('Berechnen Sie die Varianz (s²) der Variable X.'), data: hTable([ids(d.n), ['X', ...d.x]]),
-    formula: F.var, steps: meanStep(d.x) + varStep(d.x), solution: M(S2, mo('='), mn(v)), checks: [chk(m(S2), v)] };
+    formula: F.var, steps: meanStep(d.x) + varStep(d.x), solution: M(S2, mo('='), mn(v)), checks: [chk(m(S2), v, undefined, varRounded(d.x))] };
 });
 
 def('Deskriptive Statistik', 'sd', 'Standardabweichung', (R) => {
   const d = genX(R); const v = r2(S.sd(d.x));
   return { prompt: P('Berechnen Sie die Standardabweichung (s) der Variable X.'), data: hTable([ids(d.n), ['X', ...d.x]]),
-    formula: F.sd, steps: meanStep(d.x) + varStep(d.x) + sdStep(d.x), solution: M(mi('s'), mo('='), mn(v)), checks: [chk('s', v)] };
+    formula: F.sd, steps: meanStep(d.x) + varStep(d.x) + sdStep(d.x), solution: M(mi('s'), mo('='), mn(v)), checks: [chk('s', v, undefined, r2(Math.sqrt(varRounded(d.x))))] };
 });
 
-def('Deskriptive Statistik', 'iqr', 'Quartilsabstand', (R) => {
+def('Deskriptive Statistik', 'iqr', 'Quartilabstand', (R) => {
   const d = genX(R); const xs = [...d.x].sort((a, b) => a - b);
   const lo = quartileStep(xs, 0.25); const hi = quartileStep(xs, 0.75);
   const iqr = hi.q - lo.q;
-  return { prompt: P('Berechnen Sie den Quartilsabstand (IQR) für die Variable X.'), data: hTable([ids(d.n), ['X', ...d.x]]),
-    formula: F.quart,
+  return { prompt: P('Berechnen Sie den Quartilabstand (q<sub>A</sub>) für die Variable X.'), data: hTable([ids(d.n), ['X', ...d.x]]),
+    formula: M(sub(mi('q'), mi('A')), mo('='), sub(tilde(mi('x')), mn('0,75')), mo('−'), sub(tilde(mi('x')), mn('0,25'))) + F.quart,
     steps: sortedStep(d.x) + P('<strong>Unteres Quartil (α = 0,25):</strong>') + lo.html + P('<strong>Oberes Quartil (α = 0,75):</strong>') + hi.html
-      + M(mi('IQR'), mo('='), sub(tilde(mi('x')), mn('0,75')), mo('−'), sub(tilde(mi('x')), mn('0,25')), mo('='), mn(hi.q), mo('−'), mn(lo.q), mo('='), mn(iqr)),
-    solution: M(mi('IQR'), mo('='), mn(iqr)), checks: [chk('IQR', iqr, 0.01)] };
+      + M(sub(mi('q'), mi('A')), mo('='), sub(tilde(mi('x')), mn('0,75')), mo('−'), sub(tilde(mi('x')), mn('0,25')), mo('='), mn(hi.q), mo('−'), mn(lo.q), mo('='), mn(iqr)),
+    solution: M(sub(mi('q'), mi('A')), mo('='), mn(iqr)), checks: [chk(m(sub(mi('q'), mi('A'))), iqr, 0.01)] };
 });
 
 def('Deskriptive Statistik', 'boxplot', 'Boxplot', (R) => {
@@ -398,7 +403,7 @@ function corSig(R, spearman, twoSided) {
     steps: M(sub(mi('t'), mt('emp')), mo('='), frac(row(mn(rv), mo('·'), sqrt(mn(df))), sqrt(row(mn(1), mo('−'), sup(mn(rv), mn(2))))), mo('='), frac(mn(r3(rv * Math.sqrt(df)), 3), mn(r3(Math.sqrt(1 - rv * rv)), 3)), mo('='), mn(temp))
       + M(mi('df'), mo('='), mi('N'), mo('−'), mn(2), mo('='), mn(df)) + M(sub(mi('t'), mt('krit')), mo('='), mn(crit, 3)),
     solution: M(sub(mi('t'), mt('emp')), mo('='), mn(temp), mo(','), sp, mi('df'), mo('='), mn(df)) + dec.html,
-    checks: [chk(m(sub(mi('t'), mt('emp'))), temp, tolAbs(temp, 0.02, 0.03)), chk(m(sub(mi('t'), mt('krit'))), crit, 0.01)],
+    checks: [chk(m(sub(mi('t'), mt('emp'))), temp), chk(m(sub(mi('t'), mt('krit'))), crit, 0.01)],
     decision: dec.reject, tables: ['t'],
     plot: (spearman ? '' : scatter(d.x, d.y)) + testDistribution('t', df, crit, temp, twoSided ? 'two' : 'right'),
   };
@@ -409,7 +414,7 @@ def('Zusammenhang', 'cor_sig_s', 'Spearman-Korrelation (Signifikanztest, zweisei
 def('Zusammenhang', 'cor_sig_s2', 'Spearman-Korrelation (Signifikanztest, einseitig)', (R) => corSig(R, true, false));
 
 /* ---------- t-Tests & Varianzen ---------- */
-def('t-Tests & Varianzvergleich', 'levene', 'Levene-Test', (R) => {
+def('t-Tests & Varianzvergleich', 'levene', 'F-Test auf Varianzhomogenität (Levene-Test)', (R) => {
   const p = baseParams(R); const h = p.n / 2;
   let a; let b;
   do {
@@ -418,21 +423,22 @@ def('t-Tests & Varianzvergleich', 'levene', 'Levene-Test', (R) => {
     a = roundAll(Array.from({ length: h }, () => R.normal(p.m1, sA)));
     b = roundAll(Array.from({ length: h }, () => R.normal(p.m1, sB)));
   } while (!hasSpread(a) || !hasSpread(b));
-  const v1 = r3(S.variance(a)); const v2 = r3(S.variance(b));
+  const v1 = r2(S.variance(a)); const v2 = r2(S.variance(b));
   const big = v1 >= v2 ? 'A' : 'B'; const small = big === 'A' ? 'B' : 'A';
-  const f = r3(Math.max(v1, v2) / Math.min(v1, v2)); const df1 = h - 1; const df2 = h - 1;
-  const crit = r3(S.qf(0.975, df1, df2));
+  const f = r2(Math.max(v1, v2) / Math.min(v1, v2)); const df1 = h - 1; const df2 = h - 1;
+  const crit = r2(S.qf(0.975, df1, df2));
+  const fExact = Math.max(S.variance(a), S.variance(b)) / Math.min(S.variance(a), S.variance(b));
   const dec = decide('F', f, crit, 'right', (rej) => (rej ? 'Die Varianzen unterscheiden sich signifikant.' : 'Die Varianzen unterscheiden sich nicht signifikant.'));
   return {
-    prompt: P('Testen Sie mit dem Levene-Test (F-Test), ob sich die Varianzen der Gruppen A und B signifikant unterscheiden (α = .05).'),
+    prompt: P('Prüfen Sie mit dem F-Test (Levene-Test), ob sich die Varianzen der Gruppen A und B signifikant unterscheiden (α = .05). Achtung: Die größere Varianz steht im Zähler.'),
     data: hTable([ids(p.n), ['X', ...a, ...b], ['Gruppe', ...Array(h).fill('A'), ...Array(h).fill('B')]]),
     given: hyp(row(subsup(mi('σ'), mi('A'), mn(2)), mo('='), subsup(mi('σ'), mi('B'), mn(2))), row(subsup(mi('σ'), mi('A'), mn(2)), mo('≠'), subsup(mi('σ'), mi('B'), mn(2)))),
     formula: M(mi('F'), mo('='), frac(subsup(mi('s'), mt('max'), mn(2)), subsup(mi('s'), mt('min'), mn(2))), mo(','), sp, sub(mi('df'), mn(1)), mo('='), sub(mi('n'), mn(1)), mo('−'), mn(1), mo(','), sp, sub(mi('df'), mn(2)), mo('='), sub(mi('n'), mn(2)), mo('−'), mn(1)),
     steps: meanStep(a, sub(XBAR, mi('A'))) + varStep(a, subsup(mi('s'), mi('A'), mn(2))) + meanStep(b, sub(XBAR, mi('B'))) + varStep(b, subsup(mi('s'), mi('B'), mn(2)))
-      + M(sub(mi('F'), mt('emp')), mo('='), frac(subsup(mi('s'), mi(big), mn(2)), subsup(mi('s'), mi(small), mn(2))), mo('='), frac(mn(Math.max(v1, v2), 3), mn(Math.min(v1, v2), 3)), mo('='), mn(f, 3))
-      + M(sub(mi('df'), mn(1)), mo('='), mn(df1), mo(','), sp, sub(mi('df'), mn(2)), mo('='), mn(df2), sp, sub(mi('F'), mt('krit')), mo('='), mn(crit, 3)),
-    solution: M(sub(mi('F'), mt('emp')), mo('='), mn(f, 3), mo(','), sp, sub(mi('F'), mt('krit')), mo('='), mn(crit, 3)) + dec.html,
-    checks: [chk(m(sub(mi('F'), mt('emp'))), f, tolAbs(f, 0.03, 0.03))], decision: dec.reject, tables: ['F'],
+      + M(sub(mi('F'), mt('emp')), mo('='), frac(subsup(mi('s'), mi(big), mn(2)), subsup(mi('s'), mi(small), mn(2))), mo('='), frac(mn(Math.max(v1, v2)), mn(Math.min(v1, v2))), mo('='), mn(f))
+      + M(sub(mi('df'), mn(1)), mo('='), mn(df1), mo(','), sp, sub(mi('df'), mn(2)), mo('='), mn(df2), sp, sub(mi('F'), row(mi('krit'), mo(';'), mn('1 − α/2'))), mo('='), mn(crit)),
+    solution: M(sub(mi('F'), mt('emp')), mo('='), mn(f), mo(','), sp, sub(mi('F'), mt('krit')), mo('='), mn(crit)) + dec.html,
+    checks: [chk(m(sub(mi('F'), mt('emp'))), f, undefined, fExact)], decision: dec.reject, tables: ['F'],
     plot: testDistribution('F', [df1, df2], crit, f, 'right'),
   };
 });
@@ -453,7 +459,7 @@ function ttest1(R, two) {
       + M(sub(mi('t'), mt('emp')), mo('='), frac(row(mn(mb), mo('−'), mn(mu0)), frac(mn(s), sqrt(mn(n)))), mo('='), frac(mn(r2(mb - mu0)), mn(se)), mo('='), mn(temp))
       + M(mi('df'), mo('='), mn(df), sp, sub(mi('t'), mt('krit')), mo('='), mn(crit, 3)),
     solution: M(sub(mi('t'), mt('emp')), mo('='), mn(temp), mo(','), sp, mi('p'), mo('='), mn(pv, 3)) + dec.html,
-    checks: [chk(m(sub(mi('t'), mt('emp'))), temp, tolAbs(temp, 0.03, 0.03)), chk(m(sub(mi('t'), mt('krit'))), crit, 0.01)],
+    checks: [chk(m(sub(mi('t'), mt('emp'))), temp, undefined, (S.mean(d.x) - mu0) / (S.sd(d.x) / Math.sqrt(n))), chk(m(sub(mi('t'), mt('krit'))), crit, 0.01)],
     decision: dec.reject, tables: ['t'], plot: testDistribution('t', df, crit, temp, two ? 'two' : 'right'),
   };
 }
@@ -470,16 +476,17 @@ function ttestInd(R, two) {
   const dec = decide('t', temp, crit, two ? 'two' : 'right');
   const muA = sub(mi('μ'), mi('A')); const muB = sub(mi('μ'), mi('B'));
   const inner = r2(((n1 - 1) * va + (n2 - 1) * vb) / (n1 + n2 - 2) * r2(1 / n1 + 1 / n2));
+  const tRounded = r2(r2(ma - mb) / r2(Math.sqrt(inner)));
   return {
     prompt: P(`Berechnen Sie einen ${two ? 'zweiseitigen' : 'einseitigen'} unabhängigen t-Test für den Mittelwertsunterschied zwischen den Gruppen A und B (Varianzhomogenität darf angenommen werden, α = .05).`),
     data: hTable([ids(d.n), ['X', ...a, ...b], ['Gruppe', ...Array(n1).fill('A'), ...Array(n2).fill('B')]]),
     given: hyp(row(muA, mo('−'), muB, mo(two ? '=' : '≤'), mn(0)), row(muA, mo('−'), muB, mo(two ? '≠' : '>'), mn(0))),
     formula: M(mi('t'), mo('='), frac(row(sub(XBAR, mn(1)), mo('−'), sub(XBAR, mn(2))), sqrt(row(frac(row(par(row(sub(mi('n'), mn(1)), mo('−'), mn(1))), mo('·'), subsup(mi('σ'), mn(1), mn(2)), mo('+'), par(row(sub(mi('n'), mn(2)), mo('−'), mn(1))), mo('·'), subsup(mi('σ'), mn(2), mn(2))), row(par(row(sub(mi('n'), mn(1)), mo('−'), mn(1))), mo('+'), par(row(sub(mi('n'), mn(2)), mo('−'), mn(1))))), mo('·'), par(row(frac(mn(1), sub(mi('n'), mn(1))), mo('+'), frac(mn(1), sub(mi('n'), mn(2)))))))), mo(';'), sp, mi('df'), mo('='), sub(mi('n'), mn(1)), mo('+'), sub(mi('n'), mn(2)), mo('−'), mn(2)),
     steps: meanStep(a, sub(XBAR, mi('A'))) + meanStep(b, sub(XBAR, mi('B'))) + varStep(a, subsup(mi('σ'), mi('A'), mn(2))) + varStep(b, subsup(mi('σ'), mi('B'), mn(2)))
-      + M(sub(mi('t'), mt('emp')), mo('='), frac(row(mn(ma), mo('−'), mn(mb)), sqrt(row(frac(row(mn(n1 - 1), mo('·'), mn(va), mo('+'), mn(n2 - 1), mo('·'), mn(vb)), mn(n1 + n2 - 2)), mo('·'), mn(r2(1 / n1 + 1 / n2))))), mo('='), frac(mn(r2(ma - mb)), sqrt(mn(inner))), mo('='), mn(temp))
+      + M(sub(mi('t'), mt('emp')), mo('='), frac(row(mn(ma), mo('−'), mn(mb)), sqrt(row(frac(row(mn(n1 - 1), mo('·'), mn(va), mo('+'), mn(n2 - 1), mo('·'), mn(vb)), mn(n1 + n2 - 2)), mo('·'), mn(r2(1 / n1 + 1 / n2))))), mo('='), frac(mn(r2(ma - mb)), sqrt(mn(inner))), mo('='), mn(tRounded))
       + M(mi('df'), mo('='), mn(df), sp, sub(mi('t'), mt('krit')), mo('='), mn(crit, 3)),
-    solution: M(sub(mi('t'), mt('emp')), mo('='), mn(temp), mo(','), sp, mi('p'), mo('='), mn(pv, 3)) + dec.html,
-    checks: [chk(m(sub(mi('t'), mt('emp'))), temp, tolAbs(temp, 0.03, 0.04)), chk(m(sub(mi('t'), mt('krit'))), crit, 0.01)],
+    solution: M(sub(mi('t'), mt('emp')), mo('='), mn(tRounded), mo(','), sp, mi('p'), mo('='), mn(pv, 3)) + dec.html,
+    checks: [chk(m(sub(mi('t'), mt('emp'))), tRounded, undefined, temp), chk(m(sub(mi('t'), mt('krit'))), crit, 0.01)],
     decision: dec.reject, tables: ['t'], plot: testDistribution('t', df, crit, temp, two ? 'two' : 'right'),
   };
 }
@@ -505,12 +512,58 @@ function ttestDep(R, two) {
       + M(sxd, mo('='), frac(sqrt(frac(join(diff.map((v) => sq(row(mn(v), mo('−'), mn(md))))), row(mn(n), mo('−'), mn(1)))), sqrt(mn(n))), mo('='), frac(mn(sdd), mn(sqn)), mo('='), mn(se))
       + M(sub(mi('t'), mt('emp')), mo('='), frac(mn(md), mn(se)), mo('='), mn(temp)) + M(mi('df'), mo('='), mn(df), sp, sub(mi('t'), mt('krit')), mo('='), mn(crit, 3)),
     solution: M(sub(mi('t'), mt('emp')), mo('='), mn(temp), mo(','), sp, mi('p'), mo('='), mn(pv, 3)) + dec.html,
-    checks: [chk(m(xd), md, 0.02), chk(m(sub(mi('t'), mt('emp'))), temp, tolAbs(temp, 0.03, 0.04))],
+    checks: [chk(m(xd), md, 0.01), chk(m(sub(mi('t'), mt('emp'))), temp, undefined, S.mean(diff) / (S.sd(diff) / Math.sqrt(n)))],
     decision: dec.reject, tables: ['t'], plot: testDistribution('t', df, crit, temp, two ? 'two' : 'right'),
   };
 }
 def('t-Tests & Varianzvergleich', 'abh_t.test', 'Abhängiger t-Test (zweiseitig)', (R) => ttestDep(R, true));
 def('t-Tests & Varianzvergleich', 'abh_t.test2', 'Abhängiger t-Test (einseitig)', (R) => ttestDep(R, false));
+
+/* ---------- z-Test und Welch-Test (Folien Einheit 7 und 8) ---------- */
+function ztest(R, two) {
+  const sigma = R.pick([10, 12, 15]); const mu0 = R.pick([50, 100]); const n = R.pick([16, 25, 36, 49, 64, 81, 100, 108, 144]);
+  const xb = r2(mu0 + (R.next() - 0.5) * sigma * 0.9);
+  const zemp = r2((Math.sqrt(n) * (xb - mu0)) / sigma); const crit = two ? 1.96 : 1.65;
+  const dec = decide('z', zemp, crit, two ? 'two' : 'right');
+  const mu = mi('μ'); const m0 = sub(mi('μ'), mn(0));
+  return {
+    prompt: P(`Ein normierter Test hat in der Population den Mittelwert μ<sub>0</sub> = ${mu0} und die (bekannte) Standardabweichung σ = ${sigma}. Eine Stichprobe von n = ${n} Personen, die an einem Training teilgenommen hat, erzielt x̄ = ${num(xb)}. Prüfen Sie ${two ? 'zweiseitig, ob sich der Mittelwert vom Referenzwert unterscheidet' : 'einseitig, ob der Mittelwert über dem Referenzwert liegt'} (α = .05).`),
+    given: hyp(row(mu, mo(two ? '=' : '≤'), m0), row(mu, mo(two ? '≠' : '>'), m0)),
+    formula: M(sub(mi('z'), mt('emp')), mo('='), sqrt(mi('n')), mo('·'), frac(row(XBAR, mo('−'), m0), mi('σ'))),
+    steps: M(sub(mi('z'), mt('emp')), mo('='), sqrt(mn(n)), mo('·'), frac(row(mn(xb), mo('−'), mn(mu0)), mn(sigma)), mo('='), mn(zemp))
+      + M(sub(mi('z'), mt('krit')), mo('='), mn(crit), sp, mt(two ? '(z-Tabelle bei 0,975)' : '(z-Tabelle bei 0,95)')),
+    solution: M(sub(mi('z'), mt('emp')), mo('='), mn(zemp), mo(','), sp, sub(mi('z'), mt('krit')), mo('='), mn(crit)) + dec.html,
+    checks: [chk(m(sub(mi('z'), mt('emp'))), zemp, undefined, (Math.sqrt(n) * (xb - mu0)) / sigma), chk(m(sub(mi('z'), mt('krit'))), crit, 0.011)],
+    decision: dec.reject, tables: ['z'],
+  };
+}
+def('t-Tests & Varianzvergleich', 'ztest', 'Ein-Stichproben-z-Test (Gauß-Test, zweiseitig)', (R) => ztest(R, true));
+def('t-Tests & Varianzvergleich', 'ztest2', 'Ein-Stichproben-z-Test (Gauß-Test, einseitig)', (R) => ztest(R, false));
+
+def('t-Tests & Varianzvergleich', 'welch', "Welch's t-Test (zweiseitig)", (R) => {
+  const n1 = R.int(8, 30); const n2 = R.int(8, 30);
+  const m1 = r2(10 + R.next() * 10); const m2 = r2(m1 + (R.next() - 0.5) * 8);
+  const v1 = r2(2 + R.next() * 10); const v2 = r2(v1 * (2 + R.next() * 3));
+  const a = r2(v1 / n1); const b = r2(v2 / n2); const se = r2(Math.sqrt(a + b));
+  const t = r2((m1 - m2) / se);
+  const dfx = (a + b) ** 2 / (a ** 2 / (n1 - 1) + b ** 2 / (n2 - 1)); const df = Math.floor(dfx);
+  const crit = r3(S.qt(0.975, df)); const dec = decide('t', t, crit, 'two');
+  const tExact = (m1 - m2) / Math.sqrt(v1 / n1 + v2 / n2);
+  const s1 = subsup(mi('s'), mn(1), mn(2)); const s2 = subsup(mi('s'), mn(2), mn(2));
+  return {
+    prompt: P(`Zwei unabhängige Gruppen werden verglichen; die Varianzen sind <strong>nicht homogen</strong>. Gruppe 1: n<sub>1</sub> = ${n1}, x̄<sub>1</sub> = ${num(m1)}, s²<sub>1</sub> = ${num(v1)}; Gruppe 2: n<sub>2</sub> = ${n2}, x̄<sub>2</sub> = ${num(m2)}, s²<sub>2</sub> = ${num(v2)}. Prüfen Sie zweiseitig mit dem Welch-Test (α = .05).`),
+    given: hyp(row(sub(mi('μ'), mn(1)), mo('='), sub(mi('μ'), mn(2))), row(sub(mi('μ'), mn(1)), mo('≠'), sub(mi('μ'), mn(2)))),
+    formula: M(sub(mi('t'), mt('Welch')), mo('='), frac(row(sub(XBAR, mn(1)), mo('−'), sub(XBAR, mn(2))), sqrt(row(frac(s1, sub(mi('n'), mn(1))), mo('+'), frac(s2, sub(mi('n'), mn(2)))))))
+      + M(mi('df'), mo('='), frac(sup(par(row(frac(s1, sub(mi('n'), mn(1))), mo('+'), frac(s2, sub(mi('n'), mn(2))))), mn(2)), row(frac(sup(par(frac(s1, sub(mi('n'), mn(1)))), mn(2)), row(sub(mi('n'), mn(1)), mo('−'), mn(1))), mo('+'), frac(sup(par(frac(s2, sub(mi('n'), mn(2)))), mn(2)), row(sub(mi('n'), mn(2)), mo('−'), mn(1)))))) + P('Korrigierte df auf die nächste ganze Zahl <strong>abrunden</strong>.'),
+    steps: M(frac(s1, sub(mi('n'), mn(1))), mo('='), frac(mn(v1), mn(n1)), mo('='), mn(a), mo(';'), sp, frac(s2, sub(mi('n'), mn(2))), mo('='), frac(mn(v2), mn(n2)), mo('='), mn(b))
+      + M(sub(mi('t'), mt('Welch')), mo('='), frac(row(mn(m1), mo('−'), mn(m2)), sqrt(row(mn(a), mo('+'), mn(b)))), mo('='), frac(mn(r2(m1 - m2)), mn(se)), mo('='), mn(t))
+      + M(mi('df'), mo('='), frac(sup(par(row(mn(a), mo('+'), mn(b))), mn(2)), row(frac(sup(mn(a), mn(2)), mn(n1 - 1)), mo('+'), frac(sup(mn(b), mn(2)), mn(n2 - 1)))), mo('='), mn(dfx), sp, mo('→'), sp, mi('df'), mo('='), mn(df))
+      + M(sub(mi('t'), mt('krit')), mo('='), mn(crit, 3)),
+    solution: M(sub(mi('t'), mt('emp')), mo('='), mn(t), mo(','), sp, mi('df'), mo('='), mn(df)) + dec.html,
+    checks: [chk(m(sub(mi('t'), mt('Welch'))), t, undefined, tExact), chk('df (abgerundet)', df, 0.5)],
+    decision: dec.reject, tables: ['t'], plot: testDistribution('t', df, crit, t, 'two'),
+  };
+});
 
 /* ---------- ANOVA ---------- */
 def('Varianzanalyse', 'oneway_anova', 'Einfaktorielle ANOVA', (R) => {
@@ -554,9 +607,9 @@ def('Varianzanalyse', 'rm_anova', 'ANOVA mit Messwiederholung', (R) => {
   const all = [...t0, ...t1, ...t2]; const gm = r2(S.mean(all));
   const mt_ = [t0, t1, t2].map((t) => r2(S.mean(t)));
   const pm = t0.map((_, i) => r2((t0[i] + t1[i] + t2[i]) / 3));
-  const sys = r3((nS * mt_.reduce((s, x) => s + (x - gm) ** 2, 0)) / (k - 1));
+  const sys = r2((nS * mt_.reduce((s, x) => s + (x - gm) ** 2, 0)) / (k - 1));
   let qs = 0; [t0, t1, t2].forEach((t, i) => t.forEach((v, j) => { qs += (v - (mt_[i] + pm[j] - gm)) ** 2; }));
-  qs = r3(qs); const dfe = (k - 1) * (nS - 1); const res = r3(qs / dfe);
+  qs = r2(qs); const dfe = (k - 1) * (nS - 1); const res = r2(qs / dfe);
   const f = r2(sys / res); const crit = r2(S.qf(0.95, k - 1, dfe));
   const dec = decide('F', f, crit, 'right', (rej) => (rej ? 'Es besteht ein signifikanter Unterschied zwischen den Messzeitpunkten.' : 'Es besteht kein signifikanter Unterschied zwischen den Messzeitpunkten.'));
   const tt = (i) => sub(XBAR, sub(mi('t'), mn(i)));
@@ -569,9 +622,9 @@ def('Varianzanalyse', 'rm_anova', 'ANOVA mit Messwiederholung', (R) => {
       + M(subsup(hat(mi('σ')), row(mi('A'), mo('×'), mi('Vpn')), mn(2)), mo('='), frac(row(mo('∑'), mo('∑'), sup(row(mo('['), sub(mi('x'), mi('im')), mo('−'), par(row(sub(bar(mi('A')), mi('i')), mo('+'), sub(bar(mi('P')), mi('m')), mo('−'), bar(mi('G')))), mo(']')), mn(2))), row(par(row(mi('p'), mo('−'), mn(1))), par(row(mi('n'), mo('−'), mn(1)))))),
     steps: [t0, t1, t2].map((t, i) => meanStep(t, tt(i))).join('') + M(bar(mi('G')), mo('='), frac(sumOf(all), mn(18)), mo('='), mn(gm))
       + M(sub(bar(mi('P')), mi('m')), mo(':'), sp, pm.map((v) => mn(v)).join(mo(';')))
-      + M(subsup(hat(mi('σ')), mi('A'), mn(2)), mo('='), frac(row(mn(nS), mo('·'), par(join(mt_.map((x) => mn(r3((x - gm) ** 2), 3))))), mn(2)), mo('='), mn(sys, 3))
-      + M(subsup(hat(mi('σ')), row(mi('A'), mo('×'), mi('Vpn')), mn(2)), mo('='), frac(mn(qs, 3), mn(dfe)), mo('='), mn(res, 3))
-      + M(sub(mi('F'), mt('emp')), mo('='), frac(mn(sys, 3), mn(res, 3)), mo('='), mn(f))
+      + M(subsup(hat(mi('σ')), mi('A'), mn(2)), mo('='), frac(row(mn(nS), mo('·'), par(join(mt_.map((x) => mn(r2((x - gm) ** 2)))))), mn(2)), mo('='), mn(sys))
+      + M(subsup(hat(mi('σ')), row(mi('A'), mo('×'), mi('Vpn')), mn(2)), mo('='), frac(mn(qs), mn(dfe)), mo('='), mn(res))
+      + M(sub(mi('F'), mt('emp')), mo('='), frac(mn(sys), mn(res)), mo('='), mn(f))
       + M(sub(mi('df'), mn(1)), mo('='), mn(2), mo(','), sp, sub(mi('df'), mn(2)), mo('='), mn(dfe), sp, sub(mi('F'), mt('krit')), mo('='), mn(crit)),
     solution: M(sub(mi('F'), mt('emp')), mo('='), mn(f), mo(','), sp, sub(mi('F'), mt('krit')), mo('='), mn(crit)) + dec.html,
     checks: [chk(m(subsup(hat(mi('σ')), mi('A'), mn(2))), sys, tolAbs(sys, 0.03, 0.1)), chk(m(sub(mi('F'), mt('emp'))), f, tolAbs(f, 0.04, 0.05))],
@@ -594,15 +647,15 @@ const FCHI1 = M(C2, mo('='), SIGMA(row(mi('i'), mo('='), mn(1)), mi('k')), frac(
 def('χ²-Tests', 'chi2_gleich', 'χ²-Anpassungstest (Gleichverteilung)', (R) => {
   const N = R.pick([20, 25, 30, 40, 50]); const k = R.int(3, 5);
   const obs = R.multinom(N, Array(k).fill(1 / k)); const e = N / k; const ev = Array(k).fill(r(e, 2));
-  const emp = r3(S.sum(obs.map((o) => (o - e) ** 2 / e))); const df = k - 1;
+  const emp = r2(S.sum(obs.map((o) => (o - e) ** 2 / e))); const df = k - 1;
   const { crit, dec } = chiResult(emp, df);
   return {
     prompt: P('Testen Sie, ob die Häufigkeitsverteilung der Variable X einer Gleichverteilung entspricht (α = .05).'),
     data: vTable(['Kategorie', 'Beobachtet', 'Erwartet'], obs.map((o, i) => [`K${i + 1}`, o, num(e, 1)]), 'Daten'),
     given: hyp(mt('Gleichverteilung'), mt('keine Gleichverteilung')), formula: FCHI1,
-    steps: M(sub(mi('E'), mi('i')), mo('='), frac(mi('n'), mi('k')), mo('='), frac(mn(N), mn(k)), mo('='), mn(r2(e))) + M(C2, mo('='), chiF(obs, ev), mo('='), mn(emp, 3))
+    steps: M(sub(mi('f'), mi('e')), mo('='), frac(mi('N'), mi('k')), mo('='), frac(mn(N), mn(k)), mo('='), mn(r2(e))) + M(C2, mo('='), chiF(obs, ev), mo('='), mn(emp))
       + M(mi('df'), mo('='), mn(k), mo('−'), mn(1), mo('='), mn(df), sp, C2k, mo('='), mn(crit, 3)),
-    solution: M(C2e, mo('='), mn(emp, 3), mo(','), sp, C2k, mo('='), mn(crit, 3)) + dec.html,
+    solution: M(C2e, mo('='), mn(emp), mo(','), sp, C2k, mo('='), mn(crit, 3)) + dec.html,
     checks: [chk(m(C2e), emp, tolAbs(emp, 0.02, 0.03))], decision: dec.reject, tables: ['chi2'], plot: testDistribution('chi2', df, crit, emp),
   };
 });
@@ -612,16 +665,16 @@ def('χ²-Tests', 'chi2_verh', 'χ²-Anpassungstest (Verhältnis)', (R) => {
   const probs = R.pick([[0.2, 0.8], [0.3, 0.7], [0.4, 0.6], [0.25, 0.75], [1 / 3, 2 / 3], [0.2, 0.3, 0.5], [0.25, 0.25, 0.5]]);
   const obs = R.multinom(N, probs); const k = obs.length;
   const ev = probs.map((p) => r2(N * p));
-  const emp = r3(S.sum(obs.map((o, i) => (o - ev[i]) ** 2 / ev[i]))); const df = k - 1;
+  const emp = r2(S.sum(obs.map((o, i) => (o - ev[i]) ** 2 / ev[i]))); const df = k - 1;
   const pct = probs.map((p) => `${Math.round(p * 100)} %`).join(' / ');
   const { crit, dec } = chiResult(emp, df);
   return {
     prompt: P(`Testen Sie, ob die Häufigkeitsverteilung der Variable X dem Verhältnis ${pct} entspricht (α = .05).`),
     data: vTable(['Kategorie', 'Beobachtet', 'Anteil'], obs.map((o, i) => [`K${i + 1}`, o, `${Math.round(probs[i] * 100)} %`]), 'Daten'),
     given: hyp(mt(`Verteilung entspricht dem Verhältnis ${pct}`), mt('Verteilung entspricht nicht dem Verhältnis')), formula: FCHI1,
-    steps: ev.map((v, i) => M(sub(mi('E'), mn(i + 1)), mo('='), mn(N), mo('·'), mn(r4(probs[i]), 4), mo('='), mn(v))).join('') + M(C2, mo('='), chiF(obs, ev), mo('='), mn(emp, 3))
+    steps: ev.map((v, i) => M(sub(mi('f'), row(mi('e'), mn(i + 1))), mo('='), mn(N), mo('·'), mn(r4(probs[i]), 4), mo('='), mn(v))).join('') + M(C2, mo('='), chiF(obs, ev), mo('='), mn(emp))
       + M(mi('df'), mo('='), mn(k), mo('−'), mn(1), mo('='), mn(df), sp, C2k, mo('='), mn(crit, 3)),
-    solution: M(C2e, mo('='), mn(emp, 3), mo(','), sp, C2k, mo('='), mn(crit, 3)) + dec.html,
+    solution: M(C2e, mo('='), mn(emp), mo(','), sp, C2k, mo('='), mn(crit, 3)) + dec.html,
     checks: [chk(m(C2e), emp, tolAbs(emp, 0.02, 0.03))], decision: dec.reject, tables: ['chi2'], plot: testDistribution('chi2', df, crit, emp),
   };
 });
@@ -631,7 +684,7 @@ def('χ²-Tests', 'chi2_2d', 'χ²-Unabhängigkeitstest', (R) => {
   const obs = [0, 1].map(() => Array.from({ length: cols }, () => R.int(5, 20)));
   const rt = obs.map((rw) => S.sum(rw)); const ct = Array.from({ length: cols }, (_, j) => obs[0][j] + obs[1][j]); const N = S.sum(rt);
   const ex = obs.map((rw, i) => rw.map((_, j) => r2((rt[i] * ct[j]) / N)));
-  const emp = r3(S.sum(obs.flatMap((rw, i) => rw.map((o, j) => (o - ex[i][j]) ** 2 / ex[i][j])))); const df = cols - 1;
+  const emp = r2(S.sum(obs.flatMap((rw, i) => rw.map((o, j) => (o - ex[i][j]) ** 2 / ex[i][j])))); const df = cols - 1;
   const { crit, dec } = chiResult(emp, df, (rej) => (rej ? 'X und Y sind abhängig.' : 'X und Y sind unabhängig.'));
   const K = Array.from({ length: cols }, (_, j) => `K${j + 1}`); const G = ['A', 'B'];
   return {
@@ -640,17 +693,17 @@ def('χ²-Tests', 'chi2_2d', 'χ²-Unabhängigkeitstest', (R) => {
     given: hyp(mt('X und Y sind unabhängig'), mt('X und Y sind abhängig')),
     formula: M(C2, mo('='), SIGMA(row(mi('i'), mo('='), mn(1)), mi('k')), SIGMA(row(mi('j'), mo('='), mn(1)), mi('l')), frac(sq(row(sub(mi('f'), mi('bij')), mo('−'), sub(mi('f'), mi('eij')))), sub(mi('f'), mi('eij'))), mo(','), sp, mi('df'), mo('='), par(row(mi('k'), mo('−'), mn(1))), mo('·'), par(row(mi('l'), mo('−'), mn(1)))),
     steps: vTable(['', ...K, 'Σ'], [...obs.map((rw, i) => [G[i], ...rw, rt[i]]), ['Σ', ...ct, N]], 'Randsummen')
-      + obs.map((rw, i) => rw.map((_, j) => M(sub(mi('E'), row(mi(G[i]), mn(j + 1))), mo('='), frac(row(mn(rt[i]), mo('·'), mn(ct[j])), mn(N)), mo('='), mn(ex[i][j]))).join('')).join('')
-      + M(C2, mo('='), chiF(obs.flat(), ex.flat()), mo('='), mn(emp, 3))
+      + obs.map((rw, i) => rw.map((_, j) => M(sub(mi('f'), row(mi('e'), mi(G[i]), mn(j + 1))), mo('='), frac(row(mn(rt[i]), mo('·'), mn(ct[j])), mn(N)), mo('='), mn(ex[i][j]))).join('')).join('')
+      + M(C2, mo('='), chiF(obs.flat(), ex.flat()), mo('='), mn(emp))
       + M(mi('df'), mo('='), par(row(mn(2), mo('−'), mn(1))), mo('·'), par(row(mn(cols), mo('−'), mn(1))), mo('='), mn(df), sp, C2k, mo('='), mn(crit, 3)),
-    solution: M(C2e, mo('='), mn(emp, 3), mo(','), sp, C2k, mo('='), mn(crit, 3)) + dec.html,
+    solution: M(C2e, mo('='), mn(emp), mo(','), sp, C2k, mo('='), mn(crit, 3)) + dec.html,
     checks: [chk(m(C2e), emp, tolAbs(emp, 0.02, 0.03))], decision: dec.reject, tables: ['chi2'], plot: testDistribution('chi2', df, crit, emp),
   };
 });
 
 def('χ²-Tests', 'chi2_4feld', 'Vierfelder-χ²-Test', (R) => {
   const [a, b, c, d] = Array.from({ length: 4 }, () => R.int(5, 25)); const N = a + b + c + d;
-  const ad = a * d - b * c; const den = (a + b) * (c + d) * (a + c) * (b + d); const emp = r3((N * ad * ad) / den);
+  const ad = a * d - b * c; const den = (a + b) * (c + d) * (a + c) * (b + d); const emp = r2((N * ad * ad) / den);
   const { crit, dec } = chiResult(emp, 1, (rej) => (rej ? 'X und Y sind abhängig.' : 'X und Y sind unabhängig.'));
   return {
     prompt: P('Führen Sie einen Vierfelder-χ²-Test durch und testen Sie, ob ein Zusammenhang zwischen den Variablen X und Y besteht (α = .05).'),
@@ -658,8 +711,8 @@ def('χ²-Tests', 'chi2_4feld', 'Vierfelder-χ²-Test', (R) => {
     given: hyp(mt('X und Y sind unabhängig'), mt('X und Y sind abhängig')),
     formula: M(C2, mo('='), frac(row(mi('N'), mo('·'), sq(row(mi('a'), mo('·'), mi('d'), mo('−'), mi('b'), mo('·'), mi('c')))), row(par(row(mi('a'), mo('+'), mi('b'))), par(row(mi('c'), mo('+'), mi('d'))), par(row(mi('a'), mo('+'), mi('c'))), par(row(mi('b'), mo('+'), mi('d'))))), mo(','), sp, mi('df'), mo('='), mn(1)),
     steps: M(C2, mo('='), frac(row(mn(N), mo('·'), sq(row(mn(a), mo('·'), mn(d), mo('−'), mn(b), mo('·'), mn(c)))), row(par(row(mn(a), mo('+'), mn(b))), par(row(mn(c), mo('+'), mn(d))), par(row(mn(a), mo('+'), mn(c))), par(row(mn(b), mo('+'), mn(d))))))
-      + M(mo('='), frac(row(mn(N), mo('·'), sup(par(mn(ad)), mn(2))), mn(den)), mo('='), frac(mn(N * ad * ad), mn(den)), mo('='), mn(emp, 3)) + M(mi('df'), mo('='), mn(1), sp, C2k, mo('='), mn(crit, 3)),
-    solution: M(C2e, mo('='), mn(emp, 3), mo(','), sp, C2k, mo('='), mn(crit, 3)) + dec.html,
+      + M(mo('='), frac(row(mn(N), mo('·'), sup(par(mn(ad)), mn(2))), mn(den)), mo('='), frac(mn(N * ad * ad), mn(den)), mo('='), mn(emp)) + M(mi('df'), mo('='), mn(1), sp, C2k, mo('='), mn(crit, 3)),
+    solution: M(C2e, mo('='), mn(emp), mo(','), sp, C2k, mo('='), mn(crit, 3)) + dec.html,
     checks: [chk(m(C2e), emp, tolAbs(emp, 0.01, 0.01))], decision: dec.reject, tables: ['chi2'], plot: testDistribution('chi2', 1, crit, emp),
   };
 });
@@ -669,16 +722,19 @@ def('Multiples Testen', 'alpha_kumulierung', 'α-Fehler-Kumulierung', (R) => {
   const k = R.int(2, 10); const res = r4(1 - 0.95 ** k);
   const Pm = row(mi('P'), par(mt('mind. 1 Fehler 1. Art')));
   return { prompt: P(`Eine Forscherin führt statt einem Test insgesamt k = ${k} Tests durch, jeweils zum Signifikanzniveau α = .05. Berechnen Sie die Wahrscheinlichkeit, mindestens einen Fehler 1. Art zu begehen.`),
-    formula: M(Pm, mo('='), mn(1), mo('−'), sup(par(row(mn(1), mo('−'), mi('α'))), mi('k'))),
+    formula: M(sup(mi('α'), mo('′')), mo('='), mn(1), mo('−'), sup(par(row(mn(1), mo('−'), mi('α'))), mi('k'))),
     steps: M(Pm, mo('='), mn(1), mo('−'), sup(mn('0,95'), mn(k)), mo('='), mn(1), mo('−'), mn(r4(0.95 ** k), 4), mo('='), mn(res, 4)),
     solution: M(Pm, mo('='), mn(res, 4)), checks: [chk('Wahrscheinlichkeit', res, 0.002)] };
 });
-def('Multiples Testen', 'bonferroni', 'Bonferroni-Korrektur', (R) => {
-  const k = R.int(2, 10); const res = r4(0.05 / k);
-  return { prompt: P(`Eine Forscherin führt insgesamt k = ${k} Tests durch. Berechnen Sie das Bonferroni-korrigierte Signifikanzniveau α* für α = .05.`),
-    formula: M(sup(mi('α'), mo('*')), mo('='), frac(mi('α'), mi('k'))),
-    steps: M(sup(mi('α'), mo('*')), mo('='), frac(mn('0,05'), mn(k)), mo('='), mn(res, 4)), solution: M(sup(mi('α'), mo('*')), mo('='), mn(res, 4)),
-    checks: [chk('α*', res, 0.0002)] };
+// Formel wie in den Folien (QM I, Einheit 7: „α-Fehler Adjustierung nach Bonferroni“).
+def('Multiples Testen', 'bonferroni', 'α-Adjustierung nach Bonferroni', (R) => {
+  const k = R.int(2, 10); const inner = r4(0.95 ** (1 / k)); const res = r4(1 - 0.95 ** (1 / k));
+  const A = sub(mi('α'), mt('adj'));
+  return { prompt: P(`Eine Forscherin führt insgesamt k = ${k} Tests zur Prüfung einer Hypothese durch. Berechnen Sie das adjustierte Signifikanzniveau α<sub>adj</sub> nach Bonferroni für α = .05 (Formel aus der Vorlesung).`),
+    formula: M(A, mo('='), mn(1), mo('−'), sup(par(row(mn(1), mo('−'), mi('α'))), row(mn(1), mo('/'), mi('k')))),
+    steps: M(A, mo('='), mn(1), mo('−'), sup(par(row(mn(1), mo('−'), mn('0,05'))), row(mn(1), mo('/'), mn(k))), mo('='), mn(1), mo('−'), mn(inner, 4), mo('='), mn(res, 4)),
+    solution: M(A, mo('='), mn(res, 4)) + P(`<span class="small muted">Zum Vergleich: Die vereinfachte Variante α / k ergäbe ${num(0.05 / k, 4)}.</span>`),
+    checks: [chk(m(A), res, 0.0006)] };
 });
 def('Multiples Testen', 'fdr', 'FDR-Korrektur (Benjamini-Hochberg)', (R) => {
   const k = R.int(2, 10); const p = Array.from({ length: k }, () => r3(0.001 + R.next() * 0.199)).sort((a, b) => a - b);
@@ -714,40 +770,61 @@ function anovaResult(R) {
   return { df1, df2, N, f, text: P(`Sie haben eine Varianzanalyse berechnet und erhalten folgendes Ergebnis: F(${df1}, ${df2}) = ${num(f)}, N = ${N}.`) };
 }
 def('Effektstärken', 'eta2', 'Effektstärke η²', (R) => {
-  const a = anovaResult(R); const nu = r3(a.df1 * a.f); const de = r3(a.df1 * a.f + a.df2); const v = r3(nu / de);
-  const E = sup(mi('η'), mn(2));
+  const a = anovaResult(R); const fs = r2((a.f * a.df1) / a.df2); const v = r2(fs / (1 + fs));
+  const E = sup(mi('η'), mn(2)); const FS = subsup(mi('f'), mi('s'), mn(2));
   return { prompt: a.text + P('Berechnen Sie η² als Effektstärkemaß.'),
-    formula: M(E, mo('='), frac(row(sub(mi('df'), mn(1)), mo('·'), mi('F')), row(sub(mi('df'), mn(1)), mo('·'), mi('F'), mo('+'), sub(mi('df'), mn(2))))),
-    steps: M(E, mo('='), frac(row(mn(a.df1), mo('·'), mn(a.f)), row(mn(a.df1), mo('·'), mn(a.f), mo('+'), mn(a.df2))), mo('='), frac(mn(nu, 3), mn(de, 3)), mo('='), mn(v, 3)),
-    solution: M(E, mo('='), mn(v, 3)) + P(`<strong>Interpretation:</strong> Nach Cohen (1988) entspricht dies ${effLabel(v, [0.01, 0.06, 0.14])} (η² &lt; .01 vernachlässigbar, &lt; .06 klein, &lt; .14 mittel, ≥ .14 groß).`),
-    checks: [chk('η²', v, 0.005)] };
+    formula: M(FS, mo('='), frac(row(mi('F'), mo('·'), sub(mi('df'), mt('Zähler'))), sub(mi('df'), mt('Nenner')))) + M(E, mo('='), frac(FS, row(mn(1), mo('+'), FS))),
+    steps: M(FS, mo('='), frac(row(mn(a.f), mo('·'), mn(a.df1)), mn(a.df2)), mo('='), mn(fs)) + M(E, mo('='), frac(mn(fs), row(mn(1), mo('+'), mn(fs))), mo('='), mn(v)),
+    solution: M(E, mo('='), mn(v)) + P(`<strong>Interpretation:</strong> Nach Cohen (1988) entspricht dies ${effLabel(v, [0.01, 0.06, 0.14])} (η² &lt; .01 vernachlässigbar, &lt; .06 klein, &lt; .14 mittel, ≥ .14 groß).`),
+    checks: [chk('η²', v, 0.011, (a.df1 * a.f) / (a.df1 * a.f + a.df2))] };
 });
 def('Effektstärken', 'omega2', 'Effektstärke ω²', (R) => {
-  const a = anovaResult(R); const nu = r3(a.df1 * (a.f - 1)); const de = r3(a.df1 * (a.f - 1) + a.N); const v = r3(nu / de);
-  const O = sup(mi('ω'), mn(2));
+  const a = anovaResult(R); const f2 = r2(((a.f - 1) * a.df1) / a.N); const v = r2(f2 / (1 + f2));
+  const O = sup(mi('ω'), mn(2)); const F2 = sup(mi('f'), mn(2));
   return { prompt: a.text + P('Berechnen Sie ω² als Effektstärkemaß.'),
-    formula: M(O, mo('='), frac(row(sub(mi('df'), mn(1)), mo('·'), par(row(mi('F'), mo('−'), mn(1)))), row(sub(mi('df'), mn(1)), mo('·'), par(row(mi('F'), mo('−'), mn(1))), mo('+'), mi('N')))),
-    steps: M(O, mo('='), frac(row(mn(a.df1), mo('·'), par(row(mn(a.f), mo('−'), mn(1)))), row(mn(a.df1), mo('·'), par(row(mn(a.f), mo('−'), mn(1))), mo('+'), mn(a.N))), mo('='), frac(mn(nu, 3), mn(de, 3)), mo('='), mn(v, 3)),
-    solution: M(O, mo('='), mn(v, 3)) + P(`<strong>Interpretation:</strong> Nach Cohen (1988) entspricht dies ${effLabel(v, [0.01, 0.06, 0.14])}.`),
-    checks: [chk('ω²', v, 0.005)] };
+    formula: M(F2, mo('='), frac(row(par(row(mi('F'), mo('−'), mn(1))), mo('·'), sub(mi('df'), mt('Zähler'))), mi('N'))) + M(O, mo('='), frac(F2, row(mn(1), mo('+'), F2))),
+    steps: M(F2, mo('='), frac(row(par(row(mn(a.f), mo('−'), mn(1))), mo('·'), mn(a.df1)), mn(a.N)), mo('='), mn(f2)) + M(O, mo('='), frac(mn(f2), row(mn(1), mo('+'), mn(f2))), mo('='), mn(v)),
+    solution: M(O, mo('='), mn(v)) + P(`<strong>Interpretation:</strong> Nach Cohen (1988) entspricht dies ${effLabel(v, [0.01, 0.06, 0.14])}.`),
+    checks: [chk('ω²', v, 0.011, (a.df1 * (a.f - 1)) / (a.df1 * (a.f - 1) + a.N))] };
 });
-def('Effektstärken', 'cramersv', 'Effektstärke Cramérs V', (R) => {
-  const k = R.int(2, 4); const N = R.pick([30, 40, 50, 60, 80, 100]); const V0 = r2(0.05 + R.next() * 0.7); const chi = r2(V0 * V0 * N * (k - 1));
-  const den = N * (k - 1); const inner = r4(chi / den); const v = r3(Math.sqrt(chi / den));
-  return { prompt: P(`Sie haben einen χ²-Test berechnet und erhalten folgendes Ergebnis: χ² = ${num(chi)}, N = ${N}, k = ${k} (kleinere Dimension der Kontingenztabelle). Berechnen Sie Cramérs V als Effektstärkemaß.`),
-    formula: M(mi('V'), mo('='), sqrt(frac(C2, row(mi('N'), mo('·'), par(row(mi('k'), mo('−'), mn(1))))))),
-    steps: M(mi('V'), mo('='), sqrt(frac(mn(chi), row(mn(N), mo('·'), par(row(mn(k), mo('−'), mn(1)))))), mo('='), sqrt(frac(mn(chi), mn(den))), mo('='), sqrt(mn(inner, 4)), mo('='), mn(v, 3)),
-    solution: M(mi('V'), mo('='), mn(v, 3)) + P(`<strong>Interpretation:</strong> Nach Cohen (1988) entspricht dies ${effLabel(v, [0.1, 0.3, 0.5])}.`),
-    checks: [chk('V', v, 0.005)] };
+def('Effektstärken', 'cramersv', 'Effektstärke Cramérs Index (CI)', (R) => {
+  const k = R.int(2, 4); const l = R.int(k, 5); const Rm = Math.min(k, l); const N = R.pick([30, 40, 50, 60, 80, 100]);
+  const V0 = r2(0.05 + R.next() * 0.7); const chi = r2(V0 * V0 * N * (Rm - 1));
+  const den = N * (Rm - 1); const inner = r2(chi / den); const v = r2(Math.sqrt(inner));
+  const CI = mi('CI');
+  return { prompt: P(`Sie haben einen zweidimensionalen χ²-Test für eine ${k} × ${l}-Kreuztabelle berechnet: χ² = ${num(chi)}, N = ${N}. Berechnen Sie Cramérs Index (CI) als Effektstärkemaß.`),
+    formula: M(CI, mo('='), sqrt(frac(C2, row(mi('N'), mo('·'), par(row(mi('R'), mo('−'), mn(1))))))) + M(mi('R'), mo('='), mi('min'), par(row(mi('k'), mo(';'), mi('l')))),
+    steps: M(mi('R'), mo('='), mi('min'), par(row(mn(k), mo(';'), mn(l))), mo('='), mn(Rm)) + M(CI, mo('='), sqrt(frac(mn(chi), row(mn(N), mo('·'), par(row(mn(Rm), mo('−'), mn(1)))))), mo('='), sqrt(mn(inner)), mo('='), mn(v)),
+    solution: M(CI, mo('='), mn(v)) + P(`<strong>Interpretation:</strong> Wertebereich 0 (stochastische Unabhängigkeit) bis 1 (perfekter Zusammenhang); nach Cohen entspricht dies ${effLabel(v, [0.1, 0.3, 0.5])}.`),
+    checks: [chk('CI', v, 0.011, Math.sqrt(chi / den))] };
 });
-def('Effektstärken', 'phi', 'Effektstärke φ (Phi)', (R) => {
-  const N = R.pick([30, 40, 50, 60, 80, 100]); const p0 = r2(0.05 + R.next() * 0.7); const chi = r2(p0 * p0 * N);
-  const inner = r4(chi / N); const v = r3(Math.sqrt(chi / N));
-  return { prompt: P(`Sie haben einen 2×2-χ²-Test berechnet und erhalten folgendes Ergebnis: χ² = ${num(chi)}, N = ${N}. Berechnen Sie φ als Effektstärkemaß.`),
-    formula: M(mi('φ'), mo('='), sqrt(frac(C2, mi('N')))),
-    steps: M(mi('φ'), mo('='), sqrt(frac(mn(chi), mn(N))), mo('='), sqrt(mn(inner, 4)), mo('='), mn(v, 3)),
-    solution: M(mi('φ'), mo('='), mn(v, 3)) + P(`<strong>Interpretation:</strong> Nach Cohen (1988) entspricht dies ${effLabel(v, [0.1, 0.3, 0.5])}.`),
-    checks: [chk('φ', v, 0.005)] };
+// Phi-Koeffizient wie in den Folien (Einheit 10) direkt aus der Vierfeldertafel
+def('Effektstärken', 'phi', 'Effektstärke φ (Phi-Koeffizient)', (R) => {
+  const [a, b, c, d] = Array.from({ length: 4 }, () => R.int(5, 30));
+  const num_ = a * d - b * c; const den = (a + b) * (c + d) * (a + c) * (b + d); const v = r2(num_ / Math.sqrt(den));
+  return { prompt: P('Berechnen Sie für die folgende Vierfeldertafel den Phi-Koeffizienten φ (Korrelation zweier dichotomer Variablen).'),
+    data: vTable(['', 'Y = 1', 'Y = 0'], [['X = 1', `${a} (a)`, `${b} (b)`], ['X = 0', `${c} (c)`, `${d} (d)`]], 'Vierfeldertafel'),
+    formula: M(mi('φ'), mo('='), frac(row(mi('a'), mo('·'), mi('d'), mo('−'), mi('b'), mo('·'), mi('c')), sqrt(row(par(row(mi('a'), mo('+'), mi('b'))), mo('·'), par(row(mi('c'), mo('+'), mi('d'))), mo('·'), par(row(mi('a'), mo('+'), mi('c'))), mo('·'), par(row(mi('b'), mo('+'), mi('d'))))))),
+    steps: M(mi('φ'), mo('='), frac(row(mn(a), mo('·'), mn(d), mo('−'), mn(b), mo('·'), mn(c)), sqrt(row(mn(a + b), mo('·'), mn(c + d), mo('·'), mn(a + c), mo('·'), mn(b + d)))), mo('='), frac(mn(num_), sqrt(mn(den))), mo('='), frac(mn(num_), mn(r2(Math.sqrt(den)))), mo('='), mn(v)),
+    solution: M(mi('φ'), mo('='), mn(v)) + P(`<strong>Interpretation:</strong> φ wird wie eine Korrelation interpretiert; nach Cohen entspricht |φ| = ${num(Math.abs(v))} ${effLabel(Math.abs(v), [0.1, 0.3, 0.5])}.`),
+    checks: [chk('φ', v, 0.011)] };
+});
+def('Effektstärken', 'w2', 'Effektstärke ŵ² (χ²-Test)', (R) => {
+  const N = R.pick([50, 80, 100, 120, 150, 200, 300]); const chi = r2(1 + R.next() * 25); const v = r2(chi / N);
+  const W = sup(hat(mi('w')), mn(2));
+  return { prompt: P(`Ein χ²-Test ergab χ² = ${num(chi)} bei N = ${N}. Schätzen Sie die Effektstärke ŵ².`),
+    formula: M(W, mo('='), frac(C2, mi('N'))),
+    steps: M(W, mo('='), frac(mn(chi), mn(N)), mo('='), mn(v)),
+    solution: M(W, mo('='), mn(v)) + P('Hinweis aus der Vorlesung: G*Power nutzt die unquadrierte Größe w.'),
+    checks: [chk('ŵ²', v, 0.011, chi / N)] };
+});
+def('Effektstärken', 'd_aus_t', "Cohen's d aus der t-Statistik", (R) => {
+  const df = R.int(10, 80); const t = r2(0.5 + R.next() * 4); const v = r2((2 * t) / Math.sqrt(df));
+  return { prompt: P(`Ein unabhängiger t-Test ergab t(${df}) = ${num(t)}. Berechnen Sie Cohen's d aus der t-Statistik.`),
+    formula: M(mi('d'), mo('='), frac(row(mn(2), mi('t')), sqrt(mi('df')))),
+    steps: M(mi('d'), mo('='), frac(row(mn(2), mo('·'), mn(t)), sqrt(mn(df))), mo('='), frac(mn(r2(2 * t)), mn(r2(Math.sqrt(df)))), mo('='), mn(v)),
+    solution: M(mi('d'), mo('='), mn(v)) + P(`<strong>Interpretation:</strong> Nach Cohen (1988) entspricht dies ${effLabel(Math.abs(v), [0.2, 0.5, 0.8])}.`),
+    checks: [chk('d', v, 0.011, (2 * t) / Math.sqrt(df))] };
 });
 
 /* ---------- Regression ---------- */
@@ -776,12 +853,12 @@ def('Regression', 'lm_predict', 'Lineare Regression (Vorhersage)', (R) => {
     solution: M(hat(mi('y')), mo('='), mn(yh)), checks: [chk('ŷ', yh, 0.02)], plot: scatter(d.x, d.y, fit) };
 });
 def('Regression', 'lm_std', 'Standardisierung des Regressionskoeffizienten', (R) => {
-  const d = genXY(R); const fit = lmFit(d); const sx = r2(S.sd(d.x)); const sy = r2(S.sd(d.y)); const beta = r3((fit.b * sx) / sy);
+  const d = genXY(R); const fit = lmFit(d); const sx = r2(S.sd(d.x)); const sy = r2(S.sd(d.y)); const beta = r2((fit.b * sx) / sy);
   return { prompt: P('Gegeben ist das folgende Regressionsmodell sowie die zugehörigen Daten. Standardisieren Sie den Regressionskoeffizienten b.'),
     data: xyTable(d), given: model(fit), formula: M(mi('β'), mo('='), mi('b'), mo('·'), frac(sub(mi('s'), mi('x')), sub(mi('s'), mi('y')))),
     steps: meanStep(d.x) + varStep(d.x, subsup(mi('s'), mi('x'), mn(2))) + M(sub(mi('s'), mi('x')), mo('='), mn(sx)) + meanStep(d.y, YBAR) + varStep(d.y, subsup(mi('s'), mi('y'), mn(2))) + M(sub(mi('s'), mi('y')), mo('='), mn(sy))
-      + M(mi('β'), mo('='), mn(fit.b), mo('·'), frac(mn(sx), mn(sy)), mo('='), mn(fit.b), mo('·'), mn(r4(sx / sy), 4), mo('='), mn(beta, 3)),
-    solution: M(mi('β'), mo('='), mn(beta, 3)), checks: [chk('β', beta, 0.02)], plot: scatter(d.x, d.y, fit) };
+      + M(mi('β'), mo('='), mn(fit.b), mo('·'), frac(mn(sx), mn(sy)), mo('='), mn(fit.b), mo('·'), mn(r2(sx / sy)), mo('='), mn(beta)),
+    solution: M(mi('β'), mo('='), mn(beta)), checks: [chk('β', beta, 0.015, (S.cov(d.x, d.y) / S.variance(d.x)) * S.sd(d.x) / S.sd(d.y))], plot: scatter(d.x, d.y, fit) };
 });
 function lmSig(R, two) {
   const d = genXY(R); const n = d.n; const fit = lmFit(d); const sx = r2(S.sd(d.x)); const sy = r2(S.sd(d.y)); const df = n - 2;

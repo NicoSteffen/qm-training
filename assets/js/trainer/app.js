@@ -61,6 +61,7 @@ function renderTask() {
       ${hasChecks ? `
       <form class="tr-check" id="tr-check" autocomplete="off">
         <p class="tr-label">Ihr Ergebnis <span class="small muted">(optional – zum Selbstprüfen)</span></p>
+        <p class="small muted" style="margin:0 0 .5rem">Endergebnis auf 2 Nachkommastellen. Wie in der Prüfung gilt beides: exakt weiterrechnen oder Zwischenergebnisse auf 2 Nachkommastellen runden.</p>
         <div class="tr-fields">
           ${(o.checks || []).map((c, i) => `<label class="tr-field"><span>${c.label}</span><input type="text" inputmode="decimal" data-i="${i}"><span class="tr-mark" aria-live="polite"></span></label>`).join('')}
         </div>
@@ -108,7 +109,7 @@ function renderTask() {
       if (inp.value.trim() === '') { mark.textContent = ''; mark.className = 'tr-mark'; return; }
       total += 1;
       const v = parse(inp.value);
-      const good = Number.isFinite(v) && Math.abs(v - c.value) <= c.tol + 1e-9;
+      const good = Number.isFinite(v) && [c.value, ...(c.alt || [])].some((t) => Math.abs(v - t) <= c.tol + 1e-9);
       if (good) ok += 1;
       mark.textContent = good ? '✓' : '✗';
       mark.className = `tr-mark ${good ? 'good' : 'bad'}`;
@@ -125,7 +126,7 @@ function renderTask() {
         mark.className = `tr-mark ${good ? 'good' : 'bad'}`;
       }
     }
-    $('tr-check-msg').textContent = total ? `${ok} von ${total} richtig${ok < total ? ' – kleine Rundungsabweichungen sind erlaubt.' : '.'}` : 'Bitte mindestens ein Feld ausfüllen.';
+    $('tr-check-msg').textContent = total ? `${ok} von ${total} richtig.` : 'Bitte mindestens ein Feld ausfüllen.';
   });
 }
 

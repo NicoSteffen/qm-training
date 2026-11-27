@@ -5,6 +5,30 @@ import { makeRng } from './rng.js';
 import { generators } from './generators.js';
 import { loadPool } from './catalog.js';
 import { renderNvModule } from './nv.js';
+import { TASKS as CALC } from './trainer/tasks.js';
+import { makeRandom } from './trainer/stats.js';
+
+/**
+ * Rechenaufgabe aus den Generatoren des Statistiktrainers (gleiche Formeln und Rundungsregeln).
+ * JSON: { type: 'numeric', calc: '<trainer-id>', check: <Index des Prüffelds>, contexts: ['…'] }
+ */
+function calcSpec(task, rng) {
+  const def = CALC.find((t) => t.id === task.calc);
+  if (!def) throw new Error(`Unbekannter Rechengenerator ${task.calc}`);
+  const context = task.contexts?.length ? rng.pick(task.contexts) : '';
+  const o = def.generate(makeRandom(rng.next));
+  const c = o.checks[task.check ?? 0];
+  return {
+    prompt: (context ? `<p>${context}</p>` : '') + o.prompt + (o.given ? `<div class="tr-given">${o.given}</div>` : '') + (o.data || '')
+      + `<p class="instruction">Gesucht: ${c.label}. Endergebnis auf 2 Nachkommastellen; exakter oder gerundeter Rechenweg zählen beide.</p>`,
+    answers: [c.value, ...(c.alt || [])],
+    tolerance: c.tol,
+    unit: '',
+    inputLabel: `${c.label} =`,
+    hint: o.formula ? `Formel:</p>${o.formula}<p>` : 'Gehen Sie Schritt für Schritt vor.',
+    solution: (o.steps || '') + `<div class="tr-result">${o.solution}</div>`,
+  };
+}
 
 // Bei allen Aufgabentypen: Nach so vielen Fehlversuchen in der aktuellen Runde erscheint
 // „Lösung anzeigen“. Danach ist die Runde beendet (zählt nicht als gelöst) und es gibt
@@ -45,7 +69,7 @@ function el(tag, attrs = {}, html) {
 
 /** Zahl aus deutscher oder englischer Schreibweise */
 export function parseNumber(raw) {
-  const s = String(raw).replace(/\s|%/g, '').replace(',', '.');
+  const s = String(raw).replace(/\s|%/g, '').replace('−', '-').replace(',', '.');
   if (!/^[-+]?\d*\.?\d+$/.test(s)) return NaN;
   return Number(s);
 }
@@ -77,7 +101,9 @@ export async function renderTask(root, task, ctx) {
     // Themenpool aus gleichwertigen Items (Verständnisfragen)
     spec = { ...task, ...task.items[ctx.poolIndex(task.items.length)] };
   }
-  if (task.type === 'numeric' || ((task.type === 'single' || task.type === 'multiple') && task.generator)) {
+  if (task.type === 'numeric' && task.calc) {
+    spec = { ...spec, ...calcSpec(task, rng) };
+  } else if (task.type === 'numeric' || ((task.type === 'single' || task.type === 'multiple') && task.generator)) {
     spec = { ...spec, ...generators[task.generator](rng) };
   } else if (task.type === 'output') {
     const pool = await loadPool(task.pool);
@@ -232,7 +258,7 @@ function renderChoice(wrap, spec, mode, rng, ctx) {
 function renderNumeric(wrap, spec, ctx) {
   const id = `num-${spec.id}`;
   const box = el('div', { class: 'numeric-input' });
-  const label = el('label', { for: id }, 'Ihr Ergebnis:');
+  const label = el('label', { for: id }, spec.inputLabel || 'Ihr Ergebnis:');
   const input = el('input', { type: 'text', id, inputmode: 'decimal', autocomplete: 'off' });
   box.append(label, input);
   if (spec.unit) box.append(el('span', {}, spec.unit));

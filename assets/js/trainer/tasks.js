@@ -200,6 +200,29 @@ def('Deskriptive Statistik', 'mean', 'Mittelwert', (R) => {
     formula: F.mean, steps: meanStep(d.x), solution: M(XBAR, mo('='), mn(v)), checks: [chk(m(XBAR), v)] };
 });
 
+def('Deskriptive Statistik', 'mean_freq', 'Mittelwert aus Häufigkeitstabelle', (R) => {
+  const k = R.int(4, 6); const start = R.int(0, 3);
+  const vals = Array.from({ length: k }, (_, i) => start + i);
+  let f; do { f = vals.map(() => R.int(0, 9)); } while (S.sum(f) < 10 || S.sum(f) > 40);
+  const n = S.sum(f); const tot = S.sum(vals.map((v, i) => v * f[i])); const v = r2(tot / n);
+  const xp = sub(sup(mi('x'), mo('′')), mi('j'));
+  return { prompt: P('Berechnen Sie den Mittelwert der Variable X auf Grundlage der Häufigkeitstabelle (x′<sub>j</sub> = Ausprägung, f<sub>j</sub> = absolute Häufigkeit).'),
+    data: vTable(['x′<sub>j</sub>', ...vals.map(String)], [['f<sub>j</sub>', ...f]], 'Häufigkeitstabelle'),
+    formula: M(XBAR, mo('='), frac(row(SIGMA(row(mi('j'), mo('='), mn(1)), mi('k')), xp, mo('·'), sub(mi('f'), mi('j'))), mi('n'))),
+    steps: M(mi('n'), mo('='), sumOf(f), mo('='), mn(n)) + M(XBAR, mo('='), frac(join(vals.map((x, i) => row(mn(x), mo('·'), mn(f[i])))), mn(n)), mo('='), frac(mn(tot), mn(n)), mo('='), mn(v)),
+    solution: M(XBAR, mo('='), mn(v)), checks: [chk(m(XBAR), v, 0.011)] };
+});
+
+def('Deskriptive Statistik', 'mean_pooled', 'Gemeinsamer Mittelwert mehrerer Gruppen', (R) => {
+  const n1 = R.int(5, 40); const n2 = R.int(5, 40); const m1 = r2(5 + R.next() * 20); const m2 = r2(5 + R.next() * 20);
+  const v = r2((n1 * m1 + n2 * m2) / (n1 + n2)); const XX = bar(bar(mi('x')));
+  return { prompt: P(`Für dieselbe Variable liegen die Mittelwerte zweier Gruppen vor: Gruppe 1 mit n<sub>1</sub> = ${n1} und x̄<sub>1</sub> = ${num(m1)}, Gruppe 2 mit n<sub>2</sub> = ${n2} und x̄<sub>2</sub> = ${num(m2)}. Berechnen Sie den gemeinsamen Mittelwert.`),
+    formula: M(XX, mo('='), frac(row(sub(mi('n'), mn(1)), mo('·'), sub(XBAR, mn(1)), mo('+'), sub(mi('n'), mn(2)), mo('·'), sub(XBAR, mn(2))), row(sub(mi('n'), mn(1)), mo('+'), sub(mi('n'), mn(2))))),
+    steps: M(XX, mo('='), frac(row(mn(n1), mo('·'), mn(m1), mo('+'), mn(n2), mo('·'), mn(m2)), row(mn(n1), mo('+'), mn(n2))), mo('='), frac(mn(r2(n1 * m1 + n2 * m2)), mn(n1 + n2)), mo('='), mn(v)),
+    solution: M(XX, mo('='), mn(v)) + P('Achtung: Der einfache Durchschnitt der beiden Mittelwerte wäre nur bei gleich großen Gruppen richtig.'),
+    checks: [chk(m(XX), v, 0.011)] };
+});
+
 def('Deskriptive Statistik', 'median', 'Median', (R) => {
   const d = genX(R); const xs = [...d.x].sort((a, b) => a - b); const n = d.n;
   const md = S.median(d.x);
@@ -317,7 +340,50 @@ def('Wahrscheinlichkeit & Verteilungen', 'zdist', 'Standardnormalverteilung', (R
     checks: [chk(m(sub(mi('z'), mn(pos))), z, 0.03), chk(m(Pexpr), res, 0.01)], tables: ['z'] };
 });
 
+def('Wahrscheinlichkeit & Verteilungen', 'zprob', 'Wahrscheinlichkeit bei Normalverteilung', (R) => {
+  const mu = R.pick([20, 50, 100, 11, 30]); const sd0 = R.pick([2, 3, 4, 5, 10, 15]); const v2 = r2(sd0 * sd0 * (0.8 + R.next() * 0.4));
+  const sdv = Math.sqrt(v2); const x = r2(mu + (R.next() - 0.5) * 4 * sdv); const lower = R.next() < 0.5;
+  const z = r2((x - mu) / r2(sdv)); const phi = r4(S.pnorm(Math.abs(z))); const pz = z >= 0 ? phi : r4(1 - phi);
+  const res = lower ? pz : r4(1 - pz);
+  const PX = row(mi('P'), par(row(mi('Z'), mo(lower ? '≤' : '>'), mn(z))));
+  return { prompt: P(`Eine normalverteilte Variable X hat den Mittelwert ${num(mu)} und die Varianz ${num(v2)}. Wie hoch ist die Wahrscheinlichkeit, dass X ${lower ? 'nicht mehr als' : 'mehr als'} ${num(x)} beträgt? (z auf 2 Nachkommastellen runden, dann in der z-Tabelle ablesen.)`),
+    formula: M(mi('z'), mo('='), frac(row(mi('x'), mo('−'), XBAR), mi('s'))) + M(mi('Φ'), par(row(mo('−'), mi('z'))), mo('='), mn(1), mo('−'), mi('Φ'), par(mi('z'))),
+    steps: M(mi('z'), mo('='), frac(row(mn(x), mo('−'), mn(mu)), sqrt(mn(v2))), mo('='), frac(mn(r2(x - mu)), mn(r2(sdv))), mo('='), mn(z))
+      + (z < 0 ? M(mi('Φ'), par(mn(z)), mo('='), mn(1), mo('−'), mi('Φ'), par(mn(-z)), mo('='), mn(1), mo('−'), mn(phi, 4), mo('='), mn(pz, 4)) : M(mi('Φ'), par(mn(z)), mo('='), mn(pz, 4)))
+      + (lower ? '' : M(PX, mo('='), mn(1), mo('−'), mn(pz, 4), mo('='), mn(res, 4))),
+    solution: M(PX, mo('='), mn(res, 4)), checks: [chk('Wahrscheinlichkeit', res, 0.006)], tables: ['z'] };
+});
+
+def('Wahrscheinlichkeit & Verteilungen', 'binom_ev', 'Erwartungswert und Varianz der Binomialverteilung', (R) => {
+  const n = R.int(5, 60); const p = R.pick([0.1, 0.2, 0.25, 0.3, 0.4, 0.5, 0.6, 0.75, 0.8]); const askVar = R.next() < 0.5;
+  const E = r2(n * p); const V = r2(n * p * (1 - p));
+  return { prompt: P(`Eine Zufallsvariable X ist binomialverteilt mit n = ${n} und p = ${num(p)}. Berechnen Sie ${askVar ? 'die Varianz σ²' : 'den Erwartungswert E[X]'}.`),
+    formula: M(mi('E'), mo('['), mi('X'), mo(']'), mo('='), mi('n'), mi('p')) + M(sup(mi('σ'), mn(2)), mo('='), mi('n'), mi('p'), par(row(mn(1), mo('−'), mi('p')))),
+    steps: askVar ? M(sup(mi('σ'), mn(2)), mo('='), mn(n), mo('·'), mn(p), mo('·'), mn(r2(1 - p)), mo('='), mn(V)) : M(mi('E'), mo('['), mi('X'), mo(']'), mo('='), mn(n), mo('·'), mn(p), mo('='), mn(E)),
+    solution: askVar ? M(sup(mi('σ'), mn(2)), mo('='), mn(V)) : M(mi('E'), mo('['), mi('X'), mo(']'), mo('='), mn(E)),
+    checks: [chk(askVar ? 'σ²' : 'E[X]', askVar ? V : E, 0.011)] };
+});
+
+def('Wahrscheinlichkeit & Verteilungen', 'laplace', 'Laplace-Wahrscheinlichkeit und Gegenereignis', (R) => {
+  const N = R.pick([20, 25, 40, 50, 60, 80, 100, 120]); const a = R.int(2, Math.floor(N * 0.6)); const comp = R.next() < 0.5;
+  const grp = R.pick([['Personen mit Angststörung', 'Ambulanz'], ['Personen mit Schlafstörung', 'Schlafstudie'], ['Personen mit Migräne', 'Patientengruppe'], ['Linkshänder:innen', 'Seminargruppe']]);
+  const p = r4(a / N); const res = comp ? r4(1 - a / N) : p;
+  return { prompt: P(`In einer ${grp[1]} mit N = ${N} Personen gibt es ${a} ${grp[0]}. Eine Person wird zufällig gezogen (jede Person mit gleicher Wahrscheinlichkeit). Wie groß ist die Wahrscheinlichkeit, dass die gezogene Person ${comp ? '<strong>nicht</strong> zu den ' + grp[0] + ' gehört' : 'zu den ' + grp[0] + ' gehört'}?`),
+    formula: M(mi('P'), par(mi('A')), mo('='), frac(mt('Anzahl günstiger Ergebnisse'), mt('Anzahl möglicher Ergebnisse'))) + M(mi('P'), par(bar(mi('A'))), mo('='), mn(1), mo('−'), mi('P'), par(mi('A'))),
+    steps: M(mi('P'), par(mi('A')), mo('='), frac(mn(a), mn(N)), mo('='), mn(p, 4)) + (comp ? M(mi('P'), par(bar(mi('A'))), mo('='), mn(1), mo('−'), mn(p, 4), mo('='), mn(res, 4)) : ''),
+    solution: M(mi('P'), mo('='), mn(res, 4)), checks: [chk('P', res, 0.006)] };
+});
+
 /* ---------- Konfidenzintervalle ---------- */
+def('Konfidenzintervalle', 'se', 'Standardfehler des Mittelwerts', (R) => {
+  const sigma = R.pick([5, 8, 10, 12, 15, 20]); const n = R.pick([9, 16, 25, 36, 49, 64, 81, 100, 120, 234]);
+  const v = r2(sigma / Math.sqrt(n));
+  return { prompt: P(`Eine normalverteilte Variable hat in der Population die Standardabweichung σ = ${sigma}. Es werden Zufallsstichproben vom Umfang n = ${n} gezogen. Berechnen Sie den Standardfehler des Mittelwerts.`),
+    formula: M(mi('SE'), mo('='), frac(mi('σ'), sqrt(mi('n')))),
+    steps: M(mi('SE'), mo('='), frac(mn(sigma), sqrt(mn(n))), mo('='), frac(mn(sigma), mn(r2(Math.sqrt(n)))), mo('='), mn(v)),
+    solution: M(mi('SE'), mo('='), mn(v)) + P('Je größer n, desto kleiner der Standardfehler (Konsistenz).'), checks: [chk('SE', v, 0.011)] };
+});
+
 function confint(R, known) {
   const d = genX(R); const n = d.n; const mb = r2(S.mean(d.x)); const s = r2(S.sd(d.x)); const sn = r2(Math.sqrt(n));
   const q = known ? 1.96 : r3(S.qt(0.975, n - 1));
@@ -644,6 +710,16 @@ const C2e = subsup(mi('χ'), mt('emp'), mn(2));
 const C2k = subsup(mi('χ'), mt('krit'), mn(2));
 const FCHI1 = M(C2, mo('='), SIGMA(row(mi('i'), mo('='), mn(1)), mi('k')), frac(sq(row(sub(mi('f'), mi('bi')), mo('−'), sub(mi('f'), mi('ei')))), sub(mi('f'), mi('ei'))), mo(','), sp, mi('df'), mo('='), mi('k'), mo('−'), mn(1));
 
+def('χ²-Tests', 'chi2_df', 'Freiheitsgrade beim χ²-Test', (R) => {
+  const twoD = R.next() < 0.6; const k = R.int(2, 5); const l = R.int(2, 5);
+  const df = twoD ? (k - 1) * (l - 1) : k - 1;
+  return { prompt: twoD ? P(`Für einen zweidimensionalen χ²-Test liegt eine Kreuztabelle mit k = ${k} Zeilen und l = ${l} Spalten vor. Wie viele Freiheitsgrade hat der Test?`)
+      : P(`Ein eindimensionaler χ²-Test prüft die Verteilung einer Variable mit k = ${k} Kategorien. Wie viele Freiheitsgrade hat der Test?`),
+    formula: twoD ? M(mi('df'), mo('='), par(row(mi('k'), mo('−'), mn(1))), mo('·'), par(row(mi('l'), mo('−'), mn(1)))) : M(mi('df'), mo('='), mi('k'), mo('−'), mn(1)),
+    steps: twoD ? M(mi('df'), mo('='), par(row(mn(k), mo('−'), mn(1))), mo('·'), par(row(mn(l), mo('−'), mn(1))), mo('='), mn(df)) : M(mi('df'), mo('='), mn(k), mo('−'), mn(1), mo('='), mn(df)),
+    solution: M(mi('df'), mo('='), mn(df)), checks: [chk('df', df, 0)] };
+});
+
 def('χ²-Tests', 'chi2_gleich', 'χ²-Anpassungstest (Gleichverteilung)', (R) => {
   const N = R.pick([20, 25, 30, 40, 50]); const k = R.int(3, 5);
   const obs = R.multinom(N, Array(k).fill(1 / k)); const e = N / k; const ev = Array(k).fill(r(e, 2));
@@ -825,6 +901,15 @@ def('Effektstärken', 'd_aus_t', "Cohen's d aus der t-Statistik", (R) => {
     steps: M(mi('d'), mo('='), frac(row(mn(2), mo('·'), mn(t)), sqrt(mn(df))), mo('='), frac(mn(r2(2 * t)), mn(r2(Math.sqrt(df)))), mo('='), mn(v)),
     solution: M(mi('d'), mo('='), mn(v)) + P(`<strong>Interpretation:</strong> Nach Cohen (1988) entspricht dies ${effLabel(Math.abs(v), [0.2, 0.5, 0.8])}.`),
     checks: [chk('d', v, 0.011, (2 * t) / Math.sqrt(df))] };
+});
+
+def('Effektstärken', 'r2', 'Aufgeklärte Varianz (Determinationskoeffizient)', (R) => {
+  const rv = r2((R.int(5, 95) / 100) * (R.next() < 0.4 ? -1 : 1)); const v = r2(rv * rv);
+  return { prompt: P(`Zwei Variablen korrelieren mit r = ${num(rv)}. Wie viel Varianz ist gemeinsam (aufgeklärt)? Geben Sie R² als Dezimalzahl an.`),
+    formula: M(sup(mi('R'), mn(2)), mo('='), sup(mi('r'), mn(2))),
+    steps: M(sup(mi('R'), mn(2)), mo('='), sup(par(mn(rv)), mn(2)), mo('='), mn(v)),
+    solution: M(sup(mi('R'), mn(2)), mo('='), mn(v)) + P(`Das heißt: ${num(v * 100, 0)} % der Streuung sind durch die Beziehung der beiden Variablen erklärbar.`),
+    checks: [chk('R²', v, 0.011, rv * rv)] };
 });
 
 /* ---------- Regression ---------- */

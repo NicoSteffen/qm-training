@@ -118,9 +118,11 @@ export function choose(n, k) {
 }
 export const dbinom = (k, n, p) => choose(n, k) * p ** k * (1 - p) ** (n - k);
 
-/* ---------- Zufall (nicht deterministisch: freies Üben) ---------- */
-export function makeRandom() {
-  const next = Math.random;
+/* ---------- Zufall ----------
+ * Statistiktrainer: Math.random (freies Üben).
+ * QM-Training: deterministischer Generator aus rng.js (Variante je Code/Aufgabe/Runde) –
+ * so nutzen beide dieselben Rechenwege. */
+export function makeRandom(next = Math.random) {
   const r = {
     next,
     int: (min, max) => min + Math.floor(next() * (max - min + 1)),

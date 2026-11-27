@@ -1,0 +1,522 @@
+{
+  "module": "QM1",
+  "unit": 2,
+  "title": "Skalenniveaus und statistische Kennwerte",
+  "tasks": [
+    {
+      "id": "qm1.e02.skalenniveau_zuordnung",
+      "type": "single",
+      "topic": "Skalenniveaus",
+      "competency": "skalenniveaus",
+      "items": [
+        {
+          "prompt": "<p>In einer Ambulanz wird die <strong>Hauptdiagnose</strong> erfasst (Depression, Angststörung, Zwangsstörung …). Welches Skalenniveau hat diese Variable?</p>",
+          "options": [
+            {
+              "text": "Nominalskala",
+              "correct": true,
+              "explanation": "Diagnosen sind Kategorien ohne natürliche Reihenfolge. Nominal: Ausprägungen können nur unterschieden werden (gleich/ungleich), ihre Reihenfolge ist austauschbar."
+            },
+            {
+              "text": "Ordinalskala",
+              "correct": false,
+              "explanation": "Ordinal: Zusätzlich ist eine Rangfolge (größer/kleiner) möglich, Abstände sind aber nicht interpretierbar."
+            },
+            {
+              "text": "Intervallskala",
+              "correct": false,
+              "explanation": "Intervall: Gleiche Abstände bedeuten gleich große Unterschiede, es gibt aber keinen absoluten Nullpunkt."
+            },
+            {
+              "text": "Verhältnisskala",
+              "correct": false,
+              "explanation": "Verhältnis: Wie Intervallskala, zusätzlich mit absolutem Nullpunkt – Verhältnisse („doppelt so viel“) sind sinnvoll."
+            }
+          ]
+        },
+        {
+          "prompt": "<p>Patient:innen beantworten das Item „Ich fühle mich niedergeschlagen“ auf einer <strong>Likertskala</strong> (1 = stimmt nicht … 4 = stimmt genau). Welches Skalenniveau hat der <strong>Einzelwert</strong> dieses Items?</p>",
+          "options": [
+            {
+              "text": "Nominalskala",
+              "correct": false,
+              "explanation": "Nominal: Ausprägungen können nur unterschieden werden (gleich/ungleich), ihre Reihenfolge ist austauschbar."
+            },
+            {
+              "text": "Ordinalskala",
+              "correct": true,
+              "explanation": "Laut Folien ist der Einzelwert eines Likert-Items in der Regel ordinalskaliert. Ordinal: Zusätzlich ist eine Rangfolge (größer/kleiner) möglich, Abstände sind aber nicht interpretierbar."
+            },
+            {
+              "text": "Intervallskala",
+              "correct": false,
+              "explanation": "Intervall: Gleiche Abstände bedeuten gleich große Unterschiede, es gibt aber keinen absoluten Nullpunkt."
+            },
+            {
+              "text": "Verhältnisskala",
+              "correct": false,
+              "explanation": "Verhältnis: Wie Intervallskala, zusätzlich mit absolutem Nullpunkt – Verhältnisse („doppelt so viel“) sind sinnvoll."
+            }
+          ]
+        },
+        {
+          "prompt": "<p>Die <strong>Reaktionszeit</strong> (in Millisekunden) in einem Aufmerksamkeitstest wird gemessen. Welches Skalenniveau liegt vor?</p>",
+          "options": [
+            {
+              "text": "Nominalskala",
+              "correct": false,
+              "explanation": "Nominal: Ausprägungen können nur unterschieden werden (gleich/ungleich), ihre Reihenfolge ist austauschbar."
+            },
+            {
+              "text": "Ordinalskala",
+              "correct": false,
+              "explanation": "Ordinal: Zusätzlich ist eine Rangfolge (größer/kleiner) möglich, Abstände sind aber nicht interpretierbar."
+            },
+            {
+              "text": "Intervallskala",
+              "correct": false,
+              "explanation": "Intervall: Gleiche Abstände bedeuten gleich große Unterschiede, es gibt aber keinen absoluten Nullpunkt."
+            },
+            {
+              "text": "Verhältnisskala",
+              "correct": true,
+              "explanation": "Zeit hat einen absoluten Nullpunkt (0 ms = keine Zeit vergangen). Verhältnis: Wie Intervallskala, zusätzlich mit absolutem Nullpunkt – Verhältnisse („doppelt so viel“) sind sinnvoll."
+            }
+          ]
+        },
+        {
+          "prompt": "<p>Der <strong>Gesamtwert eines gut konstruierten Intelligenztests</strong> (IQ) wird ausgewertet. Welches Skalenniveau wird dafür angenommen?</p>",
+          "options": [
+            {
+              "text": "Nominalskala",
+              "correct": false,
+              "explanation": "Nominal: Ausprägungen können nur unterschieden werden (gleich/ungleich), ihre Reihenfolge ist austauschbar."
+            },
+            {
+              "text": "Ordinalskala",
+              "correct": false,
+              "explanation": "Ordinal: Zusätzlich ist eine Rangfolge (größer/kleiner) möglich, Abstände sind aber nicht interpretierbar."
+            },
+            {
+              "text": "Intervallskala",
+              "correct": true,
+              "explanation": "Für Scores gut konstruierter psychologischer Tests wird Intervallskalenniveau angenommen; ein IQ von 0 bedeutet nicht „keine Intelligenz“. Intervall: Gleiche Abstände bedeuten gleich große Unterschiede, es gibt aber keinen absoluten Nullpunkt."
+            },
+            {
+              "text": "Verhältnisskala",
+              "correct": false,
+              "explanation": "Verhältnis: Wie Intervallskala, zusätzlich mit absolutem Nullpunkt – Verhältnisse („doppelt so viel“) sind sinnvoll."
+            }
+          ]
+        },
+        {
+          "prompt": "<p>In einer Studie wird der <strong>Rangplatz</strong> erfasst, den Teilnehmende in einem Wettbewerb erreicht haben (1., 2., 3. Platz …). Welches Skalenniveau liegt vor?</p>",
+          "options": [
+            {
+              "text": "Nominalskala",
+              "correct": false,
+              "explanation": "Nominal: Ausprägungen können nur unterschieden werden (gleich/ungleich), ihre Reihenfolge ist austauschbar."
+            },
+            {
+              "text": "Ordinalskala",
+              "correct": true,
+              "explanation": "Ränge bilden eine Rangfolge ab, sagen aber nichts über die Abstände zwischen den Plätzen. Ordinal: Zusätzlich ist eine Rangfolge (größer/kleiner) möglich, Abstände sind aber nicht interpretierbar."
+            },
+            {
+              "text": "Intervallskala",
+              "correct": false,
+              "explanation": "Intervall: Gleiche Abstände bedeuten gleich große Unterschiede, es gibt aber keinen absoluten Nullpunkt."
+            },
+            {
+              "text": "Verhältnisskala",
+              "correct": false,
+              "explanation": "Verhältnis: Wie Intervallskala, zusätzlich mit absolutem Nullpunkt – Verhältnisse („doppelt so viel“) sind sinnvoll."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "qm1.e02.skalenniveau_eigenschaften",
+      "type": "multiple",
+      "topic": "Skalenniveaus",
+      "competency": "skalenniveaus",
+      "items": [
+        {
+          "prompt": "<p>Welche Aussagen zu den Skalenniveaus treffen zu?</p>",
+          "options": [
+            {
+              "text": "Je höher das Skalenniveau, desto mehr Rechenoperationen sind zulässig.",
+              "correct": true,
+              "explanation": "Das Skalenniveau bestimmt, welche Rechenoperationen (statistische Tests) zulässig sind – je höher, desto mehr."
+            },
+            {
+              "text": "Die Nominalskala ist das niedrigste Skalenniveau.",
+              "correct": true,
+              "explanation": "Sie hat den niedrigsten Informationsgehalt: nur „gleich“ oder „ungleich“."
+            },
+            {
+              "text": "Eine ordinalskalierte Variable kann nachträglich in eine intervallskalierte umgewandelt werden.",
+              "correct": false,
+              "explanation": "Runterskalieren (z. B. intervall → ordinal) ist möglich, von grob nach fein jedoch nicht."
+            },
+            {
+              "text": "Die Verhältnisskala hat einen absoluten Nullpunkt.",
+              "correct": true,
+              "explanation": "Der Nullpunkt markiert, wo die Variable aufhört zu existieren – das unterscheidet sie von der Intervallskala."
+            },
+            {
+              "text": "Intervallskalen erlauben nur monotone Transformationen.",
+              "correct": false,
+              "explanation": "Monotone Transformationen sind bei Ordinalskalen erlaubt; Intervallskalen erlauben lineare Transformationen y = a + b·x."
+            }
+          ]
+        },
+        {
+          "prompt": "<p>Welche Aussagen zu Transformationen treffen zu?</p>",
+          "options": [
+            {
+              "text": "Nominalskalen erlauben eindeutige Transformationen.",
+              "correct": true,
+              "explanation": "Kategorien dürfen beliebig umbenannt bzw. umcodiert werden, solange sie unterscheidbar bleiben."
+            },
+            {
+              "text": "Ordinalskalen erlauben monotone Transformationen.",
+              "correct": true,
+              "explanation": "Die Rangfolge muss erhalten bleiben – das leisten monotone Transformationen."
+            },
+            {
+              "text": "Intervallskalen erlauben lineare Transformationen y = a + b · x.",
+              "correct": true,
+              "explanation": "So wie in den Folien angegeben, z. B. Umrechnung von Celsius in Fahrenheit."
+            },
+            {
+              "text": "Verhältnisskalen erlauben lineare Transformationen mit beliebigem a.",
+              "correct": false,
+              "explanation": "Bei Verhältnisskalen sind nur Ähnlichkeitstransformationen y = b · x erlaubt, sonst ginge der absolute Nullpunkt verloren."
+            }
+          ]
+        },
+        {
+          "prompt": "<p>Eine Körpergröße wird in cm erfasst und anschließend in die Kategorien „klein / mittel / groß“ eingeteilt. Welche Aussagen treffen zu?</p>",
+          "options": [
+            {
+              "text": "Die Variable wurde runterskaliert (aggregiert).",
+              "correct": true,
+              "explanation": "Zusammenfassen auf das nächst-gröbere Level heißt Aggregation – hier von metrisch nach ordinal."
+            },
+            {
+              "text": "Die neue Variable ist ordinalskaliert.",
+              "correct": true,
+              "explanation": "„Klein < mittel < groß“ ist eine Rangfolge ohne interpretierbare Abstände."
+            },
+            {
+              "text": "Aus den Kategorien lässt sich die genaue Körpergröße wieder berechnen.",
+              "correct": false,
+              "explanation": "Beim Runterskalieren geht Information verloren; von grob nach fein ist nicht möglich."
+            },
+            {
+              "text": "Durch die Kategorisierung steigt das Skalenniveau.",
+              "correct": false,
+              "explanation": "Das Skalenniveau sinkt (metrisch → ordinal)."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "qm1.e02.kennwert_skalenniveau",
+      "type": "single",
+      "topic": "Maße der zentralen Tendenz",
+      "competency": "kennwerte",
+      "items": [
+        {
+          "prompt": "<p>Für eine <strong>nominalskalierte</strong> Variable (z. B. bevorzugte Therapieform) soll die zentrale Tendenz beschrieben werden. Welcher Kennwert ist geeignet?</p>",
+          "options": [
+            {
+              "text": "Modalwert",
+              "correct": true,
+              "explanation": "Der Modalwert erfordert lediglich Nominalskalenniveau: der Wert mit der höchsten absoluten Häufigkeit."
+            },
+            {
+              "text": "Median",
+              "correct": false,
+              "explanation": "Der Median erfordert mindestens Ordinalskalenniveau, weil die Werte sortiert werden müssen."
+            },
+            {
+              "text": "Arithmetisches Mittel",
+              "correct": false,
+              "explanation": "Der Mittelwert ist erst ab Intervallskalenniveau sinnvoll."
+            },
+            {
+              "text": "Standardabweichung",
+              "correct": false,
+              "explanation": "Die Standardabweichung ist ein Streuungsmaß, kein Maß der zentralen Tendenz."
+            }
+          ]
+        },
+        {
+          "prompt": "<p>Für eine <strong>ordinalskalierte</strong> Variable (Schulnoten) soll die zentrale Tendenz mit dem informativsten zulässigen Kennwert beschrieben werden. Welcher ist das?</p>",
+          "options": [
+            {
+              "text": "Median",
+              "correct": true,
+              "explanation": "Der Median bildet nur größer-kleiner-Relationen ab und erfordert daher lediglich Ordinalskalenniveau."
+            },
+            {
+              "text": "Modalwert",
+              "correct": false,
+              "explanation": "Der Modalwert ist zwar zulässig, nutzt aber die Rangfolge nicht aus."
+            },
+            {
+              "text": "Arithmetisches Mittel",
+              "correct": false,
+              "explanation": "Der Mittelwert erfordert mindestens Intervallskalenniveau."
+            },
+            {
+              "text": "Varianz",
+              "correct": false,
+              "explanation": "Die Varianz ist ein Streuungsmaß und erfordert metrische Daten."
+            }
+          ]
+        },
+        {
+          "prompt": "<p>Welcher Kennwert erfordert <strong>mindestens Intervallskalenniveau</strong>?</p>",
+          "options": [
+            {
+              "text": "Arithmetisches Mittel",
+              "correct": true,
+              "explanation": "Für die Summe aller Werte müssen Abstände interpretierbar sein – das erfordert mindestens Intervallskalenniveau."
+            },
+            {
+              "text": "Median",
+              "correct": false,
+              "explanation": "Der Median erfordert nur Ordinalskalenniveau."
+            },
+            {
+              "text": "Modalwert",
+              "correct": false,
+              "explanation": "Der Modalwert erfordert nur Nominalskalenniveau."
+            },
+            {
+              "text": "Absolute Häufigkeit",
+              "correct": false,
+              "explanation": "Häufigkeiten lassen sich auf jedem Skalenniveau auszählen."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "qm1.e02.median_mittelwert",
+      "type": "multiple",
+      "topic": "Maße der zentralen Tendenz",
+      "competency": "kennwerte",
+      "items": [
+        {
+          "prompt": "<p>Welche Aussagen zu Median und Mittelwert treffen zu?</p>",
+          "options": [
+            {
+              "text": "Ausreißer beeinflussen den Median kaum.",
+              "correct": true,
+              "explanation": "Der Median hängt nur von der Rangfolge ab – ein extremer Wert verschiebt ihn kaum."
+            },
+            {
+              "text": "Bei schiefen Verteilungen bildet der Median die zentrale Tendenz oft besser ab.",
+              "correct": true,
+              "explanation": "So steht es in den Folien: hohe und niedrige Werte sind ungleich häufig, der Mittelwert wird verzerrt."
+            },
+            {
+              "text": "Der Mittelwert ist robust gegenüber Ausreißern.",
+              "correct": false,
+              "explanation": "Im Gegenteil: Ein einzelner Ausreißer verändert die Summe und damit den Mittelwert stark."
+            },
+            {
+              "text": "Bei gerader Anzahl von Werten ist der Median der Mittelwert der beiden mittleren Werte.",
+              "correct": true,
+              "explanation": "z. B. [1, 3, 4, 5, 6, 9] → (4 + 5) / 2 = 4,5."
+            }
+          ]
+        },
+        {
+          "prompt": "<p>In einer Stichprobe wird das Monatseinkommen erhoben; eine Person verdient ein Vielfaches der übrigen. Welche Aussagen treffen zu?</p>",
+          "options": [
+            {
+              "text": "Der Mittelwert wird durch diese Person nach oben gezogen.",
+              "correct": true,
+              "explanation": "Der Ausreißer geht mit vollem Gewicht in die Summe ein."
+            },
+            {
+              "text": "Der Median bleibt nahezu unverändert.",
+              "correct": true,
+              "explanation": "Der Median hängt nur davon ab, welcher Wert in der Mitte der sortierten Liste steht."
+            },
+            {
+              "text": "Mittelwert und Median sind in diesem Fall gleich.",
+              "correct": false,
+              "explanation": "Durch den Ausreißer ist die Verteilung rechtsschief – der Mittelwert liegt über dem Median."
+            },
+            {
+              "text": "Zur Beschreibung der typischen Person eignet sich hier eher der Median.",
+              "correct": true,
+              "explanation": "Er ist robust gegenüber Ausreißern und schiefen Verteilungen."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "qm1.e02.modalwert_verteilung",
+      "type": "multiple",
+      "topic": "Maße der zentralen Tendenz",
+      "competency": "kennwerte",
+      "items": [
+        {
+          "prompt": "<p>Welche Aussagen zum Modalwert treffen zu?</p>",
+          "options": [
+            {
+              "text": "Der Modalwert ist der am häufigsten vorkommende Wert einer Verteilung.",
+              "correct": true,
+              "explanation": "Er ist der Wert mit der höchsten absoluten Häufigkeit f<sub>j</sub>."
+            },
+            {
+              "text": "Eine Verteilung mit zwei Modi heißt bimodal.",
+              "correct": true,
+              "explanation": "Ein Modus = unimodal (eingipfelig), zwei Modi = bimodal."
+            },
+            {
+              "text": "Der Modalwert ist beim zufälligen Ziehen der wahrscheinlichste Wert.",
+              "correct": true,
+              "explanation": "Weil er am häufigsten vorkommt, wird er beim zufälligen Ziehen am ehesten gezogen."
+            },
+            {
+              "text": "Der Modalwert erfordert mindestens Ordinalskalenniveau.",
+              "correct": false,
+              "explanation": "Für den Modalwert reicht Nominalskalenniveau."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "qm1.e02.histogramm",
+      "type": "multiple",
+      "topic": "Darstellung einer Variable",
+      "competency": "haeufigkeiten",
+      "items": [
+        {
+          "prompt": "<p>Welche Aussagen zu Histogramm und Balkendiagramm treffen zu?</p>",
+          "options": [
+            {
+              "text": "Das Histogramm wird für numerische Variablen verwendet.",
+              "correct": true,
+              "explanation": "Histogramm für numerische, Balkendiagramm für kategoriale Variablen."
+            },
+            {
+              "text": "Auf der X-Achse stehen die Ausprägungen der Variable.",
+              "correct": true,
+              "explanation": "Die beobachteten Ausprägungen werden geordnet auf der X-Achse abgetragen."
+            },
+            {
+              "text": "Auf der Y-Achse stehen absolute oder relative Häufigkeiten.",
+              "correct": true,
+              "explanation": "r<sub>j</sub> oder f<sub>j</sub> auf der Y-Achse."
+            },
+            {
+              "text": "Die Gesamtfläche eines Histogramms mit relativen Häufigkeiten ist gleich N.",
+              "correct": false,
+              "explanation": "Bei relativen Häufigkeiten ist die Gesamtfläche 1; gleich N ist sie bei absoluten Häufigkeiten."
+            }
+          ]
+        },
+        {
+          "prompt": "<p>Wozu eignet sich ein Histogramm laut Vorlesung?</p>",
+          "options": [
+            {
+              "text": "Es zeigt, welche Ausprägungen besonders typisch bzw. häufig sind.",
+              "correct": true,
+              "explanation": "Das ist einer der genannten Vorteile."
+            },
+            {
+              "text": "Es zeigt, ob es untypische Werte (Ausreißer) gibt.",
+              "correct": true,
+              "explanation": "Exotische Werte fallen als einzelne, abgelegene Säulen auf."
+            },
+            {
+              "text": "Es visualisiert die Häufigkeitsverteilung einer Variable.",
+              "correct": true,
+              "explanation": "Ziel ist die Visualisierung der Datenstruktur (Verteilung)."
+            },
+            {
+              "text": "Es zeigt den Zusammenhang zweier numerischer Variablen.",
+              "correct": false,
+              "explanation": "Dafür verwendet man ein Streudiagramm."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "qm1.e02.mittelwert",
+      "type": "numeric",
+      "topic": "Mittelwert",
+      "competency": "kennwerte",
+      "calc": "mean",
+      "check": 0,
+      "contexts": [
+        "In einer Gedächtnisstudie wurde notiert, wie viele Wörter Versuchspersonen aus einer Liste erinnern (Variable X).",
+        "In einer Schlafstudie wurde die Anzahl nächtlicher Wachphasen pro Person erfasst (Variable X).",
+        "Patient:innen einer Tagesklinik gaben ihre Belastung auf einer Skala an (Variable X, metrisch behandelt)."
+      ]
+    },
+    {
+      "id": "qm1.e02.mittelwert_haeufigkeitstabelle",
+      "type": "numeric",
+      "topic": "Mittelwert",
+      "competency": "kennwerte",
+      "calc": "mean_freq",
+      "check": 0,
+      "contexts": [
+        "In einer Befragung wurde die Anzahl der Psychotherapiesitzungen im letzten Quartal erhoben.",
+        "Studierende gaben an, an wie vielen Tagen pro Woche sie Sport treiben.",
+        "Bei einem Intelligenztest wurde die Anzahl korrekt gelöster Aufgaben ausgezählt."
+      ]
+    },
+    {
+      "id": "qm1.e02.mittelwert_gruppen",
+      "type": "numeric",
+      "topic": "Mittelwert",
+      "competency": "kennwerte",
+      "calc": "mean_pooled",
+      "check": 0,
+      "contexts": [
+        "Zwei Kliniken haben denselben Depressionsfragebogen eingesetzt.",
+        "Eine Studie wurde an zwei Standorten durchgeführt; gemessen wurde dieselbe Variable."
+      ]
+    },
+    {
+      "id": "qm1.e02.median",
+      "type": "numeric",
+      "topic": "Median",
+      "competency": "kennwerte",
+      "calc": "median",
+      "check": 0,
+      "contexts": [
+        "In einer Studie wurde die Anzahl belastender Lebensereignisse im letzten Jahr erfasst (Variable X).",
+        "Teilnehmende eines Achtsamkeitskurses gaben an, wie viele Minuten sie täglich üben (Variable X)."
+      ]
+    },
+    {
+      "id": "qm1.e02.modalwert",
+      "type": "numeric",
+      "topic": "Modalwert",
+      "competency": "kennwerte",
+      "calc": "modalwert",
+      "check": 0,
+      "contexts": [
+        "Auf einer Station wurde für jede Patientin und jeden Patienten die Anzahl der Besuche pro Woche notiert (Variable X).",
+        "In einer Befragung gaben Studierende an, wie viele Tassen Kaffee sie täglich trinken (Variable X)."
+      ]
+    }
+  ]
+}

@@ -13,17 +13,17 @@
         {
           "n": 2,
           "title": "Skalenniveaus und statistische Kennwerte",
-          "file": null
+          "file": "qm1/einheit02.json"
         },
         {
           "n": 3,
           "title": "Statistische Kennwerte (2)",
-          "file": null
+          "file": "qm1/einheit03.json"
         },
         {
           "n": 4,
           "title": "Visualisierung",
-          "file": null
+          "file": "qm1/einheit04.json"
         },
         {
           "n": 5,
@@ -33,7 +33,7 @@
         {
           "n": 6,
           "title": "Schätzungen und Stichprobenfehler",
-          "file": null
+          "file": "qm1/einheit06.json"
         },
         {
           "n": 7,

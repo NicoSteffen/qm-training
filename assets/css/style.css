@@ -199,7 +199,7 @@ input:focus-visible, button:focus-visible, .btn:focus-visible, a:focus-visible {
 
 .actions { display: flex; gap: .7rem; flex-wrap: wrap; align-items: center; margin: 1rem 0; }
 
-.feedback { border-radius: var(--radius); padding: .8rem 1rem; margin: 1rem 0; }
+.feedback { border-radius: var(--radius); padding: .8rem 1rem; margin: 1rem 0; overflow-x: auto; }
 .feedback.ok { background: var(--ok-soft); border-left: 4px solid var(--ok); }
 .feedback.bad { background: var(--bad-soft); border-left: 4px solid var(--bad); }
 .feedback p:last-child { margin-bottom: 0; }
@@ -356,10 +356,11 @@ pre.r-output {
 .visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 .tr-label { font-family: var(--font-head); font-weight: 600; color: var(--primary); margin: 0 0 .3rem; }
 .tr-box { border: 1px solid var(--line); border-radius: var(--radius); padding: .8rem 1rem; margin: .8rem 0; overflow-x: auto; }
+.task .tr-result { border-left: 4px solid var(--ok); padding: .4rem .8rem; margin: .6rem 0; background: #fff; border-radius: var(--radius); }
 .tr-result { border-left: 4px solid var(--ok); background: var(--ok-soft); }
 .tr-given { margin: .4rem 0 .8rem; overflow-x: auto; }
-.tr-task math[display="block"] { margin: .45rem 0; font-size: 1.08rem; text-align: left; display: block; }
-.tr-task math { font-family: "Cambria Math", "STIX Two Math", "Latin Modern Math", math, serif; }
+.task math[display="block"], .tr-task math[display="block"] { margin: .45rem 0; font-size: 1.08rem; text-align: left; display: block; }
+.task math, .tr-task math { font-family: "Cambria Math", "STIX Two Math", "Latin Modern Math", math, serif; }
 .tr-task .data-table caption { text-align: left; font-weight: 600; color: var(--primary); padding-bottom: .2rem; font-family: var(--font-head); }
 .hyp math[display="block"] { margin: .1rem 0; }
 .tr-check { border: 1px dashed var(--rule); border-radius: var(--radius); padding: .8rem 1rem; margin: 1rem 0; }

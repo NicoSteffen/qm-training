@@ -1,0 +1,327 @@
+{
+  "module": "QM1",
+  "unit": 4,
+  "title": "Visualisierung",
+  "tasks": [
+    {
+      "id": "qm1.e04.graph_wahl",
+      "type": "single",
+      "topic": "Graphen",
+      "competency": "visualisierung",
+      "items": [
+        {
+          "prompt": "<p>Sie möchten die Verteilung der <strong>Diagnosen</strong> (kategorial) in einer Ambulanz darstellen. Welcher Graph passt?</p>",
+          "options": [
+            {
+              "text": "Balkendiagramm",
+              "correct": true,
+              "explanation": "Für kategoriale Variablen nutzt man das Balkendiagramm (Häufigkeiten)."
+            },
+            {
+              "text": "Histogramm",
+              "correct": false,
+              "explanation": "Das Histogramm ist für numerische Variablen."
+            },
+            {
+              "text": "Streudiagramm",
+              "correct": false,
+              "explanation": "Das Streudiagramm zeigt den Zusammenhang zweier numerischer Variablen."
+            },
+            {
+              "text": "Boxplot",
+              "correct": false,
+              "explanation": "Ein Boxplot setzt mindestens ordinale Daten voraus."
+            }
+          ]
+        },
+        {
+          "prompt": "<p>Sie möchten den Zusammenhang zwischen <strong>Nachtschlaf (Stunden)</strong> und <strong>Konzentrationsleistung (Punkte)</strong> darstellen. Welcher Graph passt?</p>",
+          "options": [
+            {
+              "text": "Streudiagramm",
+              "correct": true,
+              "explanation": "Jeder Punkt ist das Messwertpaar einer Person – ideal für zwei numerische Variablen."
+            },
+            {
+              "text": "Balkendiagramm",
+              "correct": false,
+              "explanation": "Für zwei numerische Variablen bräuchte man so viele Balken wie Ausprägungen."
+            },
+            {
+              "text": "Histogramm",
+              "correct": false,
+              "explanation": "Ein Histogramm zeigt nur eine Variable."
+            },
+            {
+              "text": "Kreuztabelle",
+              "correct": false,
+              "explanation": "Kreuztabellen sind für kategoriale Variablen."
+            }
+          ]
+        },
+        {
+          "prompt": "<p>Sie möchten die <strong>Grübelneigung</strong> (Fragebogen, ordinal behandelt) zwischen Personen mit und ohne Depression vergleichen und dabei Ausreißer sichtbar machen. Welcher Graph passt am besten?</p>",
+          "options": [
+            {
+              "text": "Boxplot",
+              "correct": true,
+              "explanation": "Der Boxplot zeigt Median und Quartilabstand, ist für ordinale Daten geeignet und zeigt Ausreißer."
+            },
+            {
+              "text": "Streudiagramm",
+              "correct": false,
+              "explanation": "Es gibt nur eine numerische Variable; die zweite (Gruppe) ist kategorial."
+            },
+            {
+              "text": "Histogramm ohne Gruppentrennung",
+              "correct": false,
+              "explanation": "Damit ließen sich die Gruppen nicht vergleichen."
+            },
+            {
+              "text": "Kreisdiagramm",
+              "correct": false,
+              "explanation": "Kreisdiagramme kommen in der Vorlesung nicht vor und zeigen keine Streuung."
+            }
+          ]
+        },
+        {
+          "prompt": "<p>Die Verteilung der <strong>Reaktionszeiten</strong> (numerisch) einer Stichprobe soll dargestellt werden. Welcher Graph passt?</p>",
+          "options": [
+            {
+              "text": "Histogramm",
+              "correct": true,
+              "explanation": "Für die Verteilung einer numerischen Variable nutzt man das Histogramm."
+            },
+            {
+              "text": "Balkendiagramm",
+              "correct": false,
+              "explanation": "Balkendiagramme sind für kategoriale Variablen (oder Kennwerte pro Gruppe)."
+            },
+            {
+              "text": "Streudiagramm",
+              "correct": false,
+              "explanation": "Dafür bräuchte man zwei numerische Variablen."
+            },
+            {
+              "text": "Vierfeldertafel",
+              "correct": false,
+              "explanation": "Eine Vierfeldertafel ist für zwei dichotome Variablen."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "qm1.e04.boxplot",
+      "type": "multiple",
+      "topic": "Boxplot",
+      "competency": "visualisierung",
+      "items": [
+        {
+          "prompt": "<p>Welche Aussagen zum Boxplot treffen zu?</p>",
+          "options": [
+            {
+              "text": "Die Mittellinie in der Box ist der Median.",
+              "correct": true,
+              "explanation": "Deshalb eignet sich der Boxplot auch für ordinale Daten."
+            },
+            {
+              "text": "Die Box reicht vom unteren bis zum oberen Quartil.",
+              "correct": true,
+              "explanation": "Ihre Länge entspricht dem Quartilabstand."
+            },
+            {
+              "text": "Die Whisker reichen immer genau 1,5 · IQR weit.",
+              "correct": false,
+              "explanation": "1,5 · IQR ist nur die potenzielle maximale Länge; gezeichnet wird bis zum letzten Wert innerhalb dieser Grenze."
+            },
+            {
+              "text": "Werte außerhalb der Whisker werden als Punkte (Ausreißer) eingezeichnet.",
+              "correct": true,
+              "explanation": "So zeigt der Boxplot Ausreißer."
+            },
+            {
+              "text": "Der Boxplot zeigt den Mittelwert und die Standardabweichung.",
+              "correct": false,
+              "explanation": "Er zeigt Median und Quartile, nicht Mittelwert und SD."
+            }
+          ]
+        },
+        {
+          "prompt": "<p>Eine Gruppe hat einen Boxplot mit sehr kurzer Box, die andere eine sehr lange Box. Welche Aussagen treffen zu?</p>",
+          "options": [
+            {
+              "text": "In der Gruppe mit der langen Box streuen die mittleren 50 % der Werte stärker.",
+              "correct": true,
+              "explanation": "Die Boxlänge entspricht dem Quartilabstand."
+            },
+            {
+              "text": "Die Gruppe mit der langen Box hat zwingend den höheren Median.",
+              "correct": false,
+              "explanation": "Die Boxlänge sagt nichts über die Lage des Medians aus."
+            },
+            {
+              "text": "Eine Box muss nicht symmetrisch um den Median liegen.",
+              "correct": true,
+              "explanation": "Bei schiefen Verteilungen liegt der Median nicht in der Mitte der Box."
+            },
+            {
+              "text": "Aus dem Boxplot lässt sich der Mittelwert direkt ablesen.",
+              "correct": false,
+              "explanation": "Der Boxplot zeigt den Median, nicht den Mittelwert."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "qm1.e04.balkendiagramm_bivariat",
+      "type": "multiple",
+      "topic": "Bivariate Graphen",
+      "competency": "visualisierung",
+      "items": [
+        {
+          "prompt": "<p>Sie stellen die mittlere Grübelneigung von drei Diagnosegruppen in einem Balkendiagramm dar. Welche Aussagen treffen zu?</p>",
+          "options": [
+            {
+              "text": "Die Balkenhöhe entspricht dem Mittelwert der jeweiligen Gruppe.",
+              "correct": true,
+              "explanation": "Bei bivariater Darstellung kann die Balkenhöhe einen Kennwert wie den Mittelwert zeigen."
+            },
+            {
+              "text": "Auf der X-Achse steht die kategoriale Variable (oft die UV).",
+              "correct": true,
+              "explanation": "Die Gruppen stehen auf der X-Achse."
+            },
+            {
+              "text": "Die Darstellung ist univariat, weil es nur eine numerische Variable gibt.",
+              "correct": false,
+              "explanation": "Es sind zwei Variablen (Gruppe + Grübeln) – also bivariat, auch bei drei Gruppen."
+            },
+            {
+              "text": "Auf der Y-Achse steht die numerische Variable (oft die AV).",
+              "correct": true,
+              "explanation": "Die Grübelneigung steht auf der Y-Achse."
+            }
+          ]
+        },
+        {
+          "prompt": "<p>Zwei <strong>kategoriale</strong> Variablen (Entzugsstatus A/B und Tremor ja/nein) sollen gemeinsam dargestellt werden. Welche Aussagen treffen zu?</p>",
+          "options": [
+            {
+              "text": "Ein Balkendiagramm mit Farben für die zweite Variable ist geeignet.",
+              "correct": true,
+              "explanation": "Da die Achsen ausgehen, werden Farben (Aesthetics) genutzt."
+            },
+            {
+              "text": "Auf der Y-Achse stehen absolute oder relative Häufigkeiten.",
+              "correct": true,
+              "explanation": "Bei zwei kategorialen Variablen werden Häufigkeiten dargestellt."
+            },
+            {
+              "text": "Ein Streudiagramm ist am besten geeignet.",
+              "correct": false,
+              "explanation": "Streudiagramme sind für zwei numerische Variablen."
+            },
+            {
+              "text": "Ein Histogramm ist am besten geeignet.",
+              "correct": false,
+              "explanation": "Histogramme sind für eine numerische Variable."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "qm1.e04.streudiagramm_multivariat",
+      "type": "multiple",
+      "topic": "Streudiagramm und Aesthetics",
+      "competency": "visualisierung",
+      "items": [
+        {
+          "prompt": "<p>Welche Aussagen zum Streudiagramm treffen zu?</p>",
+          "options": [
+            {
+              "text": "Jeder Punkt steht für eine Person (ein Messwertpaar).",
+              "correct": true,
+              "explanation": "Die Punktewolke besteht aus Wertepaaren."
+            },
+            {
+              "text": "Wird eine Wirkrichtung angenommen, steht die AV auf der Y-Achse.",
+              "correct": true,
+              "explanation": "X-Achse: UV, Y-Achse: AV."
+            },
+            {
+              "text": "Trends wie ein positiver Zusammenhang lassen sich gut erkennen.",
+              "correct": true,
+              "explanation": "Hohe Werte auf X gehen dann mit hohen Werten auf Y einher."
+            },
+            {
+              "text": "Ein Streudiagramm zeigt die Häufigkeit jeder Ausprägung.",
+              "correct": false,
+              "explanation": "Das leistet das Histogramm."
+            }
+          ]
+        },
+        {
+          "prompt": "<p>Angst (AV) wird gegen Verschmutzungsintensität (UV) dargestellt, zusätzlich soll die Diagnose (Zwangsstörung ja/nein) sichtbar werden. Was ist laut Vorlesung möglich?</p>",
+          "options": [
+            {
+              "text": "Unterschiedliche Farben oder Punktformen für die Diagnosegruppen",
+              "correct": true,
+              "explanation": "Mangels weiterer Achsen nutzt man Aesthetics wie Farben und Formen."
+            },
+            {
+              "text": "Getrennte Teilgrafiken (Facetten) je Diagnosegruppe",
+              "correct": true,
+              "explanation": "Facetten sind eine weitere Möglichkeit für multivariate Darstellungen."
+            },
+            {
+              "text": "Eine dritte Achse ist zwingend erforderlich.",
+              "correct": false,
+              "explanation": "Man behilft sich mit Aesthetics statt einer dritten Achse."
+            },
+            {
+              "text": "Die Diagnose muss weggelassen werden, weil sie kategorial ist.",
+              "correct": false,
+              "explanation": "Kategoriale Variablen lassen sich gut über Farben oder Facetten darstellen."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "qm1.e04.boxplot_median",
+      "type": "numeric",
+      "topic": "Boxplot",
+      "competency": "visualisierung",
+      "calc": "boxplot",
+      "check": 0,
+      "contexts": [
+        "Für einen Boxplot wurden Tremor-Ratings (Händezittern) erhoben (Variable X)."
+      ]
+    },
+    {
+      "id": "qm1.e04.boxplot_quartil",
+      "type": "numeric",
+      "topic": "Boxplot",
+      "competency": "visualisierung",
+      "calc": "boxplot",
+      "check": 2,
+      "contexts": [
+        "Für einen Boxplot wurde die Anzahl der Arbeitsunfähigkeitstage erhoben (Variable X)."
+      ]
+    },
+    {
+      "id": "qm1.e04.boxplot_whisker",
+      "type": "numeric",
+      "topic": "Boxplot",
+      "competency": "visualisierung",
+      "calc": "boxplot",
+      "check": 4,
+      "contexts": [
+        "Für einen Boxplot wurde ein Stresswert erhoben (Variable X)."
+      ]
+    }
+  ]
+}

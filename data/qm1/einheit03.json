@@ -1,0 +1,346 @@
+{
+  "module": "QM1",
+  "unit": 3,
+  "title": "Statistische Kennwerte (2)",
+  "tasks": [
+    {
+      "id": "qm1.e03.streuungsmasse",
+      "type": "multiple",
+      "topic": "Streuungsmaße",
+      "competency": "kennwerte",
+      "items": [
+        {
+          "prompt": "<p>Welche Aussagen zu Streuungsmaßen treffen zu?</p>",
+          "options": [
+            {
+              "text": "Die Varianz ist das wichtigste Streuungsmaß in der Psychologie.",
+              "correct": true,
+              "explanation": "So steht es in den Folien; sie ist aber unpraktisch, weil die Einheit durch das Quadrieren verloren geht."
+            },
+            {
+              "text": "Die Standardabweichung gibt die Streuung in der Einheit der Variable an.",
+              "correct": true,
+              "explanation": "Sie ist die positive Wurzel aus der Varianz – das ist ihr Vorteil gegenüber der Varianz."
+            },
+            {
+              "text": "Die Spannweite ist robust gegenüber Ausreißern.",
+              "correct": false,
+              "explanation": "Die Spannweite ist die Differenz aus größtem und kleinstem Wert und daher stark von Ausreißern beeinflusst."
+            },
+            {
+              "text": "Zwischen unterem und oberem Quartil liegen 50 % aller Werte.",
+              "correct": true,
+              "explanation": "Deshalb beschreibt der Quartilabstand die Streuung der mittleren Hälfte."
+            },
+            {
+              "text": "s = 0 bedeutet, dass sich die Messwerte nicht unterscheiden.",
+              "correct": true,
+              "explanation": "Ohne Abweichungen vom Mittelwert ist die Summe der Abweichungsquadrate 0."
+            }
+          ]
+        },
+        {
+          "prompt": "<p>Warum werden die Abweichungen vom Mittelwert bei der Varianz quadriert?</p>",
+          "options": [
+            {
+              "text": "Damit sich positive und negative Abweichungen nicht aufheben.",
+              "correct": true,
+              "explanation": "Die Summe der einfachen Abweichungen vom Mittelwert wäre immer 0."
+            },
+            {
+              "text": "Damit größere Abweichungen stärker berücksichtigt werden.",
+              "correct": true,
+              "explanation": "Durch die Potenzfunktion gehen große Abweichungen überproportional ein."
+            },
+            {
+              "text": "Damit die Varianz dieselbe Einheit hat wie die Variable.",
+              "correct": false,
+              "explanation": "Im Gegenteil: Durch das Quadrieren geht die ursprüngliche Einheit verloren – deshalb berechnet man die Standardabweichung."
+            },
+            {
+              "text": "Damit die Varianz robust gegenüber Ausreißern wird.",
+              "correct": false,
+              "explanation": "Gerade durch das Quadrieren beeinflussen Ausreißer die Varianz stark."
+            }
+          ]
+        },
+        {
+          "prompt": "<p>Zwei unimodale Verteilungen haben denselben Mittelwert, sehen aber unterschiedlich aus. Welche Aussagen treffen zu?</p>",
+          "options": [
+            {
+              "text": "Der Unterschied muss an der unterschiedlich starken Streuung liegen.",
+              "correct": true,
+              "explanation": "So begründen die Folien, warum Maße der zentralen Tendenz allein nicht ausreichen."
+            },
+            {
+              "text": "Maße der zentralen Tendenz beschreiben die Verteilungen vollständig.",
+              "correct": false,
+              "explanation": "Sehr unterschiedliche Verteilungen können dasselbe Lagemaß haben."
+            },
+            {
+              "text": "Streuungsmaße beschreiben, wie stark die Werte von der zentralen Tendenz abweichen.",
+              "correct": true,
+              "explanation": "Das ist ihre Aufgabe."
+            },
+            {
+              "text": "Bei gleichem Mittelwert ist auch die Varianz zwingend gleich.",
+              "correct": false,
+              "explanation": "Lage und Streuung sind voneinander unabhängige Eigenschaften."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "qm1.e03.faustregel_68_95",
+      "type": "single",
+      "topic": "Standardabweichung",
+      "competency": "kennwerte",
+      "items": [
+        {
+          "prompt": "<p>Die Werte eines Depressionsfragebogens sind annähernd normalverteilt mit Mittelwert 20 und Standardabweichung 5. In welchem Bereich liegen etwa 68 % der Werte?</p>",
+          "options": [
+            {
+              "text": "zwischen 15 und 25",
+              "correct": true,
+              "explanation": "68 % liegen innerhalb einer Standardabweichung um den Mittelwert: 20 ± 5."
+            },
+            {
+              "text": "zwischen 10 und 30",
+              "correct": false,
+              "explanation": "Das ist der Bereich ± 2 SD – dort liegen etwa 95 %."
+            },
+            {
+              "text": "zwischen 5 und 35",
+              "correct": false,
+              "explanation": "Das ist der Bereich ± 3 SD – dort liegen etwa 99,7 %."
+            },
+            {
+              "text": "zwischen 18 und 22",
+              "correct": false,
+              "explanation": "Das wären nur ± 0,4 SD."
+            }
+          ]
+        },
+        {
+          "prompt": "<p>IQ-Werte sind normalverteilt mit Mittelwert 100 und Standardabweichung 15. Etwa wie viel Prozent der Werte liegen zwischen 70 und 130?</p>",
+          "options": [
+            {
+              "text": "etwa 95 %",
+              "correct": true,
+              "explanation": "70 und 130 liegen 2 Standardabweichungen vom Mittelwert entfernt."
+            },
+            {
+              "text": "etwa 68 %",
+              "correct": false,
+              "explanation": "68 % gelten für ± 1 SD, also 85 bis 115."
+            },
+            {
+              "text": "etwa 99,7 %",
+              "correct": false,
+              "explanation": "99,7 % gelten für ± 3 SD, also 55 bis 145."
+            },
+            {
+              "text": "etwa 50 %",
+              "correct": false,
+              "explanation": "50 % der Werte liegen zwischen den Quartilen."
+            }
+          ]
+        },
+        {
+          "prompt": "<p>Für welche Daten gilt die 68-95-99,7-Faustregel?</p>",
+          "options": [
+            {
+              "text": "für annähernd normalverteilte Daten",
+              "correct": true,
+              "explanation": "Die Faustregel gilt laut Folien bei annähernd normalverteilten Daten."
+            },
+            {
+              "text": "für alle metrischen Daten",
+              "correct": false,
+              "explanation": "Bei schiefen oder mehrgipfeligen Verteilungen gilt die Regel nicht."
+            },
+            {
+              "text": "für ordinalskalierte Daten",
+              "correct": false,
+              "explanation": "Für ordinale Daten werden Mittelwert und SD gar nicht berechnet."
+            },
+            {
+              "text": "nur für Daten mit Ausreißern",
+              "correct": false,
+              "explanation": "Ausreißer sprechen eher gegen die Anwendung der Regel."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "qm1.e03.wegweiser_streuung",
+      "type": "single",
+      "topic": "Streuungsmaße",
+      "competency": "kennwerte",
+      "items": [
+        {
+          "prompt": "<p>Eine ordinalskalierte Variable mit einigen Ausreißern soll beschrieben werden. Welches Streuungsmaß ist geeignet?</p>",
+          "options": [
+            {
+              "text": "Quartilabstand",
+              "correct": true,
+              "explanation": "Er ist wie der Median robust gegenüber Ausreißern und für mindestens rangskalierte Daten sinnvoll."
+            },
+            {
+              "text": "Varianz",
+              "correct": false,
+              "explanation": "Die Varianz ist nur für metrische Daten ohne Ausreißer sinnvoll."
+            },
+            {
+              "text": "Standardabweichung",
+              "correct": false,
+              "explanation": "Auch die Standardabweichung setzt metrische Daten voraus und reagiert stark auf Ausreißer."
+            },
+            {
+              "text": "Spannweite",
+              "correct": false,
+              "explanation": "Die Spannweite ist nur für metrische Variablen sinnvoll und stark von Ausreißern beeinflusst."
+            }
+          ]
+        },
+        {
+          "prompt": "<p>Für eine metrische, annähernd normalverteilte Variable ohne Ausreißer soll die Streuung in der Einheit der Variable berichtet werden. Was wählen Sie?</p>",
+          "options": [
+            {
+              "text": "Standardabweichung",
+              "correct": true,
+              "explanation": "Sie hat die Einheit der Variable und ist bei metrischen Daten ohne Ausreißer das übliche Maß."
+            },
+            {
+              "text": "Varianz",
+              "correct": false,
+              "explanation": "Die Varianz hat die quadrierte Einheit."
+            },
+            {
+              "text": "Modalwert",
+              "correct": false,
+              "explanation": "Der Modalwert ist ein Maß der zentralen Tendenz."
+            },
+            {
+              "text": "Quartilabstand",
+              "correct": false,
+              "explanation": "Möglich, aber er nutzt bei metrischen Daten ohne Ausreißer weniger Information."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "qm1.e03.varianz_n_n1",
+      "type": "single",
+      "topic": "Varianz",
+      "competency": "kennwerte",
+      "items": [
+        {
+          "prompt": "<p>Worin unterscheiden sich die Formeln für σ² und s² in den Folien?</p>",
+          "options": [
+            {
+              "text": "Bei σ² wird durch n geteilt, bei s² durch n − 1.",
+              "correct": true,
+              "explanation": "σ² = Σ(x<sub>i</sub> − x̄)² / n; s² = Σ(x<sub>i</sub> − x̄)² / (n − 1)."
+            },
+            {
+              "text": "Bei σ² werden die Abweichungen nicht quadriert.",
+              "correct": false,
+              "explanation": "Beide Formeln quadrieren die Abweichungen."
+            },
+            {
+              "text": "s² wird mit dem Median statt dem Mittelwert berechnet.",
+              "correct": false,
+              "explanation": "Beide verwenden den Mittelwert."
+            },
+            {
+              "text": "Es gibt keinen Unterschied, es sind nur zwei Schreibweisen.",
+              "correct": false,
+              "explanation": "Der Nenner unterscheidet sich."
+            }
+          ]
+        },
+        {
+          "prompt": "<p>Was gilt für die Standardabweichung?</p>",
+          "options": [
+            {
+              "text": "Sie ist die positive Wurzel aus der Varianz.",
+              "correct": true,
+              "explanation": "s = √s²."
+            },
+            {
+              "text": "Sie ist das Quadrat der Varianz.",
+              "correct": false,
+              "explanation": "Umgekehrt: Die Varianz ist das Quadrat der Standardabweichung."
+            },
+            {
+              "text": "Sie kann negativ werden.",
+              "correct": false,
+              "explanation": "Als positive Wurzel ist sie immer ≥ 0."
+            },
+            {
+              "text": "Sie ist nur für ordinale Daten sinnvoll.",
+              "correct": false,
+              "explanation": "Sie ist nur für metrische Variablen sinnvoll."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "qm1.e03.spannweite",
+      "type": "numeric",
+      "topic": "Spannweite",
+      "competency": "kennwerte",
+      "calc": "spannweite",
+      "check": 0,
+      "contexts": [
+        "In einer Gedächtnisaufgabe wurde die Anzahl erinnerter Items erfasst (Variable X).",
+        "Studierende gaben an, wie viele Stunden pro Woche sie ihr Smartphone nutzen (Variable X).",
+        "In einer Studie zur Prüfungsangst wurde ein Angstwert pro Person erhoben (Variable X)."
+      ]
+    },
+    {
+      "id": "qm1.e03.varianz",
+      "type": "numeric",
+      "topic": "Varianz",
+      "competency": "kennwerte",
+      "calc": "var",
+      "check": 0,
+      "contexts": [
+        "In einer Gedächtnisaufgabe wurde die Anzahl erinnerter Items erfasst (Variable X).",
+        "Studierende gaben an, wie viele Stunden pro Woche sie ihr Smartphone nutzen (Variable X).",
+        "In einer Studie zur Prüfungsangst wurde ein Angstwert pro Person erhoben (Variable X)."
+      ]
+    },
+    {
+      "id": "qm1.e03.standardabweichung",
+      "type": "numeric",
+      "topic": "Standardabweichung",
+      "competency": "kennwerte",
+      "calc": "sd",
+      "check": 0,
+      "contexts": [
+        "In einer Gedächtnisaufgabe wurde die Anzahl erinnerter Items erfasst (Variable X).",
+        "Studierende gaben an, wie viele Stunden pro Woche sie ihr Smartphone nutzen (Variable X).",
+        "In einer Studie zur Prüfungsangst wurde ein Angstwert pro Person erhoben (Variable X)."
+      ]
+    },
+    {
+      "id": "qm1.e03.quartilabstand",
+      "type": "numeric",
+      "topic": "Quartilabstand",
+      "competency": "kennwerte",
+      "calc": "iqr",
+      "check": 0,
+      "contexts": [
+        "In einer Gedächtnisaufgabe wurde die Anzahl erinnerter Items erfasst (Variable X).",
+        "Studierende gaben an, wie viele Stunden pro Woche sie ihr Smartphone nutzen (Variable X).",
+        "In einer Studie zur Prüfungsangst wurde ein Angstwert pro Person erhoben (Variable X)."
+      ]
+    }
+  ]
+}

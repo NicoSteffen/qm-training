@@ -1,0 +1,320 @@
+{
+  "module": "QM1",
+  "unit": 6,
+  "title": "Schätzungen und Stichprobenfehler",
+  "tasks": [
+    {
+      "id": "qm1.e06.zufallsstichprobe",
+      "type": "multiple",
+      "topic": "Einfache Zufallsstichprobe",
+      "competency": "stichprobe",
+      "items": [
+        {
+          "prompt": "<p>Welche Eigenschaften hat eine einfache Zufallsstichprobe?</p>",
+          "options": [
+            {
+              "text": "Jede Person der Population hat bei jeder Ziehung die gleiche Wahrscheinlichkeit, gezogen zu werden.",
+              "correct": true,
+              "explanation": "Erste Voraussetzung laut Folien."
+            },
+            {
+              "text": "Die n Personen werden unabhängig voneinander gezogen.",
+              "correct": true,
+              "explanation": "Zweite Voraussetzung."
+            },
+            {
+              "text": "Es werden nur Personen gezogen, die leicht erreichbar sind.",
+              "correct": false,
+              "explanation": "Das führt zu fehlender Repräsentativität."
+            },
+            {
+              "text": "Zuerst wird eine Schule zufällig gezogen, dann Personen aus dieser Schule.",
+              "correct": false,
+              "explanation": "Das ist eine geschachtelte Stichprobe – die Ziehungen sind nicht unabhängig."
+            }
+          ]
+        },
+        {
+          "prompt": "<p>Eine Studie zur Prüfungsangst zieht ausschließlich Psychologiestudierende, will aber über alle Studierenden aussagen. Welche Aussagen treffen zu?</p>",
+          "options": [
+            {
+              "text": "Es fehlt die Repräsentativität.",
+              "correct": true,
+              "explanation": "Eine Teilgruppe hat eine höhere Wahrscheinlichkeit, gezogen zu werden."
+            },
+            {
+              "text": "Inferenzstatistische Verfahren, die eine einfache Zufallsstichprobe voraussetzen, können verzerrt sein.",
+              "correct": true,
+              "explanation": "Die interessierende Maßzahl entspricht nicht mehr dem Parameter der Verteilung."
+            },
+            {
+              "text": "Das Problem lässt sich durch eine größere Stichprobe derselben Art beheben.",
+              "correct": false,
+              "explanation": "Mehr Personen aus derselben Teilgruppe beheben die Verzerrung nicht."
+            },
+            {
+              "text": "Es handelt sich trotzdem um eine einfache Zufallsstichprobe.",
+              "correct": false,
+              "explanation": "Nicht alle Personen der Population haben die gleiche Ziehungswahrscheinlichkeit."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "qm1.e06.schaetzung_test",
+      "type": "single",
+      "topic": "Parameterschätzung",
+      "competency": "schaetzen",
+      "items": [
+        {
+          "prompt": "<p>„Wir gehen davon aus, dass μ zwischen 101 und 108 liegt.“ – Was ist das?</p>",
+          "options": [
+            {
+              "text": "eine Intervallschätzung",
+              "correct": true,
+              "explanation": "Das Ergebnis ist ein Intervall von Zahlen."
+            },
+            {
+              "text": "eine Punktschätzung",
+              "correct": false,
+              "explanation": "Eine Punktschätzung wäre eine einzelne Zahl."
+            },
+            {
+              "text": "ein Hypothesentest",
+              "correct": false,
+              "explanation": "Ein Hypothesentest liefert eine Ja/Nein-Antwort."
+            },
+            {
+              "text": "eine deskriptive Häufigkeitsangabe",
+              "correct": false,
+              "explanation": "Es geht um einen Populationsparameter."
+            }
+          ]
+        },
+        {
+          "prompt": "<p>„Ist μ = 100?“ – Zu welchem Gebiet der Inferenzstatistik gehört diese Frage?</p>",
+          "options": [
+            {
+              "text": "Statistische Hypothesentests",
+              "correct": true,
+              "explanation": "Geprüft wird, ob ein Parameter einem vorgegebenen Wert entspricht; das Ergebnis ist Ja/Nein."
+            },
+            {
+              "text": "Punktschätzung",
+              "correct": false,
+              "explanation": "Eine Punktschätzung fragt: Welchen konkreten Wert hat μ?"
+            },
+            {
+              "text": "Intervallschätzung",
+              "correct": false,
+              "explanation": "Eine Intervallschätzung gibt einen Bereich für μ an."
+            },
+            {
+              "text": "Deskriptivstatistik",
+              "correct": false,
+              "explanation": "Es geht um eine Aussage über die Population."
+            }
+          ]
+        },
+        {
+          "prompt": "<p>„Auf Basis unserer Stichprobe gehen wir davon aus, dass π = 0,45 ist.“ – Was ist das?</p>",
+          "options": [
+            {
+              "text": "eine Punktschätzung",
+              "correct": true,
+              "explanation": "Das Ergebnis ist eine konkrete Zahl."
+            },
+            {
+              "text": "eine Intervallschätzung",
+              "correct": false,
+              "explanation": "Dafür müsste ein Bereich angegeben werden."
+            },
+            {
+              "text": "ein Signifikanztest",
+              "correct": false,
+              "explanation": "Es wird nichts gegen einen Referenzwert geprüft."
+            },
+            {
+              "text": "ein Konfidenzintervall",
+              "correct": false,
+              "explanation": "Ein Konfidenzintervall ist eine Intervallschätzung."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "qm1.e06.guetekriterien",
+      "type": "single",
+      "topic": "Gütekriterien",
+      "competency": "schaetzen",
+      "items": [
+        {
+          "prompt": "<p>Eine Schätzfunktion θ̂ erfüllt E(θ̂) = θ. Welches Gütekriterium ist erfüllt?</p>",
+          "options": [
+            {
+              "text": "Erwartungstreue",
+              "correct": true,
+              "explanation": "Im Mittel unendlich vieler Stichproben trifft die Schätzfunktion den wahren Wert."
+            },
+            {
+              "text": "Effizienz",
+              "correct": false,
+              "explanation": "Effizienz verlangt zusätzlich den kleinsten Standardfehler unter allen erwartungstreuen Schätzern."
+            },
+            {
+              "text": "Konsistenz",
+              "correct": false,
+              "explanation": "Konsistenz: Der Standardfehler geht mit wachsendem n gegen 0."
+            },
+            {
+              "text": "Repräsentativität",
+              "correct": false,
+              "explanation": "Repräsentativität ist eine Eigenschaft der Stichprobe, kein Gütekriterium einer Schätzfunktion."
+            }
+          ]
+        },
+        {
+          "prompt": "<p>Mit wachsendem Stichprobenumfang geht der Standardfehler einer erwartungstreuen Schätzfunktion gegen 0. Welches Kriterium ist das?</p>",
+          "options": [
+            {
+              "text": "Konsistenz",
+              "correct": true,
+              "explanation": "lim SE(θ̂) = 0 für n → ∞."
+            },
+            {
+              "text": "Erwartungstreue",
+              "correct": false,
+              "explanation": "Erwartungstreue betrifft E(θ̂) = θ."
+            },
+            {
+              "text": "Effizienz",
+              "correct": false,
+              "explanation": "Effizienz vergleicht den Standardfehler mit anderen erwartungstreuen Schätzern."
+            },
+            {
+              "text": "Signifikanz",
+              "correct": false,
+              "explanation": "Signifikanz ist ein Begriff aus dem Hypothesentest."
+            }
+          ]
+        },
+        {
+          "prompt": "<p>Unter allen erwartungstreuen Schätzfunktionen hat θ̂ den kleinsten Standardfehler. Welches Kriterium ist erfüllt?</p>",
+          "options": [
+            {
+              "text": "Effizienz",
+              "correct": true,
+              "explanation": "Die effiziente Schätzfunktion ist die „präziseste“ unter den erwartungstreuen."
+            },
+            {
+              "text": "Konsistenz",
+              "correct": false,
+              "explanation": "Konsistenz betrifft das Verhalten bei wachsendem n."
+            },
+            {
+              "text": "Erwartungstreue",
+              "correct": false,
+              "explanation": "Erwartungstreue ist Voraussetzung, aber nicht das gemeinte Kriterium."
+            },
+            {
+              "text": "Validität",
+              "correct": false,
+              "explanation": "Validität gehört nicht zu den drei Gütekriterien der Schätzfunktion in der Vorlesung."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "qm1.e06.standardfehler",
+      "type": "numeric",
+      "topic": "Standardfehler",
+      "competency": "schaetzen",
+      "calc": "se",
+      "check": 0,
+      "contexts": []
+    },
+    {
+      "id": "qm1.e06.ki_breite",
+      "type": "multiple",
+      "topic": "Konfidenzintervall",
+      "competency": "schaetzen",
+      "items": [
+        {
+          "prompt": "<p>Wovon hängt die Breite eines Konfidenzintervalls für μ ab?</p>",
+          "options": [
+            {
+              "text": "Je kleiner σ, desto enger das KI.",
+              "correct": true,
+              "explanation": "Geringere Schwankung → mehr Konfidenz."
+            },
+            {
+              "text": "Je größer n, desto enger das KI.",
+              "correct": true,
+              "explanation": "Der Standardfehler σ/√n sinkt."
+            },
+            {
+              "text": "Je kleiner α, desto enger das KI.",
+              "correct": false,
+              "explanation": "Ein strengeres α (z. B. 1 %) macht das KI breiter."
+            },
+            {
+              "text": "Der Stichprobenmittelwert bestimmt die Breite.",
+              "correct": false,
+              "explanation": "x̄ bestimmt die Lage, nicht die Breite."
+            }
+          ]
+        },
+        {
+          "prompt": "<p>Wann wird beim KI für μ die t-Verteilung statt der Standardnormalverteilung verwendet?</p>",
+          "options": [
+            {
+              "text": "Wenn σ² unbekannt ist und aus den Daten geschätzt wird.",
+              "correct": true,
+              "explanation": "Dann ist der Quotient t-verteilt mit df = n − 1."
+            },
+            {
+              "text": "Wenn σ² bekannt ist.",
+              "correct": false,
+              "explanation": "Bei bekannter Varianz nutzt man z."
+            },
+            {
+              "text": "Immer, wenn n > 30 ist.",
+              "correct": false,
+              "explanation": "Mit wachsendem n nähert sich t der Normalverteilung an – nicht umgekehrt."
+            },
+            {
+              "text": "Nur bei nominalskalierten Daten.",
+              "correct": false,
+              "explanation": "Das KI für μ setzt metrische, normalverteilte Daten voraus."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "qm1.e06.ki_sigma_bekannt",
+      "type": "numeric",
+      "topic": "Konfidenzintervall",
+      "competency": "schaetzen",
+      "calc": "confint_mean_with_var",
+      "check": 0,
+      "contexts": [
+        "In einer Stichprobe wurde ein normierter Konzentrationstest eingesetzt (Variable X)."
+      ]
+    },
+    {
+      "id": "qm1.e06.ki_sigma_unbekannt",
+      "type": "numeric",
+      "topic": "Konfidenzintervall",
+      "competency": "schaetzen",
+      "calc": "confint_mean_no_var",
+      "check": 1,
+      "contexts": [
+        "In einer Stichprobe wurde der Subtest „Rechenaufgaben“ eines Intelligenztests vorgegeben (Variable X)."
+      ]
+    }
+  ]
+}

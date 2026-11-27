@@ -2,8 +2,322 @@
   "module": "QM1",
   "unit": 5,
   "title": "Stichprobe, Grundgesamtheit – Wahrscheinlichkeitstheorie und Verteilungen",
-  "note": "Prototyp: enthält bisher nur das freigegebene interaktive Normalverteilungs-Modul.",
   "tasks": [
+    {
+      "id": "qm1.e05.zufallsexperiment",
+      "type": "multiple",
+      "topic": "Zufallsexperiment",
+      "competency": "verteilungen",
+      "items": [
+        {
+          "prompt": "<p>Ein Würfel wird einmal geworfen. Welche Aussagen treffen zu?</p>",
+          "options": [
+            {
+              "text": "Die Elementarereignisse sind {1}, {2}, {3}, {4}, {5}, {6}.",
+              "correct": true,
+              "explanation": "Jedes mögliche Ergebnis heißt Elementarereignis ω."
+            },
+            {
+              "text": "Der Ereignisraum ist Ω = {1, 2, 3, 4, 5, 6}.",
+              "correct": true,
+              "explanation": "Ω ist die Menge aller möglichen Ergebnisse."
+            },
+            {
+              "text": "„Gerade Augenzahl“ ist ein Ereignis A ⊂ Ω.",
+              "correct": true,
+              "explanation": "Ein Ereignis ist eine Teilmenge des Ereignisraums."
+            },
+            {
+              "text": "„Augenzahl 7“ ist ein sicheres Ereignis.",
+              "correct": false,
+              "explanation": "Es kann nie eintreten – es ist ein unmögliches Ereignis."
+            }
+          ]
+        },
+        {
+          "prompt": "<p>Welche Aussagen zum Zufallsexperiment treffen zu?</p>",
+          "options": [
+            {
+              "text": "Es ist im Prinzip beliebig oft wiederholbar.",
+              "correct": true,
+              "explanation": "So lautet die Definition in den Folien."
+            },
+            {
+              "text": "Sein Ausgang kann nicht eindeutig im Voraus bestimmt werden.",
+              "correct": true,
+              "explanation": "Das Ergebnis hängt vom Zufall ab."
+            },
+            {
+              "text": "Einzelereignisse lassen sich sicher vorhersagen.",
+              "correct": false,
+              "explanation": "Vorhersagbar sind nur Regelmäßigkeiten, keine Einzelereignisse."
+            },
+            {
+              "text": "Die zufällige Ziehung einer Person aus einer Population ist ein Zufallsexperiment.",
+              "correct": true,
+              "explanation": "Wir wissen im Voraus nicht, welche Person gezogen wird."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "qm1.e05.wahrscheinlichkeit_regeln",
+      "type": "multiple",
+      "topic": "Wahrscheinlichkeit",
+      "competency": "verteilungen",
+      "items": [
+        {
+          "prompt": "<p>Welche Aussagen entsprechen den Axiomen und Rechenregeln aus der Vorlesung?</p>",
+          "options": [
+            {
+              "text": "Für jedes Ereignis gilt 0 ≤ P(A) ≤ 1.",
+              "correct": true,
+              "explanation": "1. Axiom nach Kolmogoroff."
+            },
+            {
+              "text": "Das sichere Ereignis hat die Wahrscheinlichkeit P(Ω) = 1.",
+              "correct": true,
+              "explanation": "2. Axiom."
+            },
+            {
+              "text": "Für einander ausschließende Ereignisse addieren sich die Wahrscheinlichkeiten.",
+              "correct": true,
+              "explanation": "Additionsregel (3. Axiom)."
+            },
+            {
+              "text": "P(A) + P(Ā) = 2",
+              "correct": false,
+              "explanation": "Ereignis und Komplementärereignis ergänzen sich zu 1: P(Ā) = 1 − P(A)."
+            }
+          ]
+        },
+        {
+          "prompt": "<p>Welche Aussagen zu Wahrscheinlichkeit 0 und Komplement treffen zu?</p>",
+          "options": [
+            {
+              "text": "Ein unmögliches Ereignis hat die Wahrscheinlichkeit 0.",
+              "correct": true,
+              "explanation": "Es kann nie eintreten, die relative Häufigkeit ist immer 0."
+            },
+            {
+              "text": "Aus P(B) = 0 folgt immer, dass B unmöglich ist.",
+              "correct": false,
+              "explanation": "Achtung laut Folien: Daraus folgt nur, dass der Grenzwert der relativen Häufigkeit 0 ist."
+            },
+            {
+              "text": "Ā tritt genau dann ein, wenn A nicht eintritt.",
+              "correct": true,
+              "explanation": "Definition des Komplementärereignisses."
+            },
+            {
+              "text": "Beim Ziehen ohne Zurücklegen sind die Ziehungen stochastisch unabhängig.",
+              "correct": false,
+              "explanation": "Ohne Zurücklegen ändern sich die Anteile – die Ziehungen sind abhängig."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "qm1.e05.laplace",
+      "type": "numeric",
+      "topic": "Wahrscheinlichkeit",
+      "competency": "verteilungen",
+      "calc": "laplace",
+      "check": 0,
+      "contexts": []
+    },
+    {
+      "id": "qm1.e05.binomial",
+      "type": "numeric",
+      "topic": "Binomialverteilung",
+      "competency": "verteilungen",
+      "calc": "binom",
+      "check": 0,
+      "contexts": [
+        "Eine Therapie wirkt bei jeder Person unabhängig mit derselben Erfolgswahrscheinlichkeit."
+      ]
+    },
+    {
+      "id": "qm1.e05.binomial_ev",
+      "type": "numeric",
+      "topic": "Binomialverteilung",
+      "competency": "verteilungen",
+      "calc": "binom_ev",
+      "check": 0,
+      "contexts": [
+        "In einer Studie wird gezählt, wie viele Personen auf ein Antidepressivum ansprechen."
+      ]
+    },
+    {
+      "id": "qm1.e05.normalverteilung",
+      "type": "multiple",
+      "topic": "Normalverteilung",
+      "competency": "verteilungen",
+      "items": [
+        {
+          "prompt": "<p>Welche Aussagen zur Normalverteilung treffen zu?</p>",
+          "options": [
+            {
+              "text": "Sie ist durch die Parameter μ und σ charakterisiert.",
+              "correct": true,
+              "explanation": "N(μ, σ²)."
+            },
+            {
+              "text": "Ihre Dichtefunktion ist symmetrisch um μ.",
+              "correct": true,
+              "explanation": "So steht es in den Folien."
+            },
+            {
+              "text": "Die Wendepunkte liegen bei μ ± σ.",
+              "correct": true,
+              "explanation": "σ gibt den Abstand zwischen μ und den Wendepunkten an."
+            },
+            {
+              "text": "Die Fläche unter der Dichte zwischen −∞ und +∞ ist 100.",
+              "correct": false,
+              "explanation": "Die Gesamtfläche ist 1."
+            },
+            {
+              "text": "Je größer σ, desto schmaler und höher die Kurve.",
+              "correct": false,
+              "explanation": "Großes σ: breit und niedrig; kleines σ: schmal und hoch."
+            }
+          ]
+        },
+        {
+          "prompt": "<p>Welche Aussagen zur Standardnormalverteilung treffen zu?</p>",
+          "options": [
+            {
+              "text": "Sie hat μ = 0 und σ = 1.",
+              "correct": true,
+              "explanation": "N(0, 1), die Gauß’sche Glockenkurve."
+            },
+            {
+              "text": "Jede Normalverteilung lässt sich über (X − μ) / σ in sie überführen.",
+              "correct": true,
+              "explanation": "Deshalb genügt eine tabellierte z-Tabelle."
+            },
+            {
+              "text": "Die z-Tabelle gibt die Wahrscheinlichkeit an, einen z-Wert oder einen kleineren zu erhalten.",
+              "correct": true,
+              "explanation": "Die Felder entsprechen der Fläche von −∞ bis z."
+            },
+            {
+              "text": "Für negative z-Werte gilt Φ(−z) = Φ(z).",
+              "correct": false,
+              "explanation": "Es gilt Φ(−z) = 1 − Φ(z) (Symmetrie)."
+            }
+          ]
+        },
+        {
+          "prompt": "<p>Bei einer stetigen Zufallsvariable (z. B. Körpergröße) …</p>",
+          "options": [
+            {
+              "text": "… gibt man Wahrscheinlichkeiten für Intervalle an.",
+              "correct": true,
+              "explanation": "Etwa: Wie viele Personen sind zwischen 1,75 und 1,76 m groß?"
+            },
+            {
+              "text": "… entspricht eine Wahrscheinlichkeit einer Fläche unter der Dichtefunktion.",
+              "correct": true,
+              "explanation": "Wahrscheinlichkeit = Integral über die Dichte."
+            },
+            {
+              "text": "… kann man die Wahrscheinlichkeit für einen exakten Einzelwert sinnvoll angeben.",
+              "correct": false,
+              "explanation": "Für einzelne Ausprägungen stetiger Variablen lassen sich keine Wahrscheinlichkeiten angeben."
+            },
+            {
+              "text": "… heißt die Funktion f(x) Dichtefunktion.",
+              "correct": true,
+              "explanation": "So in den Folien."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "qm1.e05.z_tabelle",
+      "type": "numeric",
+      "topic": "Standardnormalverteilung",
+      "competency": "verteilungen",
+      "calc": "zprob",
+      "check": 0,
+      "contexts": [
+        "Ein Testwert ist in der Population normalverteilt."
+      ]
+    },
+    {
+      "id": "qm1.e05.z_wert",
+      "type": "numeric",
+      "topic": "z-Transformation",
+      "competency": "verteilungen",
+      "calc": "zdist",
+      "check": 0,
+      "contexts": [
+        "In einer Stichprobe wurde ein Stresswert erhoben (Variable X)."
+      ]
+    },
+    {
+      "id": "qm1.e05.standardisierung_vergleich",
+      "type": "single",
+      "topic": "z-Transformation",
+      "competency": "verteilungen",
+      "items": [
+        {
+          "prompt": "<p>Eine Patientin erzielt im Angstfragebogen A 30 Punkte (Normgruppe: x̄ = 20, s = 5), im Angstfragebogen B 60 Punkte (x̄ = 50, s = 10). In welchem Fragebogen ist ihr Wert relativ zur Normgruppe höher?</p>",
+          "options": [
+            {
+              "text": "In Fragebogen A",
+              "correct": true,
+              "explanation": "z<sub>A</sub> = (30 − 20) / 5 = 2; z<sub>B</sub> = (60 − 50) / 10 = 1. Relativ zur Bezugsgruppe liegt sie in A weiter über dem Mittel."
+            },
+            {
+              "text": "In Fragebogen B",
+              "correct": false,
+              "explanation": "Der Rohwert ist zwar höher, aber z<sub>B</sub> = 1 < z<sub>A</sub> = 2."
+            },
+            {
+              "text": "In beiden gleich",
+              "correct": false,
+              "explanation": "Beide liegen 10 Punkte über dem Mittel, aber in unterschiedlichen Standardeinheiten."
+            },
+            {
+              "text": "Das lässt sich ohne Rohwertvergleich nicht sagen",
+              "correct": false,
+              "explanation": "Gerade die z-Transformation macht Werte verschiedener Bezugsgruppen vergleichbar."
+            }
+          ]
+        },
+        {
+          "prompt": "<p>Was beschreibt ein z-Wert von −1,5?</p>",
+          "options": [
+            {
+              "text": "Der Wert liegt 1,5 Standardabweichungen unter dem Mittelwert der Bezugsgruppe.",
+              "correct": true,
+              "explanation": "z drückt die Abweichung vom Mittelwert in Standardeinheiten aus."
+            },
+            {
+              "text": "Der Wert ist um 1,5 Punkte kleiner als der Mittelwert.",
+              "correct": false,
+              "explanation": "z ist in Standardabweichungen, nicht in Rohwertpunkten angegeben."
+            },
+            {
+              "text": "Der Wert liegt im untersten 1,5 %-Bereich.",
+              "correct": false,
+              "explanation": "Ein z-Wert ist keine Prozentangabe; Φ(−1,5) ≈ 0,067."
+            },
+            {
+              "text": "Der Wert ist ungültig, weil z nicht negativ sein kann.",
+              "correct": false,
+              "explanation": "Werte unter dem Mittelwert haben negative z-Werte."
+            }
+          ]
+        }
+      ]
+    },
     {
       "id": "qm1.e05.nv_standardnormal",
       "legacy": null,

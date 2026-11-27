@@ -457,6 +457,14 @@
       ]
     },
     {
+      "id": "qm1.e02.histogramm_bauen",
+      "type": "interactive",
+      "module": "hist",
+      "topic": "Darstellung einer Variable",
+      "competency": "haeufigkeiten",
+      "prompt": ""
+    },
+    {
       "id": "qm1.e02.mittelwert",
       "type": "numeric",
       "topic": "Mittelwert",

@@ -1,10 +1,12 @@
 // Darstellung und Auswertung der Aufgabentypen:
-// single, multiple, numeric, output (Mehrfachauswahl zu R-Output), nv (Normalverteilungs-Modul).
+// single, multiple, numeric, output (Mehrfachauswahl zu R-Output), nv (Normalverteilungs-Modul),
+// interactive (freigegebene Module: corr, hist, boxplot – siehe interactive.js).
 
 import { makeRng } from './rng.js';
 import { generators } from './generators.js';
 import { loadPool } from './catalog.js';
 import { renderNvModule } from './nv.js';
+import { renderInteractive } from './interactive.js';
 import { TASKS as CALC } from './trainer/tasks.js';
 import { makeRandom } from './trainer/stats.js';
 
@@ -42,6 +44,7 @@ const TYPE_LABEL = {
   numeric: 'Rechenaufgabe',
   output: 'Output-Interpretation',
   nv: 'Interaktiv',
+  interactive: 'Interaktiv',
 };
 
 const FIGURES = {
@@ -118,6 +121,8 @@ export async function renderTask(root, task, ctx) {
     renderChoice(wrap, spec, task.type === 'single' ? 'single' : 'multiple', rng, ctx);
   } else if (task.type === 'numeric') {
     renderNumeric(wrap, spec, ctx);
+  } else if (task.type === 'interactive') {
+    renderInteractive(wrap, spec, rng, ctx, { el, revealControls });
   } else if (task.type === 'nv') {
     renderNvModule(wrap, spec, rng, ctx, { el, revealControls });
   }

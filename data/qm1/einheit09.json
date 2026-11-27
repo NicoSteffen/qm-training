@@ -112,6 +112,14 @@
       ]
     },
     {
+      "id": "qm1.e09.korrelation_schaetzen",
+      "type": "interactive",
+      "module": "corr",
+      "topic": "Interpretation von r",
+      "competency": "korrelation",
+      "prompt": ""
+    },
+    {
       "id": "qm1.e09.kovarianz_korrelation",
       "type": "multiple",
       "topic": "Kovarianz und Korrelation",

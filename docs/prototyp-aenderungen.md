@@ -83,3 +83,16 @@ Hypothesen (ehem. `VO1_MC_Hypothesen1–4`) jetzt in Einheit 7 (`qm1.e07.hypothe
 - p-Wert wird in Einheit 7 als „Wahrscheinlichkeit für den Fehler erster Art“ beschrieben (Fehlerliste B1) – dazu keine Aufgabe, bis geklärt.
 
 **Interaktive Module:** Entwürfe A–E unter `labor.html` (nicht in den Aufgaben, zählt nirgends) – Entscheidung durch das Team.
+
+## Interaktive Module – Freigabe A, B, E (27.11.2026)
+
+Freigegeben und im Aufgabenpool (Typ `interactive`, Varianten je Code/Runde, „Lösung anzeigen“ nach 3 Fehlversuchen):
+
+| `task_id` | Modul | Inhalt |
+|---|---|---|
+| `qm1.e02.histogramm_bauen` | `hist` | Urliste (N = 12–20) → Histogramm der absoluten Häufigkeiten einstellen |
+| `qm1.e04.boxplot_zeichnen` | `boxplot` | Median, Quartile (Folienregel) und Whisker per Regler; gelegentlich mit Ausreißer |
+| `qm1.e09.korrelation_schaetzen` | `corr` | r aus dem Streudiagramm schätzen (Toleranz ± 0,15), Einordnung nach Cohen |
+
+Weiterhin Entwürfe in `labor.html`: C (Verwerfungsbereich), D (Stichprobenmittelwerte), neu F (Fläche unter N(0,1)),
+G (erwartete Häufigkeiten), H (Mittelwert als Balancepunkt), I (α, β und Power).

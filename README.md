@@ -55,6 +55,7 @@ assets/js/
   app.js              Seitensteuerung, 100 %-Dialog, Übungsrunden
   trainer/            Statistiktrainer (stats, math = MathML, plots, tables, tasks, app);
                       tasks.js ist zugleich die Quelle aller Rechenaufgaben (numeric + calc)
+  interactive.js      freigegebene interaktive Module (corr, hist, boxplot)
   labor.js            Entwürfe interaktiver Module (labor.html)
 data/
   catalog.json        Module, Einheiten, Kompetenzbereiche

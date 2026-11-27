@@ -175,6 +175,14 @@
       ]
     },
     {
+      "id": "qm1.e04.boxplot_zeichnen",
+      "type": "interactive",
+      "module": "boxplot",
+      "topic": "Boxplot",
+      "competency": "visualisierung",
+      "prompt": ""
+    },
+    {
       "id": "qm1.e04.balkendiagramm_bivariat",
       "type": "multiple",
       "topic": "Bivariate Graphen",

@@ -26,89 +26,6 @@ function card(id, title, unit, goal, body) {
 const fb = (el, ok, html) => { el.className = `feedback ${ok ? 'ok' : 'bad'}`; el.innerHTML = html; };
 
 /* ------------------------------------------------------------------ */
-/* A · Korrelation schätzen                                            */
-/* ------------------------------------------------------------------ */
-function modCorrelation() {
-  const sec = card('m1', 'A · Korrelation schätzen', 'Einheit 9 · Korrelation',
-    'Stärke und Richtung eines Zusammenhangs im Streudiagramm einschätzen (Cohen-Grenzen .10/.30/.50).',
-    `<p><strong>Aufgabe:</strong> Schätzen Sie die Pearson-Korrelation r des Streudiagramms mit dem Regler. Treffer: Abweichung ≤ 0,15.</p>
-     <svg class="lab-svg" viewBox="0 0 ${W} ${H}"></svg>
-     <div class="nv-controls"><div><label for="m1r">Ihre Schätzung r <output id="m1o">0</output></label>
-       <input type="range" id="m1r" min="-100" max="100" step="1" value="0"></div></div>
-     <div class="actions"><button type="button" id="m1ok">Bestätigen</button><button type="button" class="secondary" id="m1new">Neues Diagramm</button></div>
-     <div id="m1fb" aria-live="polite"></div>`);
-  let x; let y; let r;
-  const svg = sec.querySelector('svg');
-  const draw = () => {
-    const rho = (R.int(-95, 95)) / 100; const n = 40;
-    const z = Array.from({ length: n }, () => [R.normal(), R.normal()]);
-    x = z.map(([a]) => 50 + 10 * a); y = z.map(([a, b]) => 50 + 10 * (rho * a + Math.sqrt(1 - rho * rho) * b));
-    r = S.cor(x, y);
-    const f = frame(15, 85, 15, 85);
-    svg.innerHTML = `<line class="axis" x1="${P.l}" x2="${W - P.r}" y1="${H - P.b}" y2="${H - P.b}"/><line class="axis" x1="${P.l}" x2="${P.l}" y1="${P.t}" y2="${H - P.b}"/>
-      <text class="tick" x="${W / 2}" y="${H - 6}" text-anchor="middle">Schlafdauer (X)</text><text class="tick" transform="translate(14 ${H / 2}) rotate(-90)" text-anchor="middle">Konzentration (Y)</text>`
-      + x.map((v, i) => `<circle cx="${f.sx(v)}" cy="${f.sy(y[i])}" r="4" fill="#621C37" fill-opacity=".7"/>`).join('');
-    sec.querySelector('#m1fb').className = ''; sec.querySelector('#m1fb').innerHTML = '';
-  };
-  const inp = sec.querySelector('#m1r');
-  inp.addEventListener('input', () => { sec.querySelector('#m1o').textContent = num(inp.value / 100); });
-  sec.querySelector('#m1new').addEventListener('click', draw);
-  sec.querySelector('#m1ok').addEventListener('click', () => {
-    const g = inp.value / 100; const ok = Math.abs(g - r) <= 0.15;
-    const lab_ = (v) => (Math.abs(v) < 0.1 ? 'kein' : Math.abs(v) < 0.3 ? 'kleiner' : Math.abs(v) < 0.5 ? 'mittlerer' : 'großer');
-    fb(sec.querySelector('#m1fb'), ok, `<p><strong>${ok ? 'Gut geschätzt!' : 'Noch daneben.'}</strong> Tatsächlich: r = ${num(r)} (${lab_(r)} ${r < 0 ? 'negativer' : 'positiver'} Zusammenhang nach Cohen); Ihre Schätzung: ${num(g)}.</p>`);
-  });
-  draw();
-}
-
-/* ------------------------------------------------------------------ */
-/* B · Histogramm bauen                                                */
-/* ------------------------------------------------------------------ */
-function modHistogram() {
-  const sec = card('m2', 'B · Histogramm bauen', 'Einheit 2 · Darstellung einer Variable',
-    'Aus einer Urliste die Häufigkeitstabelle bilden und als Histogramm darstellen.',
-    `<p><strong>Aufgabe:</strong> N = 15 Studierende gaben ihren Alkoholkonsum (Gläser/Woche) an. Stellen Sie mit den Plus/Minus-Knöpfen das Histogramm der absoluten Häufigkeiten ein.</p>
-     <p class="lab-urliste" id="m2u"></p>
-     <svg class="lab-svg" viewBox="0 0 ${W} ${H}"></svg>
-     <div class="lab-bars" id="m2c"></div>
-     <div class="actions"><button type="button" id="m2ok">Bestätigen</button><button type="button" class="secondary" id="m2new">Neue Urliste</button></div>
-     <div id="m2fb" aria-live="polite"></div>`);
-  const K = 6; let data; let counts; let target;
-  const svg = sec.querySelector('svg');
-  const render = () => {
-    const ymax = Math.max(8, ...counts, ...target) + 1; const f = frame(-0.5, K - 0.5, 0, ymax); const bw = (W - P.l - P.r) / K;
-    let g = `<line class="axis" x1="${P.l}" x2="${W - P.r}" y1="${f.sy(0)}" y2="${f.sy(0)}"/><line class="axis" x1="${P.l}" x2="${P.l}" y1="${P.t}" y2="${f.sy(0)}"/>`;
-    for (let y = 0; y <= ymax; y += 2) g += `<text class="tick" x="${P.l - 6}" y="${f.sy(y) + 4}" text-anchor="end">${y}</text>`;
-    counts.forEach((c, i) => {
-      g += `<rect x="${f.sx(i) - bw / 2 + 2}" width="${bw - 4}" y="${f.sy(c)}" height="${f.sy(0) - f.sy(c)}" fill="#621C37" fill-opacity=".8"/>`;
-      g += `<text class="tick" x="${f.sx(i)}" y="${H - P.b + 16}" text-anchor="middle">${i}</text>`;
-    });
-    g += `<text class="tick" x="${W / 2}" y="${H - 4}" text-anchor="middle">Gläser pro Woche</text><text class="tick" transform="translate(12 ${H / 2}) rotate(-90)" text-anchor="middle">absolute Häufigkeit f</text>`;
-    svg.innerHTML = g;
-    sec.querySelector('#m2c').innerHTML = counts.map((c, i) => `<div><span>${i}</span><button type="button" class="secondary" data-i="${i}" data-d="-1" aria-label="Säule ${i} verringern">−</button><output>${c}</output><button type="button" class="secondary" data-i="${i}" data-d="1" aria-label="Säule ${i} erhöhen">+</button></div>`).join('');
-    sec.querySelectorAll('#m2c button').forEach((b) => b.addEventListener('click', () => {
-      const i = Number(b.dataset.i); counts[i] = Math.max(0, Math.min(15, counts[i] + Number(b.dataset.d))); render();
-    }));
-  };
-  const reset = () => {
-    data = Array.from({ length: 15 }, () => Math.min(K - 1, Math.max(0, Math.round(R.normal(2.5, 1.3)))));
-    target = Array.from({ length: K }, (_, i) => data.filter((v) => v === i).length);
-    counts = Array(K).fill(0);
-    sec.querySelector('#m2u').innerHTML = `<strong>Urliste:</strong> ${data.join('; ')}`;
-    sec.querySelector('#m2fb').className = ''; sec.querySelector('#m2fb').innerHTML = '';
-    render();
-  };
-  sec.querySelector('#m2new').addEventListener('click', reset);
-  sec.querySelector('#m2ok').addEventListener('click', () => {
-    const wrong = target.map((t, i) => (t !== counts[i] ? i : null)).filter((v) => v !== null);
-    fb(sec.querySelector('#m2fb'), !wrong.length, wrong.length
-      ? `<p><strong>Noch nicht ganz.</strong> Prüfen Sie die Säulen für ${wrong.join(', ')} Gläser. Tipp: zuerst eine Strichliste/Häufigkeitstabelle anlegen.</p>`
-      : '<p><strong>Richtig!</strong> Die Säulenhöhen entsprechen den absoluten Häufigkeiten; ihre Summe ist N = 15.</p>');
-  });
-  reset();
-}
-
-/* ------------------------------------------------------------------ */
 /* C · Verwerfungsbereich einstellen                                   */
 /* ------------------------------------------------------------------ */
 function modRejection() {
@@ -201,55 +118,151 @@ function modSampling() {
 }
 
 /* ------------------------------------------------------------------ */
-/* E · Boxplot zeichnen                                                */
+/* F · Fläche unter der Standardnormalverteilung                       */
 /* ------------------------------------------------------------------ */
-function modBoxplot() {
-  const sec = card('m5', 'E · Boxplot zeichnen', 'Einheit 4 · Visualisierung',
-    'Median, Quartile (Folienregel) und Whisker bestimmen und als Boxplot darstellen.',
-    `<p><strong>Aufgabe:</strong> Tremor-Ratings von N = 12 Patient:innen. Stellen Sie den Boxplot mit den Reglern ein.</p>
-     <p class="lab-urliste" id="m5u"></p>
-     <svg class="lab-svg" viewBox="0 0 ${W} 170"></svg>
-     <div class="nv-controls" id="m5c"></div>
-     <div class="actions"><button type="button" id="m5ok">Bestätigen</button><button type="button" class="secondary" id="m5new">Neue Daten</button></div>
-     <div id="m5fb" aria-live="polite"></div>`);
-  const svg = sec.querySelector('svg'); const keys = [['wl', 'unterer Whisker'], ['q1', 'unteres Quartil'], ['md', 'Median'], ['q3', 'oberes Quartil'], ['wh', 'oberer Whisker']];
-  let sol; let xs;
-  const quart = (a, al) => { const nn = a.length * al; return Number.isInteger(nn) ? (a[nn - 1] + a[nn]) / 2 : a[Math.ceil(nn) - 1]; };
+function modZArea() {
+  const sec = card('m6', 'F · Fläche unter der Standardnormalverteilung', 'Einheit 5 · Normalverteilung',
+    'z-Wert und Wahrscheinlichkeit (Fläche links von z) verbinden; Symmetrie Φ(−z) = 1 − Φ(z).',
+    `<p id="m6task"></p><svg class="lab-svg" viewBox="0 0 ${W} ${H}"></svg>
+     <div class="nv-controls"><div><label for="m6z">z <output id="m6o"></output></label><input type="range" id="m6z" min="-300" max="300" value="0"></div></div>
+     <div class="actions"><button type="button" id="m6ok">Bestätigen</button><button type="button" class="secondary" id="m6new">Neue Aufgabe</button></div><div id="m6fb" aria-live="polite"></div>`);
+  const svg = sec.querySelector('svg'); const zIn = sec.querySelector('#m6z'); let target;
+  const d = (x) => Math.exp(-x * x / 2) / Math.sqrt(2 * Math.PI);
   const render = () => {
-    const v = Object.fromEntries(keys.map(([k]) => [k, Number(sec.querySelector(`#m5-${k}`).value) / 2]));
-    keys.forEach(([k]) => { sec.querySelector(`#m5o-${k}`).textContent = num(v[k], 1); });
-    const sx = (x) => 30 + (x / 20) * (W - 60);
-    let g = `<line class="axis" x1="30" x2="${W - 30}" y1="140" y2="140"/>`;
-    for (let x = 0; x <= 20; x += 2) g += `<text class="tick" x="${sx(x)}" y="158" text-anchor="middle">${x}</text>`;
-    xs.forEach((x) => { g += `<circle cx="${sx(x)}" cy="122" r="3" fill="#999"/>`; });
-    g += `<line x1="${sx(v.wl)}" x2="${sx(v.q1)}" y1="70" y2="70" stroke="#621C37" stroke-width="2"/><line x1="${sx(v.q3)}" x2="${sx(v.wh)}" y1="70" y2="70" stroke="#621C37" stroke-width="2"/>`;
-    g += `<line x1="${sx(v.wl)}" x2="${sx(v.wl)}" y1="55" y2="85" stroke="#621C37" stroke-width="2"/><line x1="${sx(v.wh)}" x2="${sx(v.wh)}" y1="55" y2="85" stroke="#621C37" stroke-width="2"/>`;
-    g += `<rect x="${sx(Math.min(v.q1, v.q3))}" width="${Math.abs(sx(v.q3) - sx(v.q1))}" y="40" height="60" fill="#fff" stroke="#621C37" stroke-width="2"/>`;
-    g += `<line x1="${sx(v.md)}" x2="${sx(v.md)}" y1="40" y2="100" stroke="#EE0071" stroke-width="3"/>`;
+    const z = zIn.value / 100; sec.querySelector('#m6o').textContent = num(z);
+    const f = frame(-4, 4, 0, 0.45); const xs = Array.from({ length: 161 }, (_, i) => -4 + i * 0.05);
+    const left = xs.filter((x) => x <= z);
+    let g = `<line class="axis" x1="${P.l}" x2="${W - P.r}" y1="${f.sy(0)}" y2="${f.sy(0)}"/>`;
+    for (let x = -4; x <= 4; x++) g += `<text class="tick" x="${f.sx(x)}" y="${H - P.b + 16}" text-anchor="middle">${x}</text>`;
+    if (left.length) g += `<path d="M${f.sx(-4)},${f.sy(0)} ${left.map((x) => `L${f.sx(x)},${f.sy(d(x))}`).join(' ')} L${f.sx(z)},${f.sy(d(z))} L${f.sx(z)},${f.sy(0)} Z" fill="#EE0071" fill-opacity=".3"/>`;
+    g += `<path d="${xs.map((x, i) => `${i ? 'L' : 'M'}${f.sx(x)},${f.sy(d(x))}`).join(' ')}" fill="none" stroke="#621C37" stroke-width="2.5"/>`;
+    g += `<text class="tick" x="${P.l + 4}" y="${P.t + 4}">Φ(${num(z)}) = ${num(S.pnorm(z), 4)}</text>`;
     svg.innerHTML = g;
   };
-  const reset = () => {
-    let raw; do { raw = Array.from({ length: 12 }, () => Math.max(0, Math.min(20, Math.round(R.normal(9, 3.5))))); } while (new Set(raw).size < 6);
-    xs = [...raw].sort((a, b) => a - b);
-    const md = S.median(xs); const q1 = quart(xs, 0.25); const q3 = quart(xs, 0.75); const iqr = q3 - q1;
-    sol = { md, q1, q3, wl: Math.min(...xs.filter((x) => x >= q1 - 1.5 * iqr)), wh: Math.max(...xs.filter((x) => x <= q3 + 1.5 * iqr)) };
-    sec.querySelector('#m5u').innerHTML = `<strong>Urliste:</strong> ${raw.join('; ')}`;
-    sec.querySelector('#m5c').innerHTML = keys.map(([k, l], i) => `<div><label for="m5-${k}">${l} <output id="m5o-${k}"></output></label><input type="range" id="m5-${k}" min="0" max="40" value="${8 + i * 6}"></div>`).join('');
-    sec.querySelectorAll('#m5c input').forEach((i) => i.addEventListener('input', render));
-    sec.querySelector('#m5fb').className = ''; sec.querySelector('#m5fb').innerHTML = '';
-    render();
+  const newTask = () => {
+    const z = Math.round((R.next() * 4.4 - 2.2) * 100) / 100; const right = R.next() < 0.4;
+    target = { z, right, p: right ? 1 - S.pnorm(z) : S.pnorm(z) };
+    sec.querySelector('#m6task').innerHTML = `<strong>Aufgabe:</strong> Für eine standardnormalverteilte Variable gilt P(Z ${right ? '>' : '≤'} z) = ${num(target.p, 4)}. Stellen Sie den passenden z-Wert ein (die rosa Fläche zeigt immer P(Z ≤ z)).`;
+    zIn.value = 0; sec.querySelector('#m6fb').className = ''; sec.querySelector('#m6fb').innerHTML = ''; render();
   };
-  sec.querySelector('#m5new').addEventListener('click', reset);
-  sec.querySelector('#m5ok').addEventListener('click', () => {
-    const wrong = keys.filter(([k]) => Math.abs(Number(sec.querySelector(`#m5-${k}`).value) / 2 - sol[k]) > 0.01).map(([, l]) => l);
-    fb(sec.querySelector('#m5fb'), !wrong.length, wrong.length ? `<p><strong>Noch nicht ganz:</strong> ${wrong.join(', ')}. Tipp: Werte sortieren, n · α prüfen (Folienregel), Whisker nur bis zum letzten Wert innerhalb 1,5 · IQR.</p>`
-      : `<p><strong>Richtig!</strong> Md = ${num(sol.md)}, x̃<sub>0,25</sub> = ${num(sol.q1)}, x̃<sub>0,75</sub> = ${num(sol.q3)}, Whisker ${num(sol.wl)} bis ${num(sol.wh)}.</p>`);
+  zIn.addEventListener('input', render); sec.querySelector('#m6new').addEventListener('click', newTask);
+  sec.querySelector('#m6ok').addEventListener('click', () => {
+    const z = zIn.value / 100; const ok = Math.abs(z - target.z) <= 0.02;
+    fb(sec.querySelector('#m6fb'), ok, ok ? `<p><strong>Richtig!</strong> z = ${num(target.z)}.${target.right ? ` Rechts von z liegt 1 − Φ(z) = ${num(target.p, 4)}.` : ''}</p>`
+      : `<p><strong>Noch nicht.</strong> ${target.right ? 'Gesucht ist die Fläche <em>rechts</em> von z: Φ(z) muss also 1 − ' + num(target.p, 4) + ' = ' + num(1 - target.p, 4) + ' sein.' : 'Die rosa Fläche (Φ(z)) muss ' + num(target.p, 4) + ' betragen.'}</p>`);
+  });
+  newTask();
+}
+
+/* ------------------------------------------------------------------ */
+/* G · Erwartete Häufigkeiten in der Kreuztabelle                      */
+/* ------------------------------------------------------------------ */
+function modExpected() {
+  const sec = card('m7', 'G · Erwartete Häufigkeiten eintragen', 'Einheit 10 · χ²-Test',
+    'Erwartete Häufigkeiten unter H₀ aus Randsummen bestimmen: f_e = Zeilensumme · Spaltensumme / N.',
+    `<p><strong>Aufgabe:</strong> Therapie vs. Warteliste und Therapieerfolg. Tragen Sie die unter H₀ (Unabhängigkeit) erwarteten Häufigkeiten ein (2 Nachkommastellen).</p>
+     <div id="m7t"></div>
+     <div class="actions"><button type="button" id="m7ok">Bestätigen</button><button type="button" class="secondary" id="m7new">Neue Tabelle</button></div><div id="m7fb" aria-live="polite"></div>`);
+  let o; let e;
+  const reset = () => {
+    o = [[R.int(8, 40), R.int(8, 40)], [R.int(8, 40), R.int(8, 40)]];
+    const rs = o.map((r) => r[0] + r[1]); const cs = [o[0][0] + o[1][0], o[0][1] + o[1][1]]; const N = rs[0] + rs[1];
+    e = o.map((r, i) => r.map((_, j) => Math.round((rs[i] * cs[j] / N) * 100) / 100));
+    const rowN = ['Therapie', 'Warteliste'];
+    sec.querySelector('#m7t').innerHTML = `<table class="data-table"><thead><tr><th></th><th>Erfolg: ja</th><th>Erfolg: nein</th><th>Σ</th></tr></thead><tbody>
+      ${o.map((r, i) => `<tr><th scope="row">${rowN[i]}</th>${r.map((v, j) => `<td>${v}<br><input type="text" inputmode="decimal" class="lab-in" data-i="${i}" data-j="${j}" aria-label="erwartet ${rowN[i]} ${j ? 'nein' : 'ja'}" placeholder="f_e"></td>`).join('')}<td>${rs[i]}</td></tr>`).join('')}
+      <tr><th scope="row">Σ</th><td>${cs[0]}</td><td>${cs[1]}</td><td>${N}</td></tr></tbody></table>`;
+    sec.querySelector('#m7fb').className = ''; sec.querySelector('#m7fb').innerHTML = '';
+  };
+  sec.querySelector('#m7new').addEventListener('click', reset);
+  sec.querySelector('#m7ok').addEventListener('click', () => {
+    let wrong = 0; let chi = 0;
+    sec.querySelectorAll('.lab-in').forEach((inp) => {
+      const i = Number(inp.dataset.i); const j = Number(inp.dataset.j); const v = Number(inp.value.replace(',', '.'));
+      const ok = Math.abs(v - e[i][j]) <= 0.011; inp.style.borderColor = ok ? 'var(--ok)' : 'var(--bad)'; if (!ok) wrong += 1;
+      chi += (o[i][j] - e[i][j]) ** 2 / e[i][j];
+    });
+    fb(sec.querySelector('#m7fb'), !wrong, wrong ? `<p><strong>${wrong} Feld(er) noch falsch.</strong> f<sub>e</sub> = Zeilensumme · Spaltensumme / N.</p>`
+      : `<p><strong>Richtig!</strong> Damit ergibt sich χ² = ${num(chi)} (df = 1, χ²<sub>krit</sub> = 3,841) → H₀ ${chi > 3.841 ? 'verwerfen' : 'beibehalten'}.</p>`);
   });
   reset();
 }
 
-modCorrelation();
-modHistogram();
+/* ------------------------------------------------------------------ */
+/* H · Mittelwert als Balancepunkt                                     */
+/* ------------------------------------------------------------------ */
+function modBalance() {
+  const sec = card('m8', 'H · Mittelwert als Balancepunkt', 'Einheit 2/3 · Kennwerte',
+    'Verstehen, dass sich die Abweichungen vom Mittelwert zu 0 summieren (und warum die Varianz quadriert).',
+    `<p><strong>Aufgabe:</strong> Verschieben Sie die Linie, bis sich die Abweichungen der Werte ausgleichen (Σ(x<sub>i</sub> − m) = 0). Das ist der Mittelwert.</p>
+     <p class="lab-urliste" id="m8u"></p><svg class="lab-svg" viewBox="0 0 ${W} 200"></svg>
+     <div class="nv-controls"><div><label for="m8m">Linie m <output id="m8o"></output></label><input type="range" id="m8m" min="0" max="200" value="100"></div></div>
+     <div class="actions"><button type="button" id="m8ok">Bestätigen</button><button type="button" class="secondary" id="m8new">Neue Werte</button></div><div id="m8fb" aria-live="polite"></div>`);
+  const svg = sec.querySelector('svg'); const mIn = sec.querySelector('#m8m'); let x;
+  const sx = (v) => 30 + (v / 20) * (W - 60);
+  const render = () => {
+    const m = mIn.value / 10; sec.querySelector('#m8o').textContent = num(m, 1);
+    const devs = x.map((v) => v - m); const sum = devs.reduce((a, b) => a + b, 0);
+    let g = `<line class="axis" x1="30" x2="${W - 30}" y1="170" y2="170"/>`;
+    for (let v = 0; v <= 20; v += 2) g += `<text class="tick" x="${sx(v)}" y="188" text-anchor="middle">${v}</text>`;
+    x.forEach((v, i) => { const y = 30 + i * (120 / x.length); g += `<line x1="${sx(m)}" x2="${sx(v)}" y1="${y}" y2="${y}" stroke="${v >= m ? '#621C37' : '#EE0071'}" stroke-width="3"/><circle cx="${sx(v)}" cy="${y}" r="4" fill="#333"/>`; });
+    g += `<line x1="${sx(m)}" x2="${sx(m)}" y1="20" y2="170" stroke="#111" stroke-dasharray="4 3"/>`;
+    g += `<text class="tick" x="${W - 30}" y="14" text-anchor="end">Σ(xᵢ − m) = ${num(sum, 1)}</text>`;
+    svg.innerHTML = g;
+  };
+  const reset = () => { x = Array.from({ length: R.int(5, 8) }, () => R.int(1, 19)); sec.querySelector('#m8u').innerHTML = `<strong>Werte:</strong> ${x.join('; ')}`; mIn.value = 100; sec.querySelector('#m8fb').className = ''; render(); };
+  mIn.addEventListener('input', render); sec.querySelector('#m8new').addEventListener('click', reset);
+  sec.querySelector('#m8ok').addEventListener('click', () => {
+    const m = mIn.value / 10; const mean = S.mean(x); const ok = Math.abs(m - mean) <= 0.05 + 1e-9;
+    fb(sec.querySelector('#m8fb'), ok, ok ? `<p><strong>Richtig!</strong> x̄ = ${num(mean)}. Weil sich positive und negative Abweichungen aufheben, werden sie für die Varianz quadriert.</p>`
+      : `<p><strong>Noch nicht ausgeglichen.</strong> ${m < mean ? 'Die positiven Abweichungen überwiegen – Linie nach rechts.' : 'Die negativen Abweichungen überwiegen – Linie nach links.'}</p>`);
+  });
+  reset();
+}
+
+/* ------------------------------------------------------------------ */
+/* I · α, β und Power                                                  */
+/* ------------------------------------------------------------------ */
+function modPower() {
+  const sec = card('m9', 'I · α, β und Power sichtbar machen', 'Einheit 7/11 · Fehlerarten und Power',
+    'Zusammenhang von kritischem Wert, α-Fehler, β-Fehler und Power (1 − β) bei gegebenem Effekt.',
+    `<p id="m9task"></p><svg class="lab-svg" viewBox="0 0 ${W} ${H}"></svg>
+     <div class="nv-controls"><div><label for="m9c">kritischer Wert <output id="m9o"></output></label><input type="range" id="m9c" min="0" max="400" value="100"></div>
+       <div><label for="m9p">Ihre Antwort: Power in % </label><input type="text" id="m9p" inputmode="decimal" style="width:6rem"></div></div>
+     <div class="actions"><button type="button" id="m9ok">Bestätigen</button><button type="button" class="secondary" id="m9new">Neuer Effekt</button></div><div id="m9fb" aria-live="polite"></div>`);
+  const svg = sec.querySelector('svg'); const c = sec.querySelector('#m9c'); let delta;
+  const d = (x, mu) => Math.exp(-((x - mu) ** 2) / 2) / Math.sqrt(2 * Math.PI);
+  const render = () => {
+    const k = c.value / 100; sec.querySelector('#m9o').textContent = num(k);
+    const f = frame(-3.5, 7, 0, 0.45); const xs = Array.from({ length: 211 }, (_, i) => -3.5 + i * 0.05);
+    const area = (mu, a, b, col) => { const p = xs.filter((x) => x >= a && x <= b); return p.length ? `<path d="M${f.sx(p[0])},${f.sy(0)} ${p.map((x) => `L${f.sx(x)},${f.sy(d(x, mu))}`).join(' ')} L${f.sx(p[p.length - 1])},${f.sy(0)} Z" fill="${col}" fill-opacity=".3"/>` : ''; };
+    let g = `<line class="axis" x1="${P.l}" x2="${W - P.r}" y1="${f.sy(0)}" y2="${f.sy(0)}"/>`;
+    g += area(0, k, 7, '#EE0071') + area(delta, -3.5, k, '#1f6f8b');
+    g += `<path d="${xs.map((x, i) => `${i ? 'L' : 'M'}${f.sx(x)},${f.sy(d(x, 0))}`).join(' ')}" fill="none" stroke="#621C37" stroke-width="2.5"/>`;
+    g += `<path d="${xs.map((x, i) => `${i ? 'L' : 'M'}${f.sx(x)},${f.sy(d(x, delta))}`).join(' ')}" fill="none" stroke="#1f6f8b" stroke-width="2.5" stroke-dasharray="6 4"/>`;
+    g += `<line x1="${f.sx(k)}" x2="${f.sx(k)}" y1="${f.sy(0)}" y2="${P.t}" stroke="#111" stroke-width="2"/>`;
+    g += `<text class="tick" x="${f.sx(0)}" y="${P.t + 6}" text-anchor="middle" fill="#621C37">H₀</text><text class="tick" x="${f.sx(delta)}" y="${P.t + 6}" text-anchor="middle">H₁</text>`;
+    g += `<text class="tick" x="${W - P.r}" y="${H - 6}" text-anchor="end">α = ${num((1 - S.pnorm(k)) * 100, 1)} % (rosa) · β = ${num(S.pnorm(k - delta) * 100, 1)} % (blau)</text>`;
+    svg.innerHTML = g;
+  };
+  const reset = () => {
+    delta = R.pick([1.5, 2, 2.5, 3, 3.5]);
+    sec.querySelector('#m9task').innerHTML = `<strong>Aufgabe:</strong> Unter H₁ ist die Teststatistik um ${num(delta)} verschoben (durchgezogen: H₀, gestrichelt: H₁). Stellen Sie den kritischen Wert für einen einseitigen Test mit α = 5 % ein und lesen Sie die Power (1 − β) ab.`;
+    c.value = 100; sec.querySelector('#m9p').value = ''; sec.querySelector('#m9fb').className = ''; render();
+  };
+  c.addEventListener('input', render); sec.querySelector('#m9new').addEventListener('click', reset);
+  sec.querySelector('#m9ok').addEventListener('click', () => {
+    const k = c.value / 100; const power = (1 - S.pnorm(1.645 - delta)) * 100; const ans = Number(sec.querySelector('#m9p').value.replace(',', '.'));
+    const kOk = Math.abs(k - 1.65) <= 0.02; const pOk = Math.abs(ans - power) <= 2;
+    fb(sec.querySelector('#m9fb'), kOk && pOk, kOk && pOk ? `<p><strong>Richtig!</strong> Power ≈ ${num(power, 1)} %. Ein strengeres α (Linie nach rechts) würde β vergrößern und die Power senken.</p>`
+      : `<p><strong>Noch nicht.</strong> ${kOk ? '' : 'Für α = 5 % einseitig liegt der kritische Wert bei 1,65. '}${pOk ? '' : 'Power = 1 − β = 100 % − blaue Fläche.'}</p>`);
+  });
+  reset();
+}
+
 modRejection();
 modSampling();
-modBoxplot();
+modZArea();
+modExpected();
+modBalance();
+modPower();

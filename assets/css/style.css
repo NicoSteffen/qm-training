@@ -399,6 +399,7 @@ pre.r-output {
   .layout { grid-template-columns: 220px minmax(0, 1fr); }
   .panel { grid-column: 1 / -1; position: static; order: -1; display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 0 2rem; }
   .panel-sec + .panel-sec { border-top: 0; margin-top: 0; padding-top: 0; }
+  .unit-progress { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 0 1.2rem; }
 
 }
 
@@ -432,3 +433,4 @@ pre.r-output {
 .lab-bars output { min-width: 1.2rem; text-align: center; font-weight: 600; }
 .lab-seg { display: flex; gap: 1rem; flex-wrap: wrap; align-items: center; margin: .5rem 0; }
 .lab-vote { border-top: 1px dashed var(--rule); margin-top: 1rem; padding-top: .6rem; display: flex; gap: 1rem; flex-wrap: wrap; align-items: center; }
+.lab-in { width: 5.5rem; margin-top: .3rem; padding: .25rem .4rem !important; }

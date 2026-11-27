@@ -6,7 +6,7 @@ const cache = new Map();
 async function getJson(rel) {
   const url = new URL(rel, BASE).href;
   if (!cache.has(url)) {
-    cache.set(url, fetch(url).then((r) => {
+    cache.set(url, fetch(url, { cache: 'no-cache' }).then((r) => {
       if (!r.ok) throw new Error(`Konnte ${rel} nicht laden (${r.status})`);
       return r.json();
     }));

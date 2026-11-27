@@ -55,7 +55,9 @@ Ersetzt die bisherigen learnr/exams2learnr-Übungen (liegen unter `legacy/`).
   identisch rechnen. Rundung: Endergebnis 2 Nachkommastellen; exakter und gerundeter Rechenweg zählen beide.
 - Aufgabentypen: Single/Multiple Choice, numerisch (mit Toleranz), Output-Interpretation,
   interaktive Module (Regler, Drag, Simulation).
-- Interaktive Module: Nur das Normalverteilungs-Modul (μ/σ-Regler, Standardnormalverteilung einstellen) ist freigegeben. Alle anderen Vorschläge aus `docs/konzept.md` erst mit Nico im Chat besprechen, nicht eigenmächtig bauen.
+- Interaktive Module: Freigegeben sind Normalverteilung (`nv`, E5) sowie `interactive` mit `corr` (Korrelation schätzen, E9),
+  `hist` (Histogramm bauen, E2) und `boxplot` (Boxplot zeichnen, E4). Weitere Vorschläge nur als Entwurf in `labor.html`,
+  erst nach Freigabe durch Nico in den Aufgabenpool übernehmen.
 - Jede Antwortoption hat eine eigene Erklärung, die den Aussagetext wiederholt.
 - Bekannte Fehler der Altaufgaben: siehe `docs/fehlerliste.md`. Nicht ungeprüft übernehmen.
 

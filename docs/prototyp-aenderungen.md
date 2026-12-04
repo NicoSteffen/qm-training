@@ -114,3 +114,13 @@ D Regressionsgerade anpassen, E Interaktionsdiagramm bauen).
 - Einheit 4, Signifikanztest der Steigung: H₁ ist ungerichtet, verwendet wird aber der einseitige kritische Wert 1.734 (zweiseitig, df = 18: 2.101).
 - Einheit 7, Berichte: Zwei verschiedene Beispiele nennen denselben Wert F = 796.8, R² = .92 (vermutlich kopiert).
 - Einheit 8/9, Sphärizität: definiert als gleiche Varianzen der Faktorstufen; fachlich sind es die Varianzen der **Differenzen** zwischen den Stufen.
+
+## QM II – vollständig umgesetzt (04.12.2026)
+
+- 74 Aufgaben in 12 Einheiten, davon 44 zu R-Outputs (20 Pools mit je 200 Varianten) und 13 interaktive.
+- Alle fünf Entwürfe freigegeben und im Aufgabenpool: `value` (E1, 3, 6, 8, 11), `apa` (E2, 4, 5, 9), `fvalue` (E1),
+  `regline` (E3), `interaction` (E5). `expected` aus QM I wird in E10 wiederverwendet. Ordner `entwuerfe/` entfernt.
+- Neue Rechenaufgaben (auch im Statistiktrainer): Tukey HSD, F-Wert der 2-faktoriellen ANOVA, Freiheitsgrade im Mixed Design,
+  logistische Funktion, U-Test, Wilcoxon-Test, Kruskal-Wallis-Test.
+- Sphärizität: gefragt werden nur Mauchly-Test und Korrektur, nicht die Definition (siehe Auffälligkeiten oben).
+- Daten werden bei Verbindungsabbruch automatisch erneut geladen (`assets/js/catalog.js`).

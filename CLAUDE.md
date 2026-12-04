@@ -59,7 +59,9 @@ Ersetzt die bisherigen learnr/exams2learnr-Übungen (liegen unter `legacy/`).
   interaktive Module (Regler, Drag, Simulation).
 - Interaktive Module: Freigegeben sind Normalverteilung (`nv`, E5) sowie `interactive` mit `corr` (Korrelation schätzen, E9),
   `hist` (Histogramm bauen, E2), `boxplot` (Boxplot zeichnen, E4) und `expected` (erwartete Häufigkeiten, E10).
-  Laut Nico reicht das vorerst. Neue interaktive Module nur nach Rücksprache vorschlagen.
+  Für QM II zusätzlich freigegeben (04.12.2026): `value` (Wert im Output finden), `apa` (APA-Bericht zusammensetzen),
+  `fvalue` (F-Wert einstellen), `regline` (Regressionsgerade anpassen), `interaction` (Interaktionsdiagramm bauen).
+  Neue interaktive Module nur nach Rücksprache vorschlagen.
 - **Abgelehnte Vorschläge – nicht erneut vorschlagen** (Entwürfe gelöscht, Stand 27.11.2026):
   - Verwerfungsbereich einstellen (Testrichtung/kritischer z-Wert per Regler, Entscheidung über H₀; E7/E8)
   - Stichprobenmittelwerte simulieren (Verteilung von x̄ bei variablem n, Standardfehler; E6)
@@ -69,7 +71,6 @@ Ersetzt die bisherigen learnr/exams2learnr-Übungen (liegen unter `legacy/`).
 - Jede Antwortoption hat eine eigene Erklärung, die den Aussagetext wiederholt.
 - QM II: Schwerpunkt auf R-Outputs. Pools mit je ≥ 200 echten Outputs aus `tools/generate_pools_qm2.R`, Aussagen, Lücken und
   APA-Berichte baut `assets/js/qm2-outputs.js` je Variante neu. Kennwerte dort mit Dezimalpunkt (wie Output und Folien).
-- Interaktive Entwürfe liegen in `entwuerfe/` (wird nicht veröffentlicht), bis Nico sie freigibt.
 - Bekannte Fehler der Altaufgaben: siehe `docs/fehlerliste.md`. Nicht ungeprüft übernehmen.
 
 ## Arbeitsweise

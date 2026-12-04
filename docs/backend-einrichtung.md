@@ -107,6 +107,56 @@ Danach die `.sql`-Datei löschen und die `.csv` an den internen Ablageort versch
 
 ---
 
+## QM II einrichten
+
+Datenbank, Adresse und Dozenten-Token gelten für beide Module. Die Schritte 1–7 müssen **nicht** wiederholt werden.
+Für QM II sind nur die aktuelle App und eigene Codes nötig. Alle Befehle im Ordner `worker/` ausführen (Schritt 2).
+
+### QM II – 1. App mit den QM-II-Aufgaben veröffentlichen
+
+```bash
+npx wrangler deploy
+```
+
+### QM II – 2. Codes erzeugen
+
+Beispiel: 120 Codes für das Sommersemester 2027. Semester und Anzahl anpassen:
+
+```bash
+npm run codes -- QM2 SS2027 120
+```
+
+### QM II – 3. Codes in die Datenbank einspielen
+
+```bash
+npx wrangler d1 execute qm-training --remote --file=codes-QM2-SS2027.sql
+```
+
+Danach wie bei QM I: die `.sql`-Datei löschen, die `.csv` an den internen Ablageort verschieben und von dort verteilen.
+
+### QM II – 4. Kontrollieren
+
+Anzahl der Codes je Modul anzeigen:
+
+```bash
+npx wrangler d1 execute qm-training --remote --command="SELECT module, semester, COUNT(*) AS anzahl FROM codes GROUP BY module, semester"
+```
+
+Dann mit einem QM-II-Code aus der CSV anmelden: Oben muss „Quantitative Methoden II“ stehen.
+
+### Gut zu wissen
+
+- **Ein Code gilt für genau ein Modul.** Wer QM I und QM II belegt, bekommt zwei Codes. Alte QM-I-Codes öffnen weiterhin nur QM I.
+- **Dozentenseite:** gleiche Adresse, gleiches Token. Codes beider Module erscheinen in einer gemeinsamen Liste.
+- **Löschen:** Der Befehl unter „Löschen am Semesterende“ löscht **beide** Module des Semesters. Nur QM II löschen
+  (Semester anpassen, lässt sich nicht rückgängig machen):
+
+  ```bash
+  npx wrangler d1 execute qm-training --remote --command="PRAGMA foreign_keys = ON; DELETE FROM attempts WHERE code IN (SELECT code FROM codes WHERE semester = 'SS2027' AND module = 'QM2'); DELETE FROM codes WHERE semester = 'SS2027' AND module = 'QM2';"
+  ```
+
+---
+
 ## Später: Änderungen veröffentlichen
 
 Nach jeder Änderung an Aufgaben oder App (im Ordner `worker/`):

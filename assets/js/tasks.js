@@ -109,6 +109,9 @@ export async function renderTask(root, task, ctx) {
   }
   if (task.type === 'numeric' && task.calc) {
     spec = { ...spec, ...calcSpec(task, rng) };
+  } else if (task.type === 'interactive' && task.pool) {
+    const { variants } = await loadPool(task.pool);
+    spec.poolCtx = { variants, idx: ctx.poolIndex(variants.length), kind: task.pool.match(/([^/]+)\.json$/)[1] };
   } else if (task.generator) {
     // Generator, ggf. mit R-Pool (echte Outputs)
     const pool = task.pool ? await loadPool(task.pool) : null;

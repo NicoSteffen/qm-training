@@ -3,13 +3,26 @@
 const BASE = new URL('../../data/', import.meta.url);
 const cache = new Map();
 
+/** Verbindungsabbrüche (z. B. instabiles WLAN) bis zu dreimal wiederholen */
+async function fetchRetry(url, left = 3) {
+  try {
+    return await fetch(url, { cache: 'no-cache' });
+  } catch (err) {
+    if (!left) throw err;
+    await new Promise((r) => { setTimeout(r, 300 * (4 - left)); });
+    return fetchRetry(url, left - 1);
+  }
+}
+
 async function getJson(rel) {
   const url = new URL(rel, BASE).href;
   if (!cache.has(url)) {
-    cache.set(url, fetch(url, { cache: 'no-cache' }).then((r) => {
+    const p = fetchRetry(url).then((r) => {
       if (!r.ok) throw new Error(`Konnte ${rel} nicht laden (${r.status})`);
       return r.json();
-    }));
+    });
+    p.catch(() => cache.delete(url));   // Fehler nicht merken, damit ein neuer Versuch möglich ist
+    cache.set(url, p);
   }
   return cache.get(url);
 }

@@ -428,3 +428,13 @@ pre.r-output {
 .lab-bars button { padding: .1rem .55rem; }
 .lab-bars output { min-width: 1.2rem; text-align: center; font-weight: 600; }
 .lab-in { width: 5.5rem; margin-top: .3rem; padding: .25rem .4rem !important; }
+
+/* QM II: Wert im Output anklicken, APA-Bericht */
+.r-output .num { background: none; border: 0; border-radius: 3px; padding: 0; color: inherit; font: inherit; font-weight: 400; }
+.r-output .num:hover { background: var(--accent-soft); color: var(--primary); }
+.r-output .num[aria-pressed="true"] { background: var(--primary); color: #fff; opacity: 1; }
+.apa { line-height: 2.5; margin: 0; }
+.apa select { font: inherit; padding: .2rem .4rem; border: 2px solid var(--rule); border-radius: var(--radius); background: #fff; max-width: 100%; }
+
+/* Markierte Werte nach dem Lösen lesbar halten */
+.r-output .num:disabled { opacity: 1; }

@@ -210,42 +210,42 @@
         {
           "n": 5,
           "title": "Mehrfaktorielle ANOVA",
-          "file": null
+          "file": "qm2/einheit05.json"
         },
         {
           "n": 6,
           "title": "Multiple Regression",
-          "file": null
+          "file": "qm2/einheit06.json"
         },
         {
           "n": 7,
           "title": "Regressionsmodelle mit Interaktionen",
-          "file": null
+          "file": "qm2/einheit07.json"
         },
         {
           "n": 8,
           "title": "ANOVA mit Messwiederholung",
-          "file": null
+          "file": "qm2/einheit08.json"
         },
         {
           "n": 9,
           "title": "Mixed Designs",
-          "file": null
+          "file": "qm2/einheit09.json"
         },
         {
           "n": 10,
           "title": "Verfahren für Nominaldaten – χ²-Test",
-          "file": null
+          "file": "qm2/einheit10.json"
         },
         {
           "n": 11,
           "title": "Verfahren für Nominaldaten (2) – Logistische Regression",
-          "file": null
+          "file": "qm2/einheit11.json"
         },
         {
           "n": 12,
           "title": "Robuste Tests",
-          "file": null
+          "file": "qm2/einheit12.json"
         }
       ],
       "competencies": [
@@ -267,8 +267,7 @@
             2,
             4,
             6,
-            8,
-            9
+            8
           ]
         },
         {
@@ -276,8 +275,6 @@
           "title": "Effektstärke & Teststärke",
           "units": [
             2,
-            4,
-            5,
             8
           ]
         },

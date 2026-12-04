@@ -1,0 +1,123 @@
+{
+  "module": "QM2",
+  "unit": 10,
+  "title": "Verfahren für Nominaldaten – χ²-Test",
+  "tasks": [
+    {
+      "id": "qm2.e10.grundlagen",
+      "type": "multiple",
+      "topic": "Nominaldaten",
+      "competency": "chi2",
+      "items": [
+        {
+          "prompt": "<p>Geprüft werden soll, ob Therapieerfolg (ja/nein) und Therapieform zusammenhängen. Welche Aussagen treffen zu?</p>",
+          "options": [
+            {
+              "text": "Ein zweidimensionaler χ²-Test ist geeignet.",
+              "correct": true,
+              "explanation": "Beide Variablen sind nominalskaliert."
+            },
+            {
+              "text": "Die Daten lassen sich in einer Kreuztabelle darstellen.",
+              "correct": true,
+              "explanation": "Zeilen und Spalten stehen für die beiden Merkmale."
+            },
+            {
+              "text": "Ein t-Test ist geeignet.",
+              "correct": false,
+              "explanation": "Er setzt eine intervallskalierte AV voraus."
+            },
+            {
+              "text": "Man vergleicht die Mittelwerte von „ja“ und „nein“.",
+              "correct": false,
+              "explanation": "Bei Kategorien werden Häufigkeiten ausgewertet."
+            }
+          ]
+        },
+        {
+          "prompt": "<p>In einer Zelle beträgt die erwartete Häufigkeit 2. Welche Aussagen treffen zu?</p>",
+          "options": [
+            {
+              "text": "Eine Voraussetzung des χ²-Tests ist verletzt.",
+              "correct": true,
+              "explanation": "Erwartete Häufigkeiten sollen größer als 5 sein."
+            },
+            {
+              "text": "Der exakte Test nach Fisher ist eine Alternative.",
+              "correct": true,
+              "explanation": "So steht es in den Voraussetzungen."
+            },
+            {
+              "text": "Entscheidend ist nur die beobachtete Häufigkeit.",
+              "correct": false,
+              "explanation": "Die Voraussetzung betrifft die erwarteten Häufigkeiten."
+            }
+          ]
+        },
+        {
+          "prompt": "<p>Welche Aussagen zum χ²-Wert treffen zu?</p>",
+          "options": [
+            {
+              "text": "Er ist 0, wenn beobachtete und erwartete Häufigkeiten übereinstimmen.",
+              "correct": true,
+              "explanation": "Dann sind alle Abweichungen 0."
+            },
+            {
+              "text": "Er wird größer, je stärker die Häufigkeiten von H0 abweichen.",
+              "correct": true,
+              "explanation": "Die quadrierten Abweichungen nehmen zu."
+            },
+            {
+              "text": "Ein negatives Vorzeichen zeigt die Richtung der Abweichung.",
+              "correct": false,
+              "explanation": "χ² kann nicht negativ werden."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "qm2.e10.chi1_output",
+      "type": "output",
+      "topic": "Eindimensionaler χ²-Test",
+      "competency": "chi2",
+      "generator": "chi1Output",
+      "pool": "qm2/pools/chi1.json"
+    },
+    {
+      "id": "qm2.e10.erwartete_haeufigkeiten",
+      "type": "interactive",
+      "module": "expected",
+      "topic": "Erwartete Häufigkeiten",
+      "competency": "chi2",
+      "prompt": ""
+    },
+    {
+      "id": "qm2.e10.chi2_rechnen",
+      "type": "numeric",
+      "topic": "Zweidimensionaler χ²-Test",
+      "competency": "chi2",
+      "calc": "chi2_2d",
+      "check": 0,
+      "contexts": [
+        "Untersucht wird, ob Behandlungsgruppe (A/B) und Therapieergebnis (K1, K2, …) zusammenhängen."
+      ]
+    },
+    {
+      "id": "qm2.e10.chi2_output",
+      "type": "output",
+      "topic": "Zweidimensionaler χ²-Test",
+      "competency": "chi2",
+      "generator": "chi2Output",
+      "pool": "qm2/pools/chi2.json"
+    },
+    {
+      "id": "qm2.e10.cramer",
+      "type": "numeric",
+      "topic": "Effektstärke",
+      "competency": "chi2",
+      "generator": "chiEffect",
+      "pool": "qm2/pools/chi2.json"
+    }
+  ]
+}

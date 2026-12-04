@@ -87,6 +87,14 @@
       ]
     },
     {
+      "id": "qm2.e03.gerade_anpassen",
+      "type": "interactive",
+      "module": "regline",
+      "topic": "Kleinste Quadrate",
+      "competency": "regression",
+      "prompt": ""
+    },
+    {
       "id": "qm2.e03.regression_rechnen",
       "type": "numeric",
       "topic": "Regressionsgerade",
@@ -104,6 +112,15 @@
       "topic": "Regressions-Output",
       "competency": "regression",
       "generator": "regOutput",
+      "pool": "qm2/pools/regression.json"
+    },
+    {
+      "id": "qm2.e03.wert_finden",
+      "type": "interactive",
+      "module": "value",
+      "topic": "Regressions-Output",
+      "competency": "regression",
+      "prompt": "",
       "pool": "qm2/pools/regression.json"
     },
     {

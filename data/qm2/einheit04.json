@@ -4,6 +4,14 @@
   "title": "Einfache lineare Regression (2)",
   "tasks": [
     {
+      "id": "qm2.e04.dummy_output",
+      "type": "output",
+      "topic": "Dichotome Prädiktoren",
+      "competency": "regression",
+      "generator": "dummyOutput",
+      "pool": "qm2/pools/dummy.json"
+    },
+    {
       "id": "qm2.e04.beta",
       "type": "numeric",
       "topic": "Standardisierte Regressionsgewichte",
@@ -15,11 +23,122 @@
       ]
     },
     {
+      "id": "qm2.e04.steigung_test",
+      "type": "numeric",
+      "topic": "Signifikanztest der Steigung",
+      "competency": "regression",
+      "calc": "lm_sig",
+      "check": 1,
+      "contexts": [
+        "Aus dem IQ (X) soll die Leistung im Verkehrstest (Y) vorhergesagt werden."
+      ]
+    },
+    {
+      "id": "qm2.e04.konfint_output",
+      "type": "output",
+      "topic": "Konfidenzintervall der Steigung",
+      "competency": "regression",
+      "generator": "confintOutput",
+      "pool": "qm2/pools/konfint.json"
+    },
+    {
+      "id": "qm2.e04.voraussetzungen",
+      "type": "multiple",
+      "topic": "Voraussetzungen der Regression",
+      "competency": "voraussetzungen",
+      "items": [
+        {
+          "prompt": "<p>Welche Voraussetzungen hat die einfache lineare Regression?</p>",
+          "options": [
+            {
+              "text": "Die AV ist intervallskaliert.",
+              "correct": true,
+              "explanation": "Das Kriterium muss intervallskaliert sein."
+            },
+            {
+              "text": "Die Residuen sind annähernd normalverteilt.",
+              "correct": true,
+              "explanation": "Prüfung z. B. mit QQ-Plot oder Shapiro-Wilk-Test."
+            },
+            {
+              "text": "Die Streuung der y-Werte ist über den Wertebereich von X homogen.",
+              "correct": true,
+              "explanation": "Das ist Homoskedastizität."
+            },
+            {
+              "text": "Der Prädiktor muss intervallskaliert sein.",
+              "correct": false,
+              "explanation": "Er darf auch nominal oder ordinal skaliert sein."
+            }
+          ]
+        },
+        {
+          "prompt": "<p>Ein Plot zeigt die standardisierten Residuen gegen die vorhergesagten Werte. Welche Aussagen treffen zu?</p>",
+          "options": [
+            {
+              "text": "Eine Punktewolke ohne Muster spricht für Homoskedastizität.",
+              "correct": true,
+              "explanation": "Ideal ist eine Wolke ohne Systematik."
+            },
+            {
+              "text": "Eine Trichterform spricht gegen Homoskedastizität.",
+              "correct": true,
+              "explanation": "Die Streuung ändert sich dann mit den vorhergesagten Werten."
+            },
+            {
+              "text": "Der Plot prüft, ob die Steigung signifikant ist.",
+              "correct": false,
+              "explanation": "Das prüft der t-Test der Steigung."
+            },
+            {
+              "text": "Die Punkte sollten auf einer steigenden Diagonalen liegen.",
+              "correct": false,
+              "explanation": "Das gilt für den QQ-Plot."
+            }
+          ]
+        },
+        {
+          "prompt": "<p>Der Shapiro-Wilk-Test der Residuen ergibt p = .42. Welche Aussagen treffen zu?</p>",
+          "options": [
+            {
+              "text": "Es gibt keinen Hinweis auf eine Verletzung der Normalverteilungsannahme.",
+              "correct": true,
+              "explanation": "Der Test ist nicht signifikant."
+            },
+            {
+              "text": "Die Normalverteilungsannahme ist verletzt.",
+              "correct": false,
+              "explanation": "Dafür müsste der Test signifikant sein (p < .05)."
+            },
+            {
+              "text": "Geprüft werden die Residuen, nicht die Rohwerte des Prädiktors.",
+              "correct": true,
+              "explanation": "Die Annahme betrifft die Residuen."
+            },
+            {
+              "text": "Das Ergebnis zeigt, dass der Prädiktor signifikant ist.",
+              "correct": false,
+              "explanation": "Der Test sagt nichts über die Steigung aus."
+            }
+          ]
+        }
+      ]
+    },
+    {
       "id": "qm2.e04.regression_apa",
       "type": "single",
       "topic": "Berichten nach APA",
       "competency": "regression",
       "generator": "regApa",
+      "pool": "qm2/pools/regression.json"
+    },
+    {
+      "id": "qm2.e04.apa_bauen",
+      "type": "interactive",
+      "module": "apa",
+      "topic": "Berichten nach APA",
+      "competency": "regression",
+      "prompt": "",
       "pool": "qm2/pools/regression.json"
     }
   ]

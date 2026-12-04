@@ -1,0 +1,131 @@
+{
+  "module": "QM2",
+  "unit": 6,
+  "title": "Multiple Regression",
+  "tasks": [
+    {
+      "id": "qm2.e06.grundlagen",
+      "type": "multiple",
+      "topic": "Multiple Regression",
+      "competency": "regression",
+      "items": [
+        {
+          "prompt": "<p>Welche Aussagen zur multiplen Regression treffen zu?</p>",
+          "options": [
+            {
+              "text": "Das Modell enthält mehr als einen Prädiktor.",
+              "correct": true,
+              "explanation": "Das ist die Definition."
+            },
+            {
+              "text": "Stetige und kategoriale Prädiktoren lassen sich kombinieren.",
+              "correct": true,
+              "explanation": "Das unterscheidet sie von der mehrfaktoriellen ANOVA."
+            },
+            {
+              "text": "Jede Steigung gilt bei Konstanthaltung der übrigen Prädiktoren.",
+              "correct": true,
+              "explanation": "Der Einfluss der anderen Prädiktoren ist herausgerechnet."
+            },
+            {
+              "text": "Ein zusätzlicher Prädiktor lässt die übrigen Steigungen immer unverändert.",
+              "correct": false,
+              "explanation": "Sie können sich ändern, z. B. durch Überdeckungseffekte."
+            }
+          ]
+        },
+        {
+          "prompt": "<p>Was prüft der Omnibustest einer multiplen Regression?</p>",
+          "options": [
+            {
+              "text": "Ob das Modell mit Prädiktoren signifikant mehr Varianz erklärt als ohne",
+              "correct": true,
+              "explanation": "Er prüft das Gesamtmodell."
+            },
+            {
+              "text": "Ob mindestens eine Steigung von 0 verschieden ist",
+              "correct": true,
+              "explanation": "H0: alle Steigungen sind 0."
+            },
+            {
+              "text": "Ob alle Prädiktoren einzeln signifikant sind",
+              "correct": false,
+              "explanation": "Das zeigen die t-Tests der einzelnen Koeffizienten."
+            },
+            {
+              "text": "Ob die Residuen normalverteilt sind",
+              "correct": false,
+              "explanation": "Das ist eine Voraussetzung, die getrennt geprüft wird."
+            }
+          ]
+        },
+        {
+          "prompt": "<p>Ein Modell sagt Aggression vorher: ŷ = 86 + 0.1 · TV − 0.5 · Emotionsregulation. Welche Aussagen treffen zu?</p>",
+          "options": [
+            {
+              "text": "Bei höherer Emotionsregulation wird weniger Aggression vorhergesagt.",
+              "correct": true,
+              "explanation": "Die Steigung ist negativ."
+            },
+            {
+              "text": "Bei TV = 0 und Emotionsregulation = 0 werden 86 Punkte vorhergesagt.",
+              "correct": true,
+              "explanation": "Das ist der Y-Achsenabschnitt."
+            },
+            {
+              "text": "Emotionsregulation ist sicher signifikant, weil ihr Gewicht größer ist.",
+              "correct": false,
+              "explanation": "Die Signifikanz hängt auch vom Standardfehler ab."
+            },
+            {
+              "text": "Bei TV = 10 und Emotionsregulation = 50 werden 62 Punkte vorhergesagt.",
+              "correct": true,
+              "explanation": "86 + 1 − 25 = 62."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "qm2.e06.multreg_output",
+      "type": "output",
+      "topic": "Multiple Regression",
+      "competency": "regression",
+      "generator": "multregOutput",
+      "pool": "qm2/pools/multreg.json"
+    },
+    {
+      "id": "qm2.e06.wert_finden",
+      "type": "interactive",
+      "module": "value",
+      "topic": "Multiple Regression",
+      "competency": "regression",
+      "prompt": "",
+      "pool": "qm2/pools/multreg.json"
+    },
+    {
+      "id": "qm2.e06.vorhersage",
+      "type": "numeric",
+      "topic": "Vorhersage",
+      "competency": "regression",
+      "generator": "multregPredict",
+      "pool": "qm2/pools/multreg.json"
+    },
+    {
+      "id": "qm2.e06.modellvergleich",
+      "type": "output",
+      "topic": "Modellvergleich",
+      "competency": "regression",
+      "generator": "modelCompOutput",
+      "pool": "qm2/pools/modellvergleich.json"
+    },
+    {
+      "id": "qm2.e06.vif",
+      "type": "output",
+      "topic": "Multikollinearität",
+      "competency": "voraussetzungen",
+      "generator": "vifOutput",
+      "pool": "qm2/pools/vif.json"
+    }
+  ]
+}

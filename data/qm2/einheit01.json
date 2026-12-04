@@ -87,6 +87,14 @@
       ]
     },
     {
+      "id": "qm2.e01.f_wert_einstellen",
+      "type": "interactive",
+      "module": "fvalue",
+      "topic": "F-Wert",
+      "competency": "anova",
+      "prompt": ""
+    },
+    {
       "id": "qm2.e01.anova_rechnen",
       "type": "numeric",
       "topic": "ANOVA berechnen",
@@ -104,6 +112,15 @@
       "topic": "ANOVA-Output",
       "competency": "anova",
       "generator": "aovOutput",
+      "pool": "qm2/pools/anova.json"
+    },
+    {
+      "id": "qm2.e01.wert_finden",
+      "type": "interactive",
+      "module": "value",
+      "topic": "ANOVA-Output",
+      "competency": "anova",
+      "prompt": "",
       "pool": "qm2/pools/anova.json"
     },
     {

@@ -1,0 +1,150 @@
+{
+  "module": "QM2",
+  "unit": 12,
+  "title": "Robuste Tests",
+  "tasks": [
+    {
+      "id": "qm2.e12.testwahl",
+      "type": "single",
+      "topic": "Wahl des Tests",
+      "competency": "robust",
+      "items": [
+        {
+          "prompt": "<p>Zwei unabhängige Patient:innengruppen werden verglichen. Die AV ist nicht normalverteilt. Welcher Test passt?</p>",
+          "options": [
+            {
+              "text": "Mann-Whitney U-Test",
+              "correct": true,
+              "explanation": "Zwei unabhängige Gruppen, Voraussetzungen des t-Tests verletzt."
+            },
+            {
+              "text": "Wilcoxon-Test",
+              "correct": false,
+              "explanation": "Er vergleicht zwei abhängige Messungen."
+            },
+            {
+              "text": "Kruskal-Wallis H-Test",
+              "correct": false,
+              "explanation": "Er vergleicht mehr als zwei unabhängige Gruppen."
+            },
+            {
+              "text": "Einfaktorielle ANOVA",
+              "correct": false,
+              "explanation": "Sie setzt u. a. Normalverteilung voraus."
+            }
+          ]
+        },
+        {
+          "prompt": "<p>Die Lebensqualität (Rangdaten) derselben Personen wird vor und nach einer Therapie verglichen. Welcher Test passt?</p>",
+          "options": [
+            {
+              "text": "Mann-Whitney U-Test",
+              "correct": false,
+              "explanation": "Er vergleicht zwei unabhängige Gruppen."
+            },
+            {
+              "text": "Wilcoxon-Test",
+              "correct": true,
+              "explanation": "Zwei abhängige Messungen mit Rangdaten."
+            },
+            {
+              "text": "Kruskal-Wallis H-Test",
+              "correct": false,
+              "explanation": "Er vergleicht mehr als zwei unabhängige Gruppen."
+            },
+            {
+              "text": "Einfaktorielle ANOVA",
+              "correct": false,
+              "explanation": "Sie setzt u. a. Normalverteilung voraus."
+            }
+          ]
+        },
+        {
+          "prompt": "<p>Die Prüfungsangst von drei Altersgruppen wird verglichen. Die AV ist nicht normalverteilt. Welcher Test passt?</p>",
+          "options": [
+            {
+              "text": "Mann-Whitney U-Test",
+              "correct": false,
+              "explanation": "Er vergleicht zwei unabhängige Gruppen."
+            },
+            {
+              "text": "Wilcoxon-Test",
+              "correct": false,
+              "explanation": "Er vergleicht zwei abhängige Messungen."
+            },
+            {
+              "text": "Kruskal-Wallis H-Test",
+              "correct": true,
+              "explanation": "Drei unabhängige Gruppen, Voraussetzungen der ANOVA verletzt."
+            },
+            {
+              "text": "Einfaktorielle ANOVA",
+              "correct": false,
+              "explanation": "Sie setzt u. a. Normalverteilung voraus."
+            }
+          ]
+        },
+        {
+          "prompt": "<p>Das Stresserleben von vier Berufsgruppen wird verglichen. Die AV ist nur ordinalskaliert. Welcher Test passt?</p>",
+          "options": [
+            {
+              "text": "Mann-Whitney U-Test",
+              "correct": false,
+              "explanation": "Er vergleicht zwei unabhängige Gruppen."
+            },
+            {
+              "text": "Wilcoxon-Test",
+              "correct": false,
+              "explanation": "Er vergleicht zwei abhängige Messungen."
+            },
+            {
+              "text": "Kruskal-Wallis H-Test",
+              "correct": true,
+              "explanation": "Vier unabhängige Gruppen mit Ordinaldaten."
+            },
+            {
+              "text": "Einfaktorielle ANOVA",
+              "correct": false,
+              "explanation": "Sie setzt u. a. Normalverteilung voraus."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "qm2.e12.u_test",
+      "type": "numeric",
+      "topic": "Mann-Whitney U-Test",
+      "competency": "robust",
+      "calc": "utest",
+      "check": 0,
+      "contexts": []
+    },
+    {
+      "id": "qm2.e12.wilcoxon",
+      "type": "numeric",
+      "topic": "Wilcoxon-Test",
+      "competency": "robust",
+      "calc": "wilcoxon",
+      "check": 0,
+      "contexts": []
+    },
+    {
+      "id": "qm2.e12.kruskal",
+      "type": "numeric",
+      "topic": "Kruskal-Wallis H-Test",
+      "competency": "robust",
+      "calc": "kruskal",
+      "check": 0,
+      "contexts": []
+    },
+    {
+      "id": "qm2.e12.nonparam_output",
+      "type": "output",
+      "topic": "Nonparametrische Outputs",
+      "competency": "robust",
+      "generator": "nonparamOutput",
+      "pool": "qm2/pools/nonparam.json"
+    }
+  ]
+}

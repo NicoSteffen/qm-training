@@ -1,0 +1,122 @@
+{
+  "module": "QM2",
+  "unit": 11,
+  "title": "Verfahren für Nominaldaten (2) – Logistische Regression",
+  "tasks": [
+    {
+      "id": "qm2.e11.grundlagen",
+      "type": "multiple",
+      "topic": "Logistische Regression",
+      "competency": "logistisch",
+      "items": [
+        {
+          "prompt": "<p>Wann ist eine logistische Regression geeignet?</p>",
+          "options": [
+            {
+              "text": "Wenn ein Therapieabbruch (ja/nein) vorhergesagt werden soll",
+              "correct": true,
+              "explanation": "Die AV ist dichotom."
+            },
+            {
+              "text": "Wenn der BDI-Wert vorhergesagt werden soll",
+              "correct": false,
+              "explanation": "Dafür eignet sich die lineare Regression."
+            },
+            {
+              "text": "Wenn zusätzlich stetige Prädiktoren berücksichtigt werden sollen",
+              "correct": true,
+              "explanation": "Das ist ein Vorteil gegenüber dem χ²-Test."
+            }
+          ]
+        },
+        {
+          "prompt": "<p>Welche Aussagen zu Odds treffen zu?</p>",
+          "options": [
+            {
+              "text": "Odds = 1 bedeutet, dass beide Ereignisse gleich wahrscheinlich sind.",
+              "correct": true,
+              "explanation": "P = 0.5 / 0.5."
+            },
+            {
+              "text": "Bei einer Wahrscheinlichkeit von .80 betragen die Odds 4.",
+              "correct": true,
+              "explanation": "0.80 / 0.20 = 4."
+            },
+            {
+              "text": "Odds können nur Werte zwischen 0 und 1 annehmen.",
+              "correct": false,
+              "explanation": "Das gilt für Wahrscheinlichkeiten. Odds können größer als 1 sein."
+            },
+            {
+              "text": "Log-Odds von 0 entsprechen einer Wahrscheinlichkeit von .50.",
+              "correct": true,
+              "explanation": "ln(1) = 0."
+            }
+          ]
+        },
+        {
+          "prompt": "<p>Warum ist eine lineare Regression für eine dichotome AV ungeeignet?</p>",
+          "options": [
+            {
+              "text": "Sie kann Werte unter 0 und über 1 vorhersagen.",
+              "correct": true,
+              "explanation": "Wahrscheinlichkeiten liegen zwischen 0 und 1."
+            },
+            {
+              "text": "Sie kann keine Zusammenhänge mit stetigen Prädiktoren abbilden.",
+              "correct": false,
+              "explanation": "Das kann sie. Das Problem ist der Wertebereich der AV."
+            },
+            {
+              "text": "Die logistische Funktion begrenzt die Vorhersage auf den Bereich von 0 bis 1.",
+              "correct": true,
+              "explanation": "Die Gerade wird dafür „gebogen“."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "qm2.e11.wahrscheinlichkeit",
+      "type": "numeric",
+      "topic": "Logistische Funktion",
+      "competency": "logistisch",
+      "calc": "logist_p",
+      "check": 0,
+      "contexts": []
+    },
+    {
+      "id": "qm2.e11.glm_output",
+      "type": "output",
+      "topic": "Logistische Regression",
+      "competency": "logistisch",
+      "generator": "glmOutput",
+      "pool": "qm2/pools/glm.json"
+    },
+    {
+      "id": "qm2.e11.wert_finden",
+      "type": "interactive",
+      "module": "value",
+      "topic": "Logistische Regression",
+      "competency": "logistisch",
+      "prompt": "",
+      "pool": "qm2/pools/glm.json"
+    },
+    {
+      "id": "qm2.e11.odds_ratio",
+      "type": "numeric",
+      "topic": "Odds Ratio",
+      "competency": "logistisch",
+      "generator": "glmOr",
+      "pool": "qm2/pools/glm.json"
+    },
+    {
+      "id": "qm2.e11.ki_output",
+      "type": "output",
+      "topic": "Konfidenzintervall der Odds",
+      "competency": "logistisch",
+      "generator": "glmCiOutput",
+      "pool": "qm2/pools/glm.json"
+    }
+  ]
+}

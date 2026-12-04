@@ -1,0 +1,119 @@
+{
+  "module": "QM2",
+  "unit": 9,
+  "title": "Mixed Designs",
+  "tasks": [
+    {
+      "id": "qm2.e09.grundlagen",
+      "type": "multiple",
+      "topic": "Mixed Designs",
+      "competency": "interaktion",
+      "items": [
+        {
+          "prompt": "<p>Eine Therapie- und eine Wartelistengruppe werden vor und nach der Behandlung untersucht. Welche Aussagen treffen zu?</p>",
+          "options": [
+            {
+              "text": "Es handelt sich um ein Mixed Design.",
+              "correct": true,
+              "explanation": "Ein Gruppenfaktor und ein Messwiederholungsfaktor."
+            },
+            {
+              "text": "Besonders interessant ist die Interaktion Zeit x Gruppe.",
+              "correct": true,
+              "explanation": "Sie zeigt, ob sich die Gruppen unterschiedlich verändern."
+            },
+            {
+              "text": "Die Gruppenzugehörigkeit ist ein Messwiederholungsfaktor.",
+              "correct": false,
+              "explanation": "Sie ist ein Faktor zwischen den Personen."
+            },
+            {
+              "text": "Der Haupteffekt Gruppe zeigt, ob die Therapie stärker wirkt als die Warteliste.",
+              "correct": false,
+              "explanation": "Er mittelt über alle Zeitpunkte. Den unterschiedlichen Verlauf zeigt die Interaktion."
+            }
+          ]
+        },
+        {
+          "prompt": "<p>Zwei Gruppen starten mit gleichen Werten. Die Linien laufen danach auseinander. Was spricht dafür?</p>",
+          "options": [
+            {
+              "text": "Es gibt eine Interaktion Zeit x Gruppe.",
+              "correct": true,
+              "explanation": "Die Linien sind nicht parallel."
+            },
+            {
+              "text": "Beide Gruppen verändern sich gleich.",
+              "correct": false,
+              "explanation": "Dann wären die Linien parallel."
+            },
+            {
+              "text": "Post-hoc-Vergleiche können zeigen, zu welchem Zeitpunkt sich die Gruppen unterscheiden.",
+              "correct": true,
+              "explanation": "Sie schlüsseln die Interaktion auf."
+            },
+            {
+              "text": "Der Haupteffekt Zeit kann nicht signifikant sein.",
+              "correct": false,
+              "explanation": "Haupteffekte und Interaktion werden getrennt geprüft."
+            }
+          ]
+        },
+        {
+          "prompt": "<p>Welche Aussagen zur Prüfvarianz im Mixed Design treffen zu?</p>",
+          "options": [
+            {
+              "text": "Der Gruppeneffekt wird an der Variabilität zwischen den Personen geprüft.",
+              "correct": true,
+              "explanation": "Das ist die Prüfvarianz für Faktoren ohne Messwiederholung."
+            },
+            {
+              "text": "Zeit und Zeit x Gruppe haben dieselbe Prüfvarianz.",
+              "correct": true,
+              "explanation": "Beide enthalten Messwiederholung."
+            },
+            {
+              "text": "Alle drei Effekte haben dieselbe Prüfvarianz.",
+              "correct": false,
+              "explanation": "Faktoren mit und ohne Messwiederholung brauchen verschiedene Prüfvarianzen."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "qm2.e09.freiheitsgrade",
+      "type": "numeric",
+      "topic": "Freiheitsgrade",
+      "competency": "anova",
+      "calc": "mixed_df",
+      "check": 0,
+      "contexts": []
+    },
+    {
+      "id": "qm2.e09.mixed_output",
+      "type": "output",
+      "topic": "Mixed ANOVA",
+      "competency": "interaktion",
+      "generator": "mixedOutput",
+      "pool": "qm2/pools/mixed.json"
+    },
+    {
+      "id": "qm2.e09.mixed_apa",
+      "type": "single",
+      "topic": "Berichten nach APA",
+      "competency": "anova",
+      "generator": "mixedApa",
+      "pool": "qm2/pools/mixed.json"
+    },
+    {
+      "id": "qm2.e09.apa_bauen",
+      "type": "interactive",
+      "module": "apa",
+      "topic": "Berichten nach APA",
+      "competency": "anova",
+      "prompt": "",
+      "pool": "qm2/pools/mixed.json"
+    }
+  ]
+}

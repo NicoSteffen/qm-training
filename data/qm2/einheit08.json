@@ -1,0 +1,142 @@
+{
+  "module": "QM2",
+  "unit": 8,
+  "title": "ANOVA mit Messwiederholung",
+  "tasks": [
+    {
+      "id": "qm2.e08.grundlagen",
+      "type": "multiple",
+      "topic": "Messwiederholung",
+      "competency": "anova",
+      "items": [
+        {
+          "prompt": "<p>Dieselben Patient:innen werden zu drei Zeitpunkten untersucht. Welche Aussagen treffen zu?</p>",
+          "options": [
+            {
+              "text": "Eine ANOVA mit Messwiederholung ist geeignet.",
+              "correct": true,
+              "explanation": "Die Daten sind abhängig und es gibt mehr als zwei Zeitpunkte."
+            },
+            {
+              "text": "Unterschiede zwischen den Personen werden als eigene Varianzquelle berücksichtigt.",
+              "correct": true,
+              "explanation": "Das ist die Personenvarianz."
+            },
+            {
+              "text": "Die Messwerte sind voneinander unabhängig.",
+              "correct": false,
+              "explanation": "Sie stammen von denselben Personen."
+            },
+            {
+              "text": "Drei abhängige t-Tests wären ohne Nachteil gleichwertig.",
+              "correct": false,
+              "explanation": "Dabei würde der α-Fehler kumulieren."
+            }
+          ]
+        },
+        {
+          "prompt": "<p>Was gilt für Wide- und Long-Format?</p>",
+          "options": [
+            {
+              "text": "Im Wide-Format hat jede Person genau eine Zeile.",
+              "correct": true,
+              "explanation": "Jeder Messzeitpunkt steht in einer eigenen Spalte."
+            },
+            {
+              "text": "Im Long-Format hat eine Person mehrere Zeilen.",
+              "correct": true,
+              "explanation": "Eine Zeile pro Messung."
+            },
+            {
+              "text": "Im Long-Format ist keine ID-Variable nötig.",
+              "correct": false,
+              "explanation": "Ohne ID ließen sich die Zeilen nicht den Personen zuordnen."
+            },
+            {
+              "text": "Beide Formate lassen sich ineinander überführen.",
+              "correct": true,
+              "explanation": "Sie enthalten dieselben Informationen."
+            }
+          ]
+        },
+        {
+          "prompt": "<p>Der Mauchly-Test ist signifikant. Welche Aussagen treffen laut Vorlesung zu?</p>",
+          "options": [
+            {
+              "text": "Der F-Test sollte korrigiert werden.",
+              "correct": true,
+              "explanation": "Sonst kann der Zeiteffekt überschätzt werden."
+            },
+            {
+              "text": "Bei GG-ε = 0.62 wird die Greenhouse-Geisser-Korrektur verwendet.",
+              "correct": true,
+              "explanation": "Regel: ε < 0.75."
+            },
+            {
+              "text": "Bei GG-ε = 0.85 wird die Greenhouse-Geisser-Korrektur verwendet.",
+              "correct": false,
+              "explanation": "Ab 0.75 wird die Huynh-Feldt-Korrektur verwendet."
+            },
+            {
+              "text": "Die Analyse darf nicht weitergeführt werden.",
+              "correct": false,
+              "explanation": "Es gibt Korrekturverfahren."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "qm2.e08.rm_rechnen",
+      "type": "numeric",
+      "topic": "ANOVA mit Messwiederholung",
+      "competency": "anova",
+      "calc": "rm_anova",
+      "check": 1,
+      "contexts": [
+        "Bei Schlaganfallpatient:innen wird während eines Trainings dreimal gemessen, wie stark die Gedächtnisleistung vom Normwert abweicht."
+      ]
+    },
+    {
+      "id": "qm2.e08.rm_output",
+      "type": "output",
+      "topic": "ANOVA mit Messwiederholung",
+      "competency": "anova",
+      "generator": "rmOutput",
+      "pool": "qm2/pools/rm.json"
+    },
+    {
+      "id": "qm2.e08.wert_finden",
+      "type": "interactive",
+      "module": "value",
+      "topic": "Sphärizität im Output",
+      "competency": "voraussetzungen",
+      "prompt": "",
+      "pool": "qm2/pools/rm.json"
+    },
+    {
+      "id": "qm2.e08.rm_eta",
+      "type": "numeric",
+      "topic": "Effektstärke η²p",
+      "competency": "effektstaerke",
+      "generator": "rmEta",
+      "pool": "qm2/pools/rm.json"
+    },
+    {
+      "id": "qm2.e08.rm_apa",
+      "type": "single",
+      "topic": "Berichten nach APA",
+      "competency": "anova",
+      "generator": "rmApa",
+      "pool": "qm2/pools/rm.json"
+    },
+    {
+      "id": "qm2.e08.rm_posthoc",
+      "type": "output",
+      "topic": "Post-hoc-Tests",
+      "competency": "anova",
+      "generator": "tukeyOutput",
+      "pool": "qm2/pools/rm_tukey.json"
+    }
+  ]
+}

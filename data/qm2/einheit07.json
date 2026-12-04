@@ -1,0 +1,122 @@
+{
+  "module": "QM2",
+  "unit": 7,
+  "title": "Regressionsmodelle mit Interaktionen",
+  "tasks": [
+    {
+      "id": "qm2.e07.moderation",
+      "type": "multiple",
+      "topic": "Moderation",
+      "competency": "interaktion",
+      "items": [
+        {
+          "prompt": "<p>Welche Aussagen zur Moderation treffen zu?</p>",
+          "options": [
+            {
+              "text": "Ein Moderator beeinflusst den Zusammenhang zwischen UV und AV.",
+              "correct": true,
+              "explanation": "Er verändert die Stärke oder Richtung des Effekts."
+            },
+            {
+              "text": "Geprüft wird sie über den Interaktionsterm.",
+              "correct": true,
+              "explanation": "Die Testung der Interaktion entspricht der Moderationshypothese."
+            },
+            {
+              "text": "Eine Moderation liegt vor, sobald beide Prädiktoren signifikant sind.",
+              "correct": false,
+              "explanation": "Entscheidend ist die Interaktion, nicht die Haupteffekte."
+            },
+            {
+              "text": "Moderatoren müssen dichotom sein.",
+              "correct": false,
+              "explanation": "Auch stetige Variablen können moderieren."
+            }
+          ]
+        },
+        {
+          "prompt": "<p>Der IQ soll als Prädiktor verwendet und vorher zentriert werden. Welche Aussagen treffen zu?</p>",
+          "options": [
+            {
+              "text": "Von jedem Wert wird der Mittelwert abgezogen.",
+              "correct": true,
+              "explanation": "Das ist die Grand-Mean-Zentrierung."
+            },
+            {
+              "text": "Der Wert 0 steht danach für durchschnittliche Intelligenz.",
+              "correct": true,
+              "explanation": "Der Mittelwert ist der neue Nullpunkt."
+            },
+            {
+              "text": "Der Y-Achsenabschnitt wird dadurch sinnvoll interpretierbar.",
+              "correct": true,
+              "explanation": "Ein IQ von 0 wäre inhaltlich sinnlos."
+            },
+            {
+              "text": "Die Zentrierung ändert die Reihenfolge der Personen.",
+              "correct": false,
+              "explanation": "Alle Werte werden nur um denselben Betrag verschoben."
+            }
+          ]
+        },
+        {
+          "prompt": "<p>Therapieerfahrung hat drei Stufen (niedrig, mittel, hoch) und geht in eine Regression ein. Welche Aussagen treffen zu?</p>",
+          "options": [
+            {
+              "text": "Es werden zwei Dummy-Variablen benötigt.",
+              "correct": true,
+              "explanation": "Stufenzahl minus 1."
+            },
+            {
+              "text": "Eine Stufe dient als Referenzkategorie.",
+              "correct": true,
+              "explanation": "Die Koeffizienten geben Unterschiede zu ihr an."
+            },
+            {
+              "text": "Der Faktor geht mit genau einem Koeffizienten ein.",
+              "correct": false,
+              "explanation": "Bei drei Stufen sind es zwei."
+            },
+            {
+              "text": "Ein Omnibustest vermeidet α-Fehlerkumulierung.",
+              "correct": true,
+              "explanation": "Alle Koeffizienten des Faktors werden gemeinsam geprüft."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "qm2.e07.diskret_stetig",
+      "type": "output",
+      "topic": "Interaktion diskret x stetig",
+      "competency": "interaktion",
+      "generator": "interDsOutput",
+      "pool": "qm2/pools/inter_ds.json"
+    },
+    {
+      "id": "qm2.e07.steigung",
+      "type": "numeric",
+      "topic": "Interaktion diskret x stetig",
+      "competency": "interaktion",
+      "generator": "interDsSlope",
+      "pool": "qm2/pools/inter_ds.json"
+    },
+    {
+      "id": "qm2.e07.diskret_diskret",
+      "type": "numeric",
+      "topic": "Interaktion diskret x diskret",
+      "competency": "interaktion",
+      "generator": "interDdMean",
+      "pool": "qm2/pools/inter_dd.json"
+    },
+    {
+      "id": "qm2.e07.stetig_stetig",
+      "type": "output",
+      "topic": "Interaktion stetig x stetig",
+      "competency": "interaktion",
+      "generator": "interSsOutput",
+      "pool": "qm2/pools/inter_ss.json"
+    }
+  ]
+}

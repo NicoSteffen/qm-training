@@ -4,6 +4,89 @@
   "title": "Einfaktorielle Varianzanalyse (2)",
   "tasks": [
     {
+      "id": "qm2.e02.determinanten",
+      "type": "multiple",
+      "topic": "Teststärke der ANOVA",
+      "competency": "effektstaerke",
+      "items": [
+        {
+          "prompt": "<p>Was erhöht die Teststärke einer ANOVA?</p>",
+          "options": [
+            {
+              "text": "Eine größere Stichprobe",
+              "correct": true,
+              "explanation": "Die Varianz zwischen wächst mit n, und der kritische F-Wert sinkt."
+            },
+            {
+              "text": "Eine kleinere Residualvarianz",
+              "correct": true,
+              "explanation": "Das „Rauschen“ im Nenner des F-Bruchs wird kleiner."
+            },
+            {
+              "text": "Ein strengeres Signifikanzniveau, z. B. α = .01 statt .05",
+              "correct": false,
+              "explanation": "Je strenger α, desto geringer die Teststärke."
+            },
+            {
+              "text": "Größere Unterschiede zwischen den Populationsmittelwerten",
+              "correct": true,
+              "explanation": "Ein deutlicheres Signal wird eher entdeckt."
+            }
+          ]
+        },
+        {
+          "prompt": "<p>Was gilt für Stichproben, die ohne Stichprobenumfangsplanung gewählt wurden?</p>",
+          "options": [
+            {
+              "text": "Bei zu kleiner Stichprobe lässt sich ein nicht signifikantes Ergebnis kaum interpretieren.",
+              "correct": true,
+              "explanation": "Die Studie ist underpowered."
+            },
+            {
+              "text": "Bei zu großer Stichprobe können auch unbedeutend kleine Effekte signifikant werden.",
+              "correct": true,
+              "explanation": "Die Studie ist overpowered."
+            },
+            {
+              "text": "Die Stichprobengröße hat keinen Einfluss auf die Signifikanz.",
+              "correct": false,
+              "explanation": "Sie ist eine der Determinanten der ANOVA."
+            },
+            {
+              "text": "Die Planung sollte nach der Datenerhebung stattfinden.",
+              "correct": false,
+              "explanation": "Sie gehört vor die Untersuchung."
+            }
+          ]
+        },
+        {
+          "prompt": "<p>Welche Aussagen zu ω² und η² treffen zu?</p>",
+          "options": [
+            {
+              "text": "η² überschätzt den Effekt in der Population.",
+              "correct": true,
+              "explanation": "Es beschreibt nur die Stichprobe."
+            },
+            {
+              "text": "ω² schätzt den Populationseffekt Ω².",
+              "correct": true,
+              "explanation": "Deshalb ist ω² die genauere Schätzung."
+            },
+            {
+              "text": "ω² = .21 bedeutet, dass 21 % der Personen einen Effekt zeigen.",
+              "correct": false,
+              "explanation": "Der Faktor klärt 21 % der Gesamtvarianz auf."
+            },
+            {
+              "text": "Beide Maße geben an, welche Gruppen sich unterscheiden.",
+              "correct": false,
+              "explanation": "Das zeigen Post-hoc-Tests."
+            }
+          ]
+        }
+      ]
+    },
+    {
       "id": "qm2.e02.omega_output",
       "type": "numeric",
       "topic": "Effektstärke ω²",
@@ -17,6 +100,15 @@
       "topic": "Effektstärke η²",
       "competency": "effektstaerke",
       "calc": "eta2",
+      "check": 0,
+      "contexts": []
+    },
+    {
+      "id": "qm2.e02.hsd",
+      "type": "numeric",
+      "topic": "Tukey HSD",
+      "competency": "anova",
+      "calc": "hsd",
       "check": 0,
       "contexts": []
     },
@@ -42,6 +134,15 @@
       "topic": "Berichten nach APA",
       "competency": "anova",
       "generator": "aovApa",
+      "pool": "qm2/pools/anova.json"
+    },
+    {
+      "id": "qm2.e02.apa_bauen",
+      "type": "interactive",
+      "module": "apa",
+      "topic": "Berichten nach APA",
+      "competency": "anova",
+      "prompt": "",
       "pool": "qm2/pools/anova.json"
     }
   ]

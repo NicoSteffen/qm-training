@@ -918,7 +918,8 @@ function lmFit(d) {
   const a = r2(S.mean(d.y) - (S.cov(d.x, d.y) / S.variance(d.x)) * S.mean(d.x));
   return { a, b };
 }
-const model = ({ a, b }) => M(hat(mi('y')), mo('='), mn(a), mo('+'), mn(b), mo('·'), mi('x'));
+const plus = (b) => [mo(b < 0 ? '−' : '+'), mn(Math.abs(b))];   // „a − 1,61 · x“ statt „a + −1,61 · x“
+const model = ({ a, b }) => M(hat(mi('y')), mo('='), mn(a), ...plus(b), mo('·'), mi('x'));
 
 def('Regression', 'lm', 'Lineare Regression', (R) => {
   const d = genXY(R); const { a, b } = lmFit(d); const sxy = r2(S.cov(d.x, d.y)); const vx = r2(S.variance(d.x));
@@ -926,7 +927,7 @@ def('Regression', 'lm', 'Lineare Regression', (R) => {
     formula: M(sub(mi('y'), mi('i')), mo('='), mi('a'), mo('+'), mi('b'), mo('·'), xi()) + M(mi('b'), mo('='), frac(sub(mi('s'), mi('xy')), subsup(mi('s'), mi('x'), mn(2)))) + M(mi('a'), mo('='), YBAR, mo('−'), mi('b'), mo('·'), XBAR),
     steps: covSteps(d) + varStep(d.x, subsup(mi('s'), mi('x'), mn(2)))
       + M(mi('b'), mo('='), frac(mn(sxy), mn(vx)), mo('='), mn(b)) + M(mi('a'), mo('='), mn(r2(S.mean(d.y))), mo('−'), mn(b), mo('·'), mn(r2(S.mean(d.x))), mo('='), mn(a)),
-    solution: M(sub(hat(mi('y')), mi('i')), mo('='), mn(a), mo('+'), mn(b), mo('·'), xi()),
+    solution: M(sub(hat(mi('y')), mi('i')), mo('='), mn(a), ...plus(b), mo('·'), xi()),
     checks: [chk('a', a, tolAbs(a, 0.03, 0.1)), chk('b', b, tolAbs(b, 0.02, 0.02))], plot: scatter(d.x, d.y, { a, b }) };
 });
 def('Regression', 'lm_predict', 'Lineare Regression (Vorhersage)', (R) => {
@@ -934,7 +935,7 @@ def('Regression', 'lm_predict', 'Lineare Regression (Vorhersage)', (R) => {
   const bx = r2(fit.b * xp); const yh = r2(fit.a + fit.b * xp);
   return { prompt: P('Gegeben ist das folgende Regressionsmodell. Berechnen Sie den vorhergesagten Wert ŷ für den angegebenen Wert von x.'),
     given: model(fit) + M(mt('Vorherzusagender Wert: '), mi('x'), mo('='), mn(xp)), formula: M(hat(mi('y')), mo('='), mi('a'), mo('+'), mi('b'), mo('·'), mi('x')),
-    steps: M(hat(mi('y')), mo('='), mn(fit.a), mo('+'), mn(fit.b), mo('·'), mn(xp), mo('='), mn(fit.a), mo('+'), mn(bx), mo('='), mn(yh)),
+    steps: M(hat(mi('y')), mo('='), mn(fit.a), ...plus(fit.b), mo('·'), mn(xp), mo('='), mn(fit.a), ...plus(bx), mo('='), mn(yh)),
     solution: M(hat(mi('y')), mo('='), mn(yh)), checks: [chk('ŷ', yh, 0.02)], plot: scatter(d.x, d.y, fit) };
 });
 def('Regression', 'lm_std', 'Standardisierung des Regressionskoeffizienten', (R) => {
@@ -967,5 +968,79 @@ function lmSig(R, two) {
 }
 def('Regression', 'lm_sig', 'Signifikanztest Regressionskoeffizient (zweiseitig)', (R) => lmSig(R, true));
 def('Regression', 'lm_sig2', 'Signifikanztest Regressionskoeffizient (einseitig)', (R) => lmSig(R, false));
+
+/* ---------- QM II: weitere Rechenaufgaben (Folien Einheit 2, 5, 9, 11, 12) ---------- */
+def('Varianzanalyse', 'hsd', 'Tukey HSD', (R) => {
+  const [k, dfq, q] = R.pick([[3, 30, 3.49], [3, 40, 3.44], [3, 60, 3.4], [3, 120, 3.36], [4, 30, 3.85], [4, 40, 3.79], [4, 60, 3.74], [4, 120, 3.68]]);
+  const n = R.int(12, 50); const v = r2(4 + R.next() * 40); const se = r2(Math.sqrt(r2(v / n))); const res = r2(q * se);
+  const V = subsup(hat(mi('σ')), mt('innerhalb'), mn(2)); const Q = sub(mi('q'), mt('krit'));
+  return { prompt: P(`Nach einer signifikanten ANOVA sollen r = ${k} Gruppen (je n = ${n} Personen) verglichen werden. Die Varianz innerhalb beträgt ${num(v)}, der kritische Wert q<sub>krit</sub> = ${num(q)}. Wie groß muss eine Mittelwertsdifferenz mindestens sein, damit sie signifikant ist?`),
+    formula: M(mi('HSD'), mo('='), Q, mo('·'), sqrt(frac(V, mi('n')))),
+    steps: M(mi('HSD'), mo('='), mn(q), mo('·'), sqrt(frac(mn(v), mn(n))), mo('='), mn(q), mo('·'), mn(se), mo('='), mn(res)),
+    solution: M(mi('HSD'), mo('='), mn(res)), checks: [chk('HSD', res, 0.011, q * Math.sqrt(v / n))] };
+});
+
+def('Varianzanalyse', 'anova2_f', 'Zweifaktorielle ANOVA (F-Wert)', (R) => {
+  const n = R.int(4, 12); const c = Array.from({ length: 4 }, () => R.int(10, 40)); const res = r2(8 + R.next() * 30); const [a, b, d, e] = c;
+  const A = [(a + b) / 2, (d + e) / 2]; const B = [(a + d) / 2, (b + e) / 2]; const G = (a + b + d + e) / 4; const w = R.int(0, 2); const df = 4 * (n - 1);
+  const name = ['Haupteffekt Medikament', 'Haupteffekt Dosis', 'Interaktion Medikament x Dosis'][w];
+  const exp = [A[0] + B[0] - G, A[0] + B[1] - G, A[1] + B[0] - G, A[1] + B[1] - G];
+  const ms = w < 2 ? n * 2 * (w ? B : A).reduce((t, x) => t + (x - G) ** 2, 0) : n * c.reduce((t, x, i) => t + (x - exp[i]) ** 2, 0);
+  const f = ms / res; const crit = r2(S.qf(0.95, 1, df)); const dec = decide('F', r2(f), crit, 'right'); const V = sup(hat(mi('σ')), mn(2));
+  const step = w < 2 ? M(V, mo('='), frac(row(mn(n), mo('·'), mn(2), mo('·'), par(join((w ? B : A).map((x) => sq(row(mn(x), mo('−'), mn(G))))))), mn(1)), mo('='), mn(r2(ms)))
+    : M(mt('erwartet: '), exp.map((x) => mn(x)).join(mo(';'))) + M(V, mo('='), frac(row(mn(n), mo('·'), par(join(c.map((x, i) => sq(row(mn(x), mo('−'), mn(exp[i]))))))), mn(1)), mo('='), mn(r2(ms)));
+  return { prompt: P(`In einer 2 x 2 ANOVA (je n = ${n} Personen pro Zelle) wurden diese Zellmittelwerte beobachtet. Die Residualvarianz beträgt ${num(res)}. Berechnen Sie den F-Wert für: <strong>${name}</strong>.`),
+    data: vTable(['', 'Dosis niedrig', 'Dosis hoch', 'Mittelwert'], [['Placebo', a, b, A[0]], ['Verum', d, e, A[1]], ['Mittelwert', B[0], B[1], G]], 'Zellmittelwerte'),
+    formula: w < 2 ? M(V, mo('='), frac(row(mo('∑'), mi('n'), mo('·'), mi('q'), mo('·'), sq(row(bar(mt('UV')), mo('−'), bar(mi('G'))))), row(mi('p'), mo('−'), mn(1)))) : M(mt('erwarteter Zellmittelwert = '), bar(sub(mt('UV'), mn(1))), mo('+'), bar(sub(mt('UV'), mn(2))), mo('−'), bar(mi('G'))),
+    steps: step + M(mi('F'), mo('='), frac(mn(r2(ms)), mn(res)), mo('='), mn(r2(f))) + M(sub(mi('F'), mt('krit')), mo('='), mn(crit), sp, mt(`df = 1; ${df}`)),
+    solution: M(mi('F'), mo('='), mn(r2(f))) + dec.html, checks: [chk('F', r2(f), undefined, f)], decision: dec.reject, tables: ['F'] };
+});
+
+def('Varianzanalyse', 'mixed_df', 'Freiheitsgrade im Mixed Design', (R) => {
+  const p = R.int(2, 4); const q = R.int(2, 5); const n = R.int(8, 40); const w = R.pick([0, 1, 2]);
+  const t = [['Haupteffekt Gruppe', 'p · (n − 1)', p * (n - 1), `${p} · (${n} − 1)`], ['Haupteffekt Zeit', 'p · (q − 1) · (n − 1)', p * (q - 1) * (n - 1), `${p} · (${q} − 1) · (${n} − 1)`], ['Interaktion Zeit x Gruppe', 'p · (q − 1) · (n − 1)', p * (q - 1) * (n - 1), `${p} · (${q} − 1) · (${n} − 1)`]][w];
+  return { prompt: P(`In einem Mixed Design werden p = ${p} Gruppen mit je n = ${n} Personen zu q = ${q} Messzeitpunkten untersucht. Wie viele Nennerfreiheitsgrade hat der F-Test für: <strong>${t[0]}</strong>?`),
+    formula: P(`df<sub>Nenner</sub> = ${t[1]}`), steps: P(`df<sub>Nenner</sub> = ${t[3]} = ${t[2]}`), solution: P(`df<sub>Nenner</sub> = <strong>${t[2]}</strong>`), checks: [chk('df Nenner', t[2], 0)] };
+});
+
+def('Logistische Regression', 'logist_p', 'Wahrscheinlichkeit aus der logistischen Regression', (R) => {
+  const b = r2((0.15 + R.next() * 0.7) * (R.next() < 0.3 ? -1 : 1)); const x0 = R.int(4, 12); const a = r2(-b * x0 + (R.next() - 0.5)); const x = Math.max(1, x0 + R.int(-3, 3));
+  const L = r2(a + b * x); const e = Math.exp(a + b * x); const res = r2(e / (1 + e)); const E = sup(mi('e'), row(mi('a'), mo('+'), mi('β'), mo('·'), mi('x')));
+  const [uv, av] = R.pick([['Empathie', 'einen Behandlungserfolg'], ['Lernzeit', 'das Bestehen der Klausur'], ['Stress', 'einen Rückfall']]);
+  return { prompt: P(`Eine logistische Regression sagt ${av} aus der Variable „${uv}“ vorher: a = ${num(a)}, β = ${num(b)}. Wie hoch ist die geschätzte Wahrscheinlichkeit für ${av} bei x = ${x}? (als Dezimalzahl)`),
+    formula: M(mi('P'), mo('='), frac(E, row(mn(1), mo('+'), E))), steps: M(mi('a'), mo('+'), mi('β'), mo('·'), mi('x'), mo('='), mn(a), mo('+'), par(mn(b)), mo('·'), mn(x), mo('='), mn(L)) + M(mi('P'), mo('='), frac(sup(mi('e'), mn(L)), row(mn(1), mo('+'), sup(mi('e'), mn(L)))), mo('='), frac(mn(r2(e)), row(mn(1), mo('+'), mn(r2(e)))), mo('='), mn(res)),
+    solution: M(mi('P'), mo('='), mn(res)), checks: [chk('P', res, 0.0101, e / (1 + e))] };
+});
+
+const ranksOf = (all) => { const o = [...all].sort((a, b) => a - b); return all.map((v) => o.indexOf(v) + 1); };
+def('Robuste Tests', 'utest', 'Mann-Whitney U-Test', (R) => {
+  const n1 = R.int(5, 8); const n2 = R.int(5, 8); const all = R.sample(Array.from({ length: 30 }, (_, i) => i + 1), n1 + n2); const rk = ranksOf(all);
+  const T1 = S.sum(rk.slice(0, n1)); const U = n1 * n2 + (n1 * (n1 + 1)) / 2 - T1; const U2 = n1 * n2 - U;
+  return { prompt: P(`Zwei Gruppen (A und B) werden auf einer Schmerzskala verglichen, die Daten sind nicht normalverteilt. Berechnen Sie den Wert <strong>U</strong> für Gruppe A.`),
+    data: hTable([['Gruppe', ...Array(n1).fill('A'), ...Array(n2).fill('B')], ['Wert', ...all]]),
+    formula: M(mi('U'), mo('='), sub(mi('n'), mn(1)), mo('·'), sub(mi('n'), mn(2)), mo('+'), frac(row(sub(mi('n'), mn(1)), mo('·'), par(row(sub(mi('n'), mn(1)), mo('+'), mn(1)))), mn(2)), mo('−'), sub(mi('T'), mn(1))) + P('T<sub>1</sub> = Summe der Ränge von Gruppe A in der gemeinsamen Rangreihe.'),
+    steps: hTable([['Gruppe', ...Array(n1).fill('A'), ...Array(n2).fill('B')], ['Rang', ...rk]], 'Gemeinsame Rangreihe') + M(sub(mi('T'), mn(1)), mo('='), sumOf(rk.slice(0, n1)), mo('='), mn(T1))
+      + M(mi('U'), mo('='), mn(n1), mo('·'), mn(n2), mo('+'), frac(row(mn(n1), mo('·'), mn(n1 + 1)), mn(2)), mo('−'), mn(T1), mo('='), mn(U)),
+    solution: M(mi('U'), mo('='), mn(U)) + P(`(U′ = n<sub>1</sub> · n<sub>2</sub> − U = ${U2})`), checks: [chk('U', U, 0)] };
+});
+def('Robuste Tests', 'wilcoxon', 'Wilcoxon-Test', (R) => {
+  const n = R.int(6, 9); const d = R.sample(Array.from({ length: 12 }, (_, i) => i + 1), n).map((v) => (R.next() < 0.28 ? -v : v)); if (d.every((v) => v > 0)) d[0] = -d[0];
+  const pre = d.map(() => R.int(14, 25)); const post = pre.map((v, i) => v - d[i]); const rk = ranksOf(d.map(Math.abs)); const pos = S.sum(rk.filter((_, i) => d[i] > 0)); const neg = S.sum(rk.filter((_, i) => d[i] < 0)); const W = Math.min(pos, neg);
+  return { prompt: P(`Bei ${n} Personen wurde die Belastung vor und nach einer Therapie gemessen. Berechnen Sie den Testwert <strong>W</strong> des Wilcoxon-Tests.`),
+    data: hTable([ids(n), ['prä', ...pre], ['post', ...post]]), formula: P('Differenzen bilden, Beträge in eine Rangreihe bringen, Ränge positiver und negativer Differenzen getrennt summieren. <strong>W</strong> ist der kleinere Betrag der beiden Summen.'),
+    steps: hTable([ids(n), ['Differenz', ...d], ['Rang', ...rk]], 'Differenzen und Ränge') + P(`Summe positiver Ränge: ${pos}; Summe negativer Ränge: −${neg}`),
+    solution: M(mi('W'), mo('='), mn(W)), checks: [chk('W', W, 0)] };
+});
+def('Robuste Tests', 'kruskal', 'Kruskal-Wallis H-Test', (R) => {
+  const n = R.int(4, 5); const N = 3 * n; const all = R.sample(Array.from({ length: 30 }, (_, i) => i + 1), N); const rk = ranksOf(all); const T3 = [0, 1, 2].map((g) => S.sum(rk.slice(g * n, (g + 1) * n)));
+  const q = S.sum(T3.map((t) => (t * t) / n)); const h = (12 / (N * (N + 1))) * q - 3 * (N + 1); const hr = r2((12 / (N * (N + 1))) * r2(q) - 3 * (N + 1)); const crit = 5.991; const dec = decide('H', hr, crit, 'right'); const L = ['jung', 'mittel', 'alt'];
+  return { prompt: P(`Verglichen wird die Prüfungsangst in drei Altersgruppen (je n = ${n}). Berechnen Sie die Teststatistik <strong>H</strong> des Kruskal-Wallis-Tests.`),
+    data: hTable([['Alter', ...L.flatMap((l) => Array(n).fill(l))], ['Wert', ...all]]),
+    formula: M(mi('H'), mo('='), frac(mn(12), row(mi('N'), mo('·'), par(row(mi('N'), mo('+'), mn(1))))), mo('·'), mo('∑'), frac(subsup(mi('T'), mi('i'), mn(2)), sub(mi('n'), mi('i'))), mo('−'), mn(3), mo('·'), par(row(mi('N'), mo('+'), mn(1)))),
+    steps: hTable([['Alter', ...L.flatMap((l) => Array(n).fill(l))], ['Rang', ...rk]], 'Gemeinsame Rangreihe') + P(`Rangsummen: ${L.map((l, i) => `${l} ${T3[i]}`).join('; ')}`)
+      + M(mo('∑'), frac(subsup(mi('T'), mi('i'), mn(2)), sub(mi('n'), mi('i'))), mo('='), join(T3.map((t) => frac(sup(mn(t), mn(2)), mn(n)))), mo('='), mn(r2(q)))
+      + M(mi('H'), mo('='), frac(mn(12), row(mn(N), mo('·'), mn(N + 1))), mo('·'), mn(r2(q)), mo('−'), mn(3), mo('·'), mn(N + 1), mo('='), mn(hr)),
+    solution: M(mi('H'), mo('='), mn(hr)) + dec.html + P('(df = p − 1 = 2)'), checks: [chk('H', hr, 0.0151, h)], decision: dec.reject, tables: ['chi2'] };
+});
 
 export const TASKS = T;

@@ -93,4 +93,4 @@ Gespeichert wird je Versuch nur: `task_id`, `variant`, `round`, `correct`, `reve
 - Änderungen gegenüber den Altaufgaben: `docs/prototyp-aenderungen.md`.
 - Statistiktrainer: Formeln und Rundungsregeln 1:1 aus der Shiny-App übernommen – noch mit den Folien abgleichen.
 - Weitere Items für Verständnisfragen schreiben (Ziel 3–6 je Slot; derzeit 1–5).
-- QM II anlegen (Katalog, Kompetenzbereiche, z. B. ANOVA über mehrere Einheiten).
+- QM II: Prototyp mit Einheiten 1–4 steht, Einheiten 5–12 fehlen. R-Pools neu erzeugen: `Rscript tools/generate_pools_qm2.R`.

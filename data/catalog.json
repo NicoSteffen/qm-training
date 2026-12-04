@@ -185,9 +185,142 @@
     "QM2": {
       "title": "Quantitative Methoden II",
       "short": "QM II",
-      "available": false,
-      "units": [],
-      "competencies": []
+      "available": true,
+      "units": [
+        {
+          "n": 1,
+          "title": "Einfaktorielle Varianzanalyse (1)",
+          "file": "qm2/einheit01.json"
+        },
+        {
+          "n": 2,
+          "title": "Einfaktorielle Varianzanalyse (2)",
+          "file": "qm2/einheit02.json"
+        },
+        {
+          "n": 3,
+          "title": "Einfache lineare Regression (1)",
+          "file": "qm2/einheit03.json"
+        },
+        {
+          "n": 4,
+          "title": "Einfache lineare Regression (2)",
+          "file": "qm2/einheit04.json"
+        },
+        {
+          "n": 5,
+          "title": "Mehrfaktorielle ANOVA",
+          "file": null
+        },
+        {
+          "n": 6,
+          "title": "Multiple Regression",
+          "file": null
+        },
+        {
+          "n": 7,
+          "title": "Regressionsmodelle mit Interaktionen",
+          "file": null
+        },
+        {
+          "n": 8,
+          "title": "ANOVA mit Messwiederholung",
+          "file": null
+        },
+        {
+          "n": 9,
+          "title": "Mixed Designs",
+          "file": null
+        },
+        {
+          "n": 10,
+          "title": "Verfahren für Nominaldaten – χ²-Test",
+          "file": null
+        },
+        {
+          "n": 11,
+          "title": "Verfahren für Nominaldaten (2) – Logistische Regression",
+          "file": null
+        },
+        {
+          "n": 12,
+          "title": "Robuste Tests",
+          "file": null
+        }
+      ],
+      "competencies": [
+        {
+          "id": "anova",
+          "title": "Varianzanalyse (ANOVA)",
+          "units": [
+            1,
+            2,
+            5,
+            8,
+            9
+          ]
+        },
+        {
+          "id": "voraussetzungen",
+          "title": "Voraussetzungen prüfen",
+          "units": [
+            2,
+            4,
+            6,
+            8,
+            9
+          ]
+        },
+        {
+          "id": "effektstaerke",
+          "title": "Effektstärke & Teststärke",
+          "units": [
+            2,
+            4,
+            5,
+            8
+          ]
+        },
+        {
+          "id": "regression",
+          "title": "Lineare Regression",
+          "units": [
+            3,
+            4,
+            6
+          ]
+        },
+        {
+          "id": "interaktion",
+          "title": "Interaktion & Moderation",
+          "units": [
+            5,
+            7,
+            9
+          ]
+        },
+        {
+          "id": "chi2",
+          "title": "χ²-Tests",
+          "units": [
+            10
+          ]
+        },
+        {
+          "id": "logistisch",
+          "title": "Logistische Regression",
+          "units": [
+            11
+          ]
+        },
+        {
+          "id": "robust",
+          "title": "Robuste Tests",
+          "units": [
+            12
+          ]
+        }
+      ]
     }
   },
   "_comment": "competencies: modulweite Kompetenzbereiche. Ein Bereich kann in mehreren Einheiten vorkommen (units) und fasst dann alle zugehörigen Aufgaben zusammen (z. B. später ANOVA in QM II). Jede Aufgabe verweist über 'competency' auf genau einen Bereich."

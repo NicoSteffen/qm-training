@@ -1,0 +1,26 @@
+{
+  "module": "QM2",
+  "unit": 4,
+  "title": "Einfache lineare Regression (2)",
+  "tasks": [
+    {
+      "id": "qm2.e04.beta",
+      "type": "numeric",
+      "topic": "Standardisierte Regressionsgewichte",
+      "competency": "regression",
+      "calc": "lm_std",
+      "check": 0,
+      "contexts": [
+        "Aus der sozialen Unterstützung (X) soll die Depressivität (Y) vorhergesagt werden."
+      ]
+    },
+    {
+      "id": "qm2.e04.regression_apa",
+      "type": "single",
+      "topic": "Berichten nach APA",
+      "competency": "regression",
+      "generator": "regApa",
+      "pool": "qm2/pools/regression.json"
+    }
+  ]
+}

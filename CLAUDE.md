@@ -67,6 +67,9 @@ Ersetzt die bisherigen learnr/exams2learnr-Übungen (liegen unter `legacy/`).
   - Mittelwert als Balancepunkt (Linie verschieben, bis Σ(xᵢ − m) = 0; E2/E3)
   - α, β und Power (H₀-/H₁-Verteilung, kritischen Wert einstellen, Power ablesen; E7/E11)
 - Jede Antwortoption hat eine eigene Erklärung, die den Aussagetext wiederholt.
+- QM II: Schwerpunkt auf R-Outputs. Pools mit je ≥ 200 echten Outputs aus `tools/generate_pools_qm2.R`, Aussagen, Lücken und
+  APA-Berichte baut `assets/js/qm2-outputs.js` je Variante neu. Kennwerte dort mit Dezimalpunkt (wie Output und Folien).
+- Interaktive Entwürfe liegen in `entwuerfe/` (wird nicht veröffentlicht), bis Nico sie freigibt.
 - Bekannte Fehler der Altaufgaben: siehe `docs/fehlerliste.md`. Nicht ungeprüft übernehmen.
 
 ## Arbeitsweise

@@ -1,0 +1,118 @@
+{
+  "module": "QM2",
+  "unit": 1,
+  "title": "Einfaktorielle Varianzanalyse (1)",
+  "tasks": [
+    {
+      "id": "qm2.e01.anova_prinzip",
+      "type": "multiple",
+      "topic": "Prinzip der ANOVA",
+      "competency": "anova",
+      "items": [
+        {
+          "prompt": "<p>Drei Therapiegruppen sollen verglichen werden. Was spricht für eine ANOVA statt drei einzelner t-Tests?</p>",
+          "options": [
+            {
+              "text": "Die α-Fehlerkumulierung wird vermieden.",
+              "correct": true,
+              "explanation": "Bei drei Tests läge das Gesamtrisiko bei 1 − (1 − 0.05)³ = 0.14."
+            },
+            {
+              "text": "Die Teststärke ist höher, weil alle Gruppen gleichzeitig eingehen.",
+              "correct": true,
+              "explanation": "Bei einzelnen t-Tests geht immer nur ein Teil der Stichprobe ein."
+            },
+            {
+              "text": "Die ANOVA zeigt direkt, welche Gruppen sich unterscheiden.",
+              "correct": false,
+              "explanation": "Das zeigen erst Post-hoc-Tests."
+            },
+            {
+              "text": "Die ANOVA kann gerichtete Hypothesen prüfen.",
+              "correct": false,
+              "explanation": "Die Alternativhypothese der ANOVA ist immer ungerichtet."
+            }
+          ]
+        },
+        {
+          "prompt": "<p>Welche Aussagen zur Varianzzerlegung treffen zu?</p>",
+          "options": [
+            {
+              "text": "Die Varianz innerhalb schätzt die Residualvarianz.",
+              "correct": true,
+              "explanation": "Sie erfasst nur unsystematische Einflüsse."
+            },
+            {
+              "text": "Die Varianz zwischen enthält Effektvarianz und Residualvarianz.",
+              "correct": true,
+              "explanation": "Auch Gruppenmittelwerte sind mit unsystematischen Einflüssen behaftet."
+            },
+            {
+              "text": "Unterschiede zwischen den Gruppenmittelwerten erhöhen die Varianz innerhalb.",
+              "correct": false,
+              "explanation": "Jeder Wert wird nur mit dem eigenen Gruppenmittelwert verglichen."
+            },
+            {
+              "text": "Die Tagesstimmung der Personen zählt zu den systematischen Einflüssen.",
+              "correct": false,
+              "explanation": "Sie ist ein unsystematischer Einfluss, sofern sie nicht manipuliert wurde."
+            }
+          ]
+        },
+        {
+          "prompt": "<p>Welche Aussagen zum F-Wert treffen zu?</p>",
+          "options": [
+            {
+              "text": "Unter der Nullhypothese ist ein F-Wert nahe 1 zu erwarten.",
+              "correct": true,
+              "explanation": "Dann schätzen Zähler und Nenner beide nur die Residualvarianz."
+            },
+            {
+              "text": "F-Werte können nicht negativ sein.",
+              "correct": true,
+              "explanation": "Varianzen sind durch die Quadrierung nie negativ."
+            },
+            {
+              "text": "Je größer die Varianz innerhalb, desto größer der F-Wert.",
+              "correct": false,
+              "explanation": "Die Varianz innerhalb steht im Nenner. Wird sie größer, wird F kleiner."
+            },
+            {
+              "text": "F = 0 bedeutet, dass sich alle Gruppenmittelwerte stark unterscheiden.",
+              "correct": false,
+              "explanation": "F = 0 bedeutet, dass alle Gruppenmittelwerte gleich sind."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "qm2.e01.anova_rechnen",
+      "type": "numeric",
+      "topic": "ANOVA berechnen",
+      "competency": "anova",
+      "calc": "oneway_anova",
+      "check": 2,
+      "contexts": [
+        "Drei Therapiegruppen werden hinsichtlich ihrer Symptomverbesserung verglichen.",
+        "Drei Lernstrategien werden hinsichtlich der Gedächtnisleistung verglichen."
+      ]
+    },
+    {
+      "id": "qm2.e01.anova_output",
+      "type": "output",
+      "topic": "ANOVA-Output",
+      "competency": "anova",
+      "generator": "aovOutput",
+      "pool": "qm2/pools/anova.json"
+    },
+    {
+      "id": "qm2.e01.anova_luecke",
+      "type": "numeric",
+      "topic": "ANOVA-Output",
+      "competency": "anova",
+      "generator": "aovGap",
+      "pool": "qm2/pools/anova.json"
+    }
+  ]
+}

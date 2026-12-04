@@ -1,0 +1,118 @@
+{
+  "module": "QM2",
+  "unit": 3,
+  "title": "Einfache lineare Regression (1)",
+  "tasks": [
+    {
+      "id": "qm2.e03.regression_grundlagen",
+      "type": "multiple",
+      "topic": "Grundlagen der Regression",
+      "competency": "regression",
+      "items": [
+        {
+          "prompt": "<p>Welche Aussagen zur einfachen linearen Regression treffen zu?</p>",
+          "options": [
+            {
+              "text": "Das Residuum ist die Differenz aus beobachtetem und vorhergesagtem Wert.",
+              "correct": true,
+              "explanation": "ε<sub>i</sub> = y<sub>i</sub> − ŷ<sub>i</sub>."
+            },
+            {
+              "text": "Die Regressionsgerade minimiert die Summe der quadrierten Residuen.",
+              "correct": true,
+              "explanation": "Das ist die Methode der kleinsten Quadrate."
+            },
+            {
+              "text": "Die Regression beweist, dass X die Ursache von Y ist.",
+              "correct": false,
+              "explanation": "Die Wirkrichtung wird aus der Theorie hergeleitet."
+            },
+            {
+              "text": "Der Y-Achsenabschnitt gibt an, um wie viel Y pro Einheit X zunimmt.",
+              "correct": false,
+              "explanation": "Das ist die Steigung b. Der Y-Achsenabschnitt a ist der Wert bei X = 0."
+            }
+          ]
+        },
+        {
+          "prompt": "<p>Ein Modell zur Vorhersage von Klausurpunkten aus der Lernzeit hat R² = .36. Welche Aussagen treffen zu?</p>",
+          "options": [
+            {
+              "text": "36 % der Varianz der Klausurpunkte werden durch die Lernzeit aufgeklärt.",
+              "correct": true,
+              "explanation": "R² ist der Anteil erklärter an der gesamten Streuung."
+            },
+            {
+              "text": "Der Betrag der Korrelation zwischen Lernzeit und Klausurpunkten ist .60.",
+              "correct": true,
+              "explanation": "Bei nur einem Prädiktor gilt R² = r², also |r| = √.36 = .60."
+            },
+            {
+              "text": "36 % der Personen wurden richtig vorhergesagt.",
+              "correct": false,
+              "explanation": "R² beschreibt Varianz, keine Personenanteile."
+            },
+            {
+              "text": "Bei R² = 1 lägen alle Punkte auf der Geraden.",
+              "correct": true,
+              "explanation": "Dann gäbe es keine Residuen."
+            }
+          ]
+        },
+        {
+          "prompt": "<p>Die Regressionsgleichung lautet ŷ = 12 + 0.5 · x (x = Therapiesitzungen, y = Symptomverbesserung). Welche Aussagen treffen zu?</p>",
+          "options": [
+            {
+              "text": "Ohne Therapiesitzung wird eine Verbesserung von 12 Punkten vorhergesagt.",
+              "correct": true,
+              "explanation": "a ist der vorhergesagte Wert bei x = 0."
+            },
+            {
+              "text": "Pro zusätzlicher Sitzung steigt die vorhergesagte Verbesserung um 0.5 Punkte.",
+              "correct": true,
+              "explanation": "Das ist die Steigung b."
+            },
+            {
+              "text": "Bei 10 Sitzungen werden 17 Punkte vorhergesagt.",
+              "correct": true,
+              "explanation": "12 + 0.5 · 10 = 17."
+            },
+            {
+              "text": "Jede Person mit 10 Sitzungen verbessert sich um genau 17 Punkte.",
+              "correct": false,
+              "explanation": "Beobachtete Werte weichen um das Residuum ab."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "qm2.e03.regression_rechnen",
+      "type": "numeric",
+      "topic": "Regressionsgerade",
+      "competency": "regression",
+      "calc": "lm",
+      "check": 1,
+      "contexts": [
+        "Aus dem Stresserleben (X) soll die Schlafqualität (Y) vorhergesagt werden.",
+        "Aus der Lerndauer (X) soll die Prüfungsleistung (Y) vorhergesagt werden."
+      ]
+    },
+    {
+      "id": "qm2.e03.regression_output",
+      "type": "output",
+      "topic": "Regressions-Output",
+      "competency": "regression",
+      "generator": "regOutput",
+      "pool": "qm2/pools/regression.json"
+    },
+    {
+      "id": "qm2.e03.regression_vorhersage",
+      "type": "numeric",
+      "topic": "Vorhersage",
+      "competency": "regression",
+      "generator": "regPredict",
+      "pool": "qm2/pools/regression.json"
+    }
+  ]
+}

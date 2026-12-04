@@ -236,7 +236,7 @@ pre.r-output {
   padding: .8rem 1rem;
   overflow-x: auto;
   font-family: var(--font-code);
-  font-size: .86rem;
+  font-size: .75rem;
   line-height: 1.45;
 }
 

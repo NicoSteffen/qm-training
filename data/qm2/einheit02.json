@@ -1,0 +1,48 @@
+{
+  "module": "QM2",
+  "unit": 2,
+  "title": "Einfaktorielle Varianzanalyse (2)",
+  "tasks": [
+    {
+      "id": "qm2.e02.omega_output",
+      "type": "numeric",
+      "topic": "Effektstärke ω²",
+      "competency": "effektstaerke",
+      "generator": "aovOmega",
+      "pool": "qm2/pools/anova.json"
+    },
+    {
+      "id": "qm2.e02.eta2",
+      "type": "numeric",
+      "topic": "Effektstärke η²",
+      "competency": "effektstaerke",
+      "calc": "eta2",
+      "check": 0,
+      "contexts": []
+    },
+    {
+      "id": "qm2.e02.tukey_output",
+      "type": "output",
+      "topic": "Post-hoc-Tests",
+      "competency": "anova",
+      "generator": "tukeyOutput",
+      "pool": "qm2/pools/tukey.json"
+    },
+    {
+      "id": "qm2.e02.voraussetzungen_output",
+      "type": "output",
+      "topic": "Voraussetzungen",
+      "competency": "voraussetzungen",
+      "generator": "aovAssumptions",
+      "pool": "qm2/pools/voraussetzungen.json"
+    },
+    {
+      "id": "qm2.e02.anova_apa",
+      "type": "single",
+      "topic": "Berichten nach APA",
+      "competency": "anova",
+      "generator": "aovApa",
+      "pool": "qm2/pools/anova.json"
+    }
+  ]
+}

@@ -3,7 +3,8 @@
 // interactive (freigegebene Module: corr, hist, boxplot – siehe interactive.js).
 
 import { makeRng } from './rng.js';
-import { generators } from './generators.js';
+import { generators as baseGenerators } from './generators.js';
+import { qm2Generators } from './qm2-outputs.js';
 import { loadPool } from './catalog.js';
 import { renderNvModule } from './nv.js';
 import { renderInteractive } from './interactive.js';
@@ -37,6 +38,8 @@ function calcSpec(task, rng) {
 // „Neue Aufgabe zu diesem Thema“ – eine neue Variante aus demselben Themenpool,
 // damit die angezeigte Lösung nicht einfach übernommen werden kann.
 export const REVEAL_AFTER = 3;
+
+const generators = { ...baseGenerators, ...qm2Generators };
 
 const TYPE_LABEL = {
   single: 'Single Choice',
@@ -106,11 +109,10 @@ export async function renderTask(root, task, ctx) {
   }
   if (task.type === 'numeric' && task.calc) {
     spec = { ...spec, ...calcSpec(task, rng) };
-  } else if (task.type === 'numeric' || ((task.type === 'single' || task.type === 'multiple') && task.generator)) {
-    spec = { ...spec, ...generators[task.generator](rng) };
-  } else if (task.type === 'output') {
-    const pool = await loadPool(task.pool);
-    spec = { ...spec, ...generators[task.generator](rng, pool, ctx.poolIndex(pool.variants.length)) };
+  } else if (task.generator) {
+    // Generator, ggf. mit R-Pool (echte Outputs)
+    const pool = task.pool ? await loadPool(task.pool) : null;
+    spec = { ...spec, ...generators[task.generator](rng, pool, pool ? ctx.poolIndex(pool.variants.length) : 0) };
   }
 
   const prompt = el('div', { class: 'prompt' }, spec.prompt);

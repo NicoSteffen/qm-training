@@ -102,3 +102,15 @@ G (erwartete Häufigkeiten), H (Mittelwert als Balancepunkt), I (α, β und Powe
 - Freigegeben zusätzlich: G „Erwartete Häufigkeiten eintragen“ → `qm1.e10.erwartete_haeufigkeiten` (Modul `expected`, Einheit 10).
 - Abgelehnt und gelöscht: C, D, F, H, I (Liste in `CLAUDE.md`, damit sie nicht erneut vorgeschlagen werden).
 - Vorschauseite `labor.html` entfernt.
+
+## QM II – Prototyp (04.12.2026)
+
+Einheiten 1–4 mit 15 Aufgaben, davon 9 zu R-Outputs (Pools: `anova`, `tukey`, `voraussetzungen`, `regression`, je 200 Varianten).
+Entwürfe interaktiver Aufgaben: `entwuerfe/index.html` (A Wert im Output finden, B APA-Bericht zusammensetzen, C F-Wert einstellen,
+D Regressionsgerade anpassen, E Interaktionsdiagramm bauen).
+
+**Auffälligkeiten in den QM-II-Folien (bitte prüfen, nicht in Aufgaben übernommen):**
+- Einheit 2, Stichprobenumfangsplanung: `pwr.anova.test` liefert n = 106.5 **pro Gruppe**; die Folie nennt N = 106 insgesamt (richtig: 3 · 107 = 321).
+- Einheit 4, Signifikanztest der Steigung: H₁ ist ungerichtet, verwendet wird aber der einseitige kritische Wert 1.734 (zweiseitig, df = 18: 2.101).
+- Einheit 7, Berichte: Zwei verschiedene Beispiele nennen denselben Wert F = 796.8, R² = .92 (vermutlich kopiert).
+- Einheit 8/9, Sphärizität: definiert als gleiche Varianzen der Faktorstufen; fachlich sind es die Varianzen der **Differenzen** zwischen den Stufen.

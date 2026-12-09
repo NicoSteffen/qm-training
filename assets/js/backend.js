@@ -70,6 +70,8 @@ const MOCK_SEED_CODES = [
   { code: 'demo1', module: 'QM1' },
   { code: 'demo2', module: 'QM1' },
   { code: 'demo3', module: 'QM1' },
+  { code: 'demo4', module: 'QM2' },
+  { code: 'demo5', module: 'QM2' },
 ];
 
 class MockServer {
@@ -142,8 +144,20 @@ class MockServer {
         db.attempts.filter((a) => a.code === code && a.correct && ids.has(a.task_id)).map((a) => a.task_id),
       );
       const progress = ids.size ? Math.round((solved.size / ids.size) * 100) : 0;
-      return { code, progress };
+      return { code, module, progress };
     });
+  }
+
+  /** POST /admin/delete (geschützt): Codes samt Versuchen löschen */
+  async adminDelete(token, codes) {
+    await delay(150);
+    if (!token) throw new Error('Nicht autorisiert');
+    const db = this.db(); const set = new Set(codes);
+    const before = db.codes.length;
+    db.codes = db.codes.filter((c) => !set.has(c.code));
+    db.attempts = db.attempts.filter((a) => !set.has(a.code));
+    this.save(db);
+    return { deleted: before - db.codes.length };
   }
 
   async resetAll() { try { localStorage.removeItem(MOCK_KEY); } catch { /* egal */ } }
@@ -178,6 +192,7 @@ class WorkerBackend {
     }
     return this.call('/admin/progress', { method: 'POST', token, body: { tasks } });
   }
+  adminDelete(token, codes) { return this.call('/admin/delete', { method: 'POST', token, body: { codes } }); }
 }
 
 const local = new LocalBackend();

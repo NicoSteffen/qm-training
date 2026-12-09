@@ -16,57 +16,135 @@
     <hr class="rule" style="margin-top:0">
 
     <p class="notice mock small" id="mock-note">Prototyp: Der geschützte Endpunkt ist noch simuliert und akzeptiert jedes nicht leere Zugangstoken.
-      Im Live-Betrieb prüft der Cloudflare Worker das Token und liefert <strong>ausschließlich</strong> Code und Fortschritt in %.</p>
+      Im Live-Betrieb prüft der Cloudflare Worker das Token und liefert <strong>ausschließlich</strong> Code, Modul und Fortschritt in %.</p>
 
     <form class="login-form" id="admin-form" autocomplete="off" style="max-width:520px">
       <input type="password" id="token" placeholder="Zugangstoken" aria-label="Zugangstoken" required>
-      <button type="submit">Fortschritt laden</button>
+      <button type="submit">Anmelden</button>
     </form>
     <p id="admin-msg" class="error-text" role="alert"></p>
 
+    <section id="choose" hidden>
+      <h2>Welches Modul möchten Sie sehen?</h2>
+      <div class="module-choice" id="module-buttons"></div>
+    </section>
+
     <section id="result" hidden>
-      <h2>Fortschritt nach Code</h2>
+      <div class="admin-head">
+        <h2 id="mod-title"></h2>
+        <button type="button" class="secondary" id="switch">Modul wechseln</button>
+      </div>
       <p class="muted small">Angezeigt werden nur Code und Fortschritt (Anteil richtig gelöster Aufgaben). Einzelantworten, Fehler und Analysen sind nicht abrufbar.</p>
-      <table class="admin-table">
-        <thead><tr><th scope="col">Code</th><th scope="col" class="num">Fortschritt</th></tr></thead>
-        <tbody id="rows"></tbody>
-      </table>
-      <div class="actions"><button type="button" class="secondary" id="csv">Als CSV exportieren</button></div>
+      <div id="blocks"></div>
+      <div class="actions admin-actions">
+        <button type="button" class="danger" id="delete" disabled>Ausgewählte Codes löschen</button>
+        <button type="button" class="secondary" id="csv">Als CSV exportieren</button>
+        <button type="button" class="secondary" id="reload">Aktualisieren</button>
+      </div>
+      <p id="del-msg" class="small" role="status"></p>
     </section>
   </main>
 
   <script type="module">
     import { server, isMock } from '../assets/js/backend.js';
-    document.getElementById('mock-note').hidden = !isMock;
+    const $ = (id) => document.getElementById(id);
+    $('mock-note').hidden = !isMock;
 
-    let data = [];
-    document.getElementById('admin-form').addEventListener('submit', async (e) => {
+    // Das Token bleibt nur im Arbeitsspeicher dieser Seite (nicht gespeichert, weg nach dem Neuladen).
+    let token = ''; let data = []; let mod = null; let modules = {};
+    const sortBy = { open: 'progress', done: 'az' };
+    const selected = new Set();
+
+    const BLOCKS = [
+      { key: 'open', title: 'In Bearbeitung', filter: (r) => r.progress < 100,
+        sorts: [['progress', 'Fortschritt (höchster zuerst)'], ['progress-asc', 'Fortschritt (niedrigster zuerst)'], ['az', 'Code (A–Z)']] },
+      { key: 'done', title: 'Abgeschlossen (100 %)', filter: (r) => r.progress >= 100,
+        sorts: [['az', 'Code (A–Z)'], ['za', 'Code (Z–A)']] },
+    ];
+    const SORT = {
+      az: (a, b) => a.code.localeCompare(b.code),
+      za: (a, b) => b.code.localeCompare(a.code),
+      progress: (a, b) => b.progress - a.progress || a.code.localeCompare(b.code),
+      'progress-asc': (a, b) => a.progress - b.progress || a.code.localeCompare(b.code),
+    };
+    const el = (tag, props = {}, ...kids) => { const e = Object.assign(document.createElement(tag), props); e.append(...kids); return e; };
+
+    async function load() {
+      data = await server.adminProgress(token);
+      const cat = await (await fetch('../data/catalog.json', { cache: 'no-cache' })).json();
+      modules = Object.fromEntries(Object.entries(cat.modules).map(([id, m]) => [id, m.title]));
+      for (const c of [...selected]) if (!data.some((r) => r.code === c)) selected.delete(c);
+    }
+
+    $('admin-form').addEventListener('submit', async (e) => {
       e.preventDefault();
-      const msg = document.getElementById('admin-msg');
-      msg.textContent = '';
-      try {
-        data = await server.adminProgress(document.getElementById('token').value.trim());
-      } catch {
-        msg.textContent = 'Zugriff verweigert.';
-        return;
-      }
-      const tbody = document.getElementById('rows');
-      tbody.innerHTML = '';
-      for (const row of data) {
-        const tr = document.createElement('tr');
-        const c = document.createElement('td'); c.textContent = row.code;
-        const p = document.createElement('td'); p.className = 'num'; p.textContent = `${row.progress} %`;
-        tr.append(c, p);
-        tbody.appendChild(tr);
-      }
-      document.getElementById('result').hidden = false;
+      $('admin-msg').textContent = '';
+      token = $('token').value.trim();
+      try { await load(); } catch { token = ''; $('admin-msg').textContent = 'Zugriff verweigert.'; return; }
+      $('admin-form').hidden = true;
+      showChoice();
     });
 
-    document.getElementById('csv').addEventListener('click', () => {
-      const csv = 'code;fortschritt_prozent\n' + data.map((r) => `${r.code};${r.progress}`).join('\n');
-      const url = URL.createObjectURL(new Blob(['﻿' + csv], { type: 'text/csv;charset=utf-8' }));
-      const a = Object.assign(document.createElement('a'), { href: url, download: 'qm-training-fortschritt.csv' });
-      a.click();
+    function showChoice() {
+      $('result').hidden = true; selected.clear(); $('del-msg').textContent = '';
+      const box = $('module-buttons'); box.innerHTML = '';
+      for (const [id, title] of Object.entries(modules)) {
+        const n = data.filter((r) => r.module === id).length;
+        box.append(el('button', { type: 'button', textContent: `${title} (${n} Codes)`, onclick: () => { mod = id; render(); } }));
+      }
+      $('choose').hidden = false;
+    }
+    $('switch').addEventListener('click', showChoice);
+
+    function render() {
+      $('choose').hidden = true; $('result').hidden = false;
+      $('mod-title').textContent = modules[mod] || mod;
+      const rows = data.filter((r) => r.module === mod);
+      const blocks = $('blocks'); blocks.innerHTML = '';
+      for (const b of BLOCKS) {
+        const list = rows.filter(b.filter).sort(SORT[sortBy[b.key]]);
+        const sel = el('select', { 'aria-label': `Sortierung ${b.title}`, onchange: (e) => { sortBy[b.key] = e.target.value; render(); } },
+          ...b.sorts.map(([v, t]) => el('option', { value: v, textContent: t, selected: v === sortBy[b.key] })));
+        const all = el('input', { type: 'checkbox', title: 'Alle in diesem Block auswählen', disabled: !list.length,
+          checked: list.length > 0 && list.every((r) => selected.has(r.code)),
+          onchange: (e) => { list.forEach((r) => (e.target.checked ? selected.add(r.code) : selected.delete(r.code))); render(); } });
+        all.setAttribute('aria-label', `Alle Codes im Block ${b.title} auswählen`);
+        const tbody = el('tbody');
+        for (const r of list) {
+          const cb = el('input', { type: 'checkbox', checked: selected.has(r.code), onchange: (e) => { if (e.target.checked) selected.add(r.code); else selected.delete(r.code); render(); } });
+          cb.setAttribute('aria-label', `Code ${r.code} auswählen`);
+          tbody.append(el('tr', {}, el('td', { className: 'sel' }, cb), el('td', { textContent: r.code }), el('td', { className: 'num', textContent: `${r.progress} %` })));
+        }
+        if (!list.length) tbody.append(el('tr', {}, el('td', { colSpan: 3, className: 'muted', textContent: 'Keine Codes in diesem Block.' })));
+        blocks.append(el('section', { className: 'admin-block' },
+          el('div', { className: 'admin-head' }, el('h3', { textContent: `${b.title} · ${list.length}` }), el('label', { className: 'small' }, 'Sortieren: ', sel)),
+          el('table', { className: 'admin-table' },
+            el('thead', {}, el('tr', {}, el('th', { scope: 'col', className: 'sel' }, all), el('th', { scope: 'col', textContent: 'Code' }), el('th', { scope: 'col', className: 'num', textContent: 'Fortschritt' }))),
+            tbody)));
+      }
+      $('delete').disabled = !selected.size;
+      $('delete').textContent = selected.size ? `${selected.size} ausgewählte Code(s) löschen` : 'Ausgewählte Codes löschen';
+    }
+
+    $('delete').addEventListener('click', async () => {
+      const codes = [...selected];
+      const preview = codes.slice(0, 10).join(', ') + (codes.length > 10 ? ` … (+${codes.length - 10})` : '');
+      if (!confirm(`${codes.length} Code(s) endgültig löschen?\n\n${preview}\n\nDer Fortschritt dieser Codes wird ebenfalls gelöscht. Das lässt sich nicht rückgängig machen; die Codes funktionieren danach nicht mehr.`)) return;
+      const msg = $('del-msg'); msg.className = 'small';
+      try {
+        const res = await server.adminDelete(token, codes);
+        selected.clear(); await load(); render();
+        msg.textContent = `${res.deleted} Code(s) gelöscht.`;
+      } catch { msg.className = 'small error-text'; msg.textContent = 'Löschen fehlgeschlagen. Bitte erneut anmelden und noch einmal versuchen.'; }
+    });
+
+    $('reload').addEventListener('click', async () => { try { await load(); render(); $('del-msg').textContent = ''; } catch { $('del-msg').textContent = 'Aktualisieren fehlgeschlagen.'; } });
+
+    $('csv').addEventListener('click', () => {
+      const rows = data.filter((r) => r.module === mod).sort(SORT.az);
+      const csv = 'code;modul;fortschritt_prozent\n' + rows.map((r) => `${r.code};${r.module};${r.progress}`).join('\n');
+      const url = URL.createObjectURL(new Blob(['\ufeff' + csv], { type: 'text/csv;charset=utf-8' }));
+      el('a', { href: url, download: `qm-training-fortschritt-${mod}.csv` }).click();
       URL.revokeObjectURL(url);
     });
   </script>

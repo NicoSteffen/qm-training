@@ -438,3 +438,14 @@ pre.r-output {
 
 /* Markierte Werte nach dem Lösen lesbar halten */
 .r-output .num:disabled { opacity: 1; }
+
+/* Dozentenseite */
+.admin-head { display: flex; align-items: center; justify-content: space-between; gap: .8rem; flex-wrap: wrap; max-width: 640px; }
+.admin-head h3 { margin: 0; }
+.admin-block { margin: 1.4rem 0; }
+.admin-block .admin-table { margin-top: .5rem; }
+.admin-table .sel { width: 2.2rem; }
+.admin-table input[type="checkbox"] { width: 1.05rem; height: 1.05rem; accent-color: var(--primary); }
+button.danger { background: var(--bad); border-color: var(--bad); color: #fff; }
+button.danger:hover:not(:disabled) { background: #8f1e18; }
+button.danger:disabled { opacity: .45; }

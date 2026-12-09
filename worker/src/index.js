@@ -6,9 +6,11 @@
 //   POST /api/attempts         Header Authorization: Bearer <code>, Body { task_id, variant, round, correct, revealed }
 //                                                                -> gespeicherter Versuch (attempt_no serverseitig)
 //   POST /api/admin/progress   Header Authorization: Bearer <ADMIN_TOKEN>, Body { tasks: { QM1: [task_id…], QM2: […] } }
-//                                                                -> [ { code, progress } ]
+//                                                                -> [ { code, module, progress } ]
+//   POST /api/admin/delete     Header Authorization: Bearer <ADMIN_TOKEN>, Body { codes: [code…] }
+//                                                                -> { deleted }  (Code + alle zugehörigen Versuche)
 //
-// Die Dozenten-Antwort enthält bewusst NUR Code und Fortschritt in Prozent – keine Einzelantworten,
+// Die Dozenten-Antwort enthält bewusst NUR Code, Modul und Fortschritt in Prozent – keine Einzelantworten,
 // keine Fehler, keine Zeitstempel. Das wird hier im Backend erzwungen, nicht nur in der Oberfläche.
 // Datensparsam: keine IP-Speicherung, keine Logs (siehe wrangler.toml).
 
@@ -113,8 +115,25 @@ export default {
       }
 
       /* ---------------- Dozentenseite ---------------- */
+      const isAdmin = () => !!env.ADMIN_TOKEN && safeEqual(bearer(request), env.ADMIN_TOKEN);
+
+      if (pathname === '/api/admin/delete' && request.method === 'POST') {
+        if (!isAdmin()) return json({ error: 'Nicht autorisiert' }, 401, h);
+        const b = await readJson(request);
+        const list = Array.isArray(b?.codes) ? [...new Set(b.codes.map(normCode))].filter((c) => CODE_RE.test(c)) : [];
+        if (!list.length || list.length > 1000) return json({ error: 'Ungültige Daten' }, 400, h);
+        // Erst die Versuche, dann die Codes – unabhängig davon, ob Fremdschlüssel aktiv sind
+        const stmts = list.flatMap((c) => [
+          env.DB.prepare('DELETE FROM attempts WHERE code = ?').bind(c),
+          env.DB.prepare('DELETE FROM codes WHERE code = ?').bind(c),
+        ]);
+        const res = await env.DB.batch(stmts);
+        const deleted = res.filter((_, i) => i % 2 === 1).reduce((a, r) => a + (r.meta?.changes || 0), 0);
+        return json({ deleted }, 200, h);
+      }
+
       if (pathname === '/api/admin/progress' && request.method === 'POST') {
-        if (!env.ADMIN_TOKEN || !safeEqual(bearer(request), env.ADMIN_TOKEN)) return json({ error: 'Nicht autorisiert' }, 401, h);
+        if (!isAdmin()) return json({ error: 'Nicht autorisiert' }, 401, h);
         const b = await readJson(request);
         const tasks = b?.tasks || {};
         const sets = {};
@@ -131,12 +150,12 @@ export default {
           if (!byCode.has(r.code)) byCode.set(r.code, []);
           byCode.get(r.code).push(r.task_id);
         }
-        // Ausschließlich Code + Fortschritt in Prozent
+        // Ausschließlich Code, Modul und Fortschritt in Prozent
         const out = codes.map(({ code, module }) => {
           const ids = sets[module];
-          if (!ids || !ids.size) return { code, progress: 0 };
+          if (!ids || !ids.size) return { code, module, progress: 0 };
           const n = (byCode.get(code) || []).filter((t) => ids.has(t)).length;
-          return { code, progress: Math.round((n / ids.size) * 100) };
+          return { code, module, progress: Math.round((n / ids.size) * 100) };
         });
         return json(out, 200, h);
       }

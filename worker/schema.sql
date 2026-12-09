@@ -23,3 +23,11 @@ CREATE TABLE IF NOT EXISTS attempts (
 -- Einziger Index: macht Laden der eigenen Versuche und Zählen pro Aufgabe billig.
 -- Jeder weitere Index kostet bei jedem Speichern eine zusätzlich geschriebene Zeile.
 CREATE INDEX IF NOT EXISTS idx_attempts_code_task ON attempts (code, task_id);
+
+-- Semester, die auf der Dozentenseite ausgeblendet sind. Die Codes bleiben gültig (Studierende können weiter üben),
+-- sie erscheinen nur nicht mehr in der Übersicht. Wieder einblenden = Zeile löschen.
+CREATE TABLE IF NOT EXISTS hidden_semesters (
+  module   TEXT NOT NULL CHECK (module IN ('QM1', 'QM2')),
+  semester TEXT NOT NULL,
+  PRIMARY KEY (module, semester)
+);

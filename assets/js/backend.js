@@ -67,11 +67,11 @@ const MOCK_KEY = 'qmt_mock_db';
 // Nur Platzhalter-Codes für den Prototyp. Echte Codes liegen später
 // ausschließlich in D1 und niemals im Repository.
 const MOCK_SEED_CODES = [
-  { code: 'demo1', module: 'QM1' },
-  { code: 'demo2', module: 'QM1' },
-  { code: 'demo3', module: 'QM1' },
-  { code: 'demo4', module: 'QM2' },
-  { code: 'demo5', module: 'QM2' },
+  { code: 'demo1', module: 'QM1', semester: 'WS2026' },
+  { code: 'demo2', module: 'QM1', semester: 'WS2026' },
+  { code: 'demo3', module: 'QM1', semester: 'WS2025' },
+  { code: 'demo4', module: 'QM2', semester: 'SS2027' },
+  { code: 'demo5', module: 'QM2', semester: 'SS2027' },
 ];
 
 class MockServer {
@@ -127,7 +127,7 @@ class MockServer {
 
   /**
    * GET /admin/progress (geschützt)
-   * Liefert ausschließlich { code, progress } – keine Einzelantworten, keine Fehler,
+   * Liefert ausschließlich { rows: [{ code, module, semester, progress }], hidden } – keine Einzelantworten, keine Fehler,
    * keine Zeitstempel. Diese Beschränkung gehört später in den Worker, nicht in die UI.
    */
   async adminProgress(token) {
@@ -138,14 +138,31 @@ class MockServer {
     for (const m of new Set(db.codes.map((c) => c.module))) {
       try { totals[m] = (await loadAllTasks(m)).map((t) => t.id); } catch { totals[m] = []; }
     }
-    return db.codes.map(({ code, module }) => {
+    const hiddenList = db.hidden || [];
+    const isHidden = (m, sem) => hiddenList.some((h) => h.module === m && h.semester === sem);
+    // Ältere lokale Testdaten haben noch kein Semester
+    const codes = db.codes.map((c) => ({ ...c, semester: c.semester || MOCK_SEED_CODES.find((d) => d.code === c.code)?.semester || 'WS2026' }));
+    const hidden = hiddenList.map((h) => ({ ...h, count: codes.filter((c) => c.module === h.module && c.semester === h.semester).length }));
+    const rows = codes.filter((c) => !isHidden(c.module, c.semester)).map(({ code, module, semester }) => {
       const ids = new Set(totals[module] || []);
       const solved = new Set(
         db.attempts.filter((a) => a.code === code && a.correct && ids.has(a.task_id)).map((a) => a.task_id),
       );
       const progress = ids.size ? Math.round((solved.size / ids.size) * 100) : 0;
-      return { code, module, progress };
+      return { code, module, semester, progress };
     });
+    return { rows, hidden };
+  }
+
+  /** POST /admin/semester (geschützt): Semester in der Übersicht aus-/einblenden, Codes bleiben gültig */
+  async adminSemester(token, module, semester, hide) {
+    await delay(100);
+    if (!token) throw new Error('Nicht autorisiert');
+    const db = this.db();
+    db.hidden = (db.hidden || []).filter((h) => !(h.module === module && h.semester === semester));
+    if (hide) db.hidden.push({ module, semester });
+    this.save(db);
+    return { ok: true };
   }
 
   /** POST /admin/delete (geschützt): Codes samt Versuchen löschen */
@@ -193,6 +210,9 @@ class WorkerBackend {
     return this.call('/admin/progress', { method: 'POST', token, body: { tasks } });
   }
   adminDelete(token, codes) { return this.call('/admin/delete', { method: 'POST', token, body: { codes } }); }
+  adminSemester(token, module, semester, hidden) {
+    return this.call('/admin/semester', { method: 'POST', token, body: { module, semester, hidden } });
+  }
 }
 
 const local = new LocalBackend();

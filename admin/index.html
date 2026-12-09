@@ -16,7 +16,7 @@
     <hr class="rule" style="margin-top:0">
 
     <p class="notice mock small" id="mock-note">Prototyp: Der geschützte Endpunkt ist noch simuliert und akzeptiert jedes nicht leere Zugangstoken.
-      Im Live-Betrieb prüft der Cloudflare Worker das Token und liefert <strong>ausschließlich</strong> Code, Modul und Fortschritt in %.</p>
+      Im Live-Betrieb prüft der Cloudflare Worker das Token und liefert <strong>ausschließlich</strong> Code, Modul, Semester und Fortschritt in %.</p>
 
     <form class="login-form" id="admin-form" autocomplete="off" style="max-width:520px">
       <input type="password" id="token" placeholder="Zugangstoken" aria-label="Zugangstoken" required>
@@ -34,7 +34,13 @@
         <h2 id="mod-title"></h2>
         <button type="button" class="secondary" id="switch">Modul wechseln</button>
       </div>
-      <p class="muted small">Angezeigt werden nur Code und Fortschritt (Anteil richtig gelöster Aufgaben). Einzelantworten, Fehler und Analysen sind nicht abrufbar.</p>
+      <p class="muted small">Angezeigt werden nur Code, Semester und Fortschritt (Anteil richtig gelöster Aufgaben). Einzelantworten, Fehler und Analysen sind nicht abrufbar.</p>
+      <div class="admin-filter">
+        <label for="semester">Semester:</label>
+        <select id="semester"></select>
+        <button type="button" class="secondary" id="hide-sem" hidden></button>
+      </div>
+      <div class="admin-stats" id="stats"></div>
       <div id="blocks"></div>
       <div class="actions admin-actions">
         <button type="button" class="danger" id="delete" disabled>Ausgewählte Codes löschen</button>
@@ -42,6 +48,11 @@
         <button type="button" class="secondary" id="reload">Aktualisieren</button>
       </div>
       <p id="del-msg" class="small" role="status"></p>
+      <section id="hidden-box" class="admin-block" hidden>
+        <h3>Ausgeblendete Semester</h3>
+        <p class="muted small">Diese Codes funktionieren weiter; Studierende können weiter üben. Sie erscheinen nur nicht in der Übersicht.</p>
+        <ul class="hidden-list" id="hidden-list"></ul>
+      </section>
     </section>
   </main>
 
@@ -51,7 +62,7 @@
     $('mock-note').hidden = !isMock;
 
     // Das Token bleibt nur im Arbeitsspeicher dieser Seite (nicht gespeichert, weg nach dem Neuladen).
-    let token = ''; let data = []; let mod = null; let modules = {};
+    let token = ''; let data = []; let hidden = []; let mod = null; let modules = {}; let sem = '';
     const sortBy = { open: 'progress', done: 'az' };
     const selected = new Set();
 
@@ -67,10 +78,13 @@
       progress: (a, b) => b.progress - a.progress || a.code.localeCompare(b.code),
       'progress-asc': (a, b) => a.progress - b.progress || a.code.localeCompare(b.code),
     };
+    // Semester neueste zuerst: WS2026 > SS2026 > WS2025 …; unbekannte Bezeichnungen alphabetisch am Ende
+    const semKey = (x) => { const m = /^(WS|SS)(\d{4})$/.exec(x); return m ? Number(m[2]) * 2 + (m[1] === 'WS' ? 1 : 0) : -1; };
+    const semSort = (a, b) => semKey(b) - semKey(a) || a.localeCompare(b);
     const el = (tag, props = {}, ...kids) => { const e = Object.assign(document.createElement(tag), props); e.append(...kids); return e; };
 
     async function load() {
-      data = await server.adminProgress(token);
+      ({ rows: data, hidden } = await server.adminProgress(token));
       const cat = await (await fetch('../data/catalog.json', { cache: 'no-cache' })).json();
       modules = Object.fromEntries(Object.entries(cat.modules).map(([id, m]) => [id, m.title]));
       for (const c of [...selected]) if (!data.some((r) => r.code === c)) selected.delete(c);
@@ -86,11 +100,11 @@
     });
 
     function showChoice() {
-      $('result').hidden = true; selected.clear(); $('del-msg').textContent = '';
+      $('result').hidden = true; selected.clear(); $('del-msg').textContent = ''; sem = '';
       const box = $('module-buttons'); box.innerHTML = '';
       for (const [id, title] of Object.entries(modules)) {
         const n = data.filter((r) => r.module === id).length;
-        box.append(el('button', { type: 'button', textContent: `${title} (${n} Codes)`, onclick: () => { mod = id; render(); } }));
+        box.append(el('button', { type: 'button', textContent: `${title} (${n} Codes)`, onclick: () => { mod = id; sem = ''; render(); } }));
       }
       $('choose').hidden = false;
     }
@@ -99,7 +113,17 @@
     function render() {
       $('choose').hidden = true; $('result').hidden = false;
       $('mod-title').textContent = modules[mod] || mod;
-      const rows = data.filter((r) => r.module === mod);
+      const modRows = data.filter((r) => r.module === mod);
+      const sems = [...new Set(modRows.map((r) => r.semester))].sort(semSort);
+      if (sem && !sems.includes(sem)) sem = '';
+      $('semester').replaceChildren(
+        el('option', { value: '', textContent: `Alle Semester (${modRows.length})` }),
+        ...sems.map((x) => el('option', { value: x, selected: x === sem, textContent: `${x} (${modRows.filter((r) => r.semester === x).length})` })));
+      $('hide-sem').hidden = !sem;
+      $('hide-sem').textContent = `${sem} aus der Übersicht ausblenden`;
+      const rows = currentRows();
+      renderStats(rows);
+      renderHidden();
       const blocks = $('blocks'); blocks.innerHTML = '';
       for (const b of BLOCKS) {
         const list = rows.filter(b.filter).sort(SORT[sortBy[b.key]]);
@@ -113,18 +137,63 @@
         for (const r of list) {
           const cb = el('input', { type: 'checkbox', checked: selected.has(r.code), onchange: (e) => { if (e.target.checked) selected.add(r.code); else selected.delete(r.code); render(); } });
           cb.setAttribute('aria-label', `Code ${r.code} auswählen`);
-          tbody.append(el('tr', {}, el('td', { className: 'sel' }, cb), el('td', { textContent: r.code }), el('td', { className: 'num', textContent: `${r.progress} %` })));
+          tbody.append(el('tr', {}, el('td', { className: 'sel' }, cb), el('td', { textContent: r.code }),
+            el('td', { className: 'muted', textContent: r.semester }), el('td', { className: 'num', textContent: `${r.progress} %` })));
         }
-        if (!list.length) tbody.append(el('tr', {}, el('td', { colSpan: 3, className: 'muted', textContent: 'Keine Codes in diesem Block.' })));
+        if (!list.length) tbody.append(el('tr', {}, el('td', { colSpan: 4, className: 'muted', textContent: 'Keine Codes in diesem Block.' })));
         blocks.append(el('section', { className: 'admin-block' },
           el('div', { className: 'admin-head' }, el('h3', { textContent: `${b.title} · ${list.length}` }), el('label', { className: 'small' }, 'Sortieren: ', sel)),
           el('table', { className: 'admin-table' },
-            el('thead', {}, el('tr', {}, el('th', { scope: 'col', className: 'sel' }, all), el('th', { scope: 'col', textContent: 'Code' }), el('th', { scope: 'col', className: 'num', textContent: 'Fortschritt' }))),
+            el('thead', {}, el('tr', {}, el('th', { scope: 'col', className: 'sel' }, all), el('th', { scope: 'col', textContent: 'Code' }), el('th', { scope: 'col', textContent: 'Semester' }), el('th', { scope: 'col', className: 'num', textContent: 'Fortschritt' }))),
             tbody)));
       }
       $('delete').disabled = !selected.size;
       $('delete').textContent = selected.size ? `${selected.size} ausgewählte Code(s) löschen` : 'Ausgewählte Codes löschen';
     }
+
+    const currentRows = () => data.filter((r) => r.module === mod && (!sem || r.semester === sem));
+
+    // Kennzahlen nur aus den Prozentwerten, die die Seite ohnehin hat
+    function renderStats(rows) {
+      const n = rows.length;
+      const used = rows.filter((r) => r.progress > 0).length;
+      const done = rows.filter((r) => r.progress >= 100).length;
+      const avg = n ? Math.round(rows.reduce((a, r) => a + r.progress, 0) / n) : 0;
+      const pct = (k) => (n ? ` (${Math.round((k / n) * 100)} %)` : '');
+      const stat = (label, value) => el('div', { className: 'stat admin-stat' },
+        el('div', { className: 'stat-label', textContent: label }), el('div', { className: 'stat-value', textContent: value }));
+      $('stats').replaceChildren(
+        stat('Codes', String(n)),
+        stat('Mit Fortschritt (> 0 %)', `${used}${pct(used)}`),
+        stat('Abgeschlossen (100 %)', `${done}${pct(done)}`),
+        stat('Ø Fortschritt', `${avg} %`));
+    }
+
+    function renderHidden() {
+      const list = hidden.filter((h) => h.module === mod).sort((a, b) => semSort(a.semester, b.semester));
+      $('hidden-box').hidden = !list.length;
+      $('hidden-list').replaceChildren(...list.map((h) => el('li', {},
+        `${h.semester} (${h.count} Codes) `,
+        el('button', { type: 'button', className: 'secondary', textContent: 'Wieder einblenden', onclick: () => setHidden(h.semester, false) }))));
+    }
+
+    async function setHidden(semester, hide) {
+      const msg = $('del-msg'); msg.className = 'small';
+      try {
+        await server.adminSemester(token, mod, semester, hide);
+        selected.clear(); if (hide) sem = '';
+        await load(); render();
+        msg.textContent = hide ? `${semester} ausgeblendet. Die Codes bleiben gültig.` : `${semester} wird wieder angezeigt.`;
+      } catch { msg.className = 'small error-text'; msg.textContent = 'Das hat nicht geklappt. Bitte erneut anmelden und noch einmal versuchen.'; }
+    }
+
+    $('semester').addEventListener('change', (e) => { sem = e.target.value; selected.clear(); render(); });
+    $('hide-sem').addEventListener('click', () => {
+      const n = currentRows().length;
+      if (!confirm(`${sem} (${n} Codes) aus der Übersicht ausblenden?\n\nDie Codes bleiben gültig: Studierende können weiter üben, ihr Fortschritt bleibt gespeichert. `
+        + 'Das Semester erscheint nur nicht mehr in dieser Übersicht und lässt sich unten jederzeit wieder einblenden.')) return;
+      setHidden(sem, true);
+    });
 
     $('delete').addEventListener('click', async () => {
       const codes = [...selected];
@@ -141,10 +210,10 @@
     $('reload').addEventListener('click', async () => { try { await load(); render(); $('del-msg').textContent = ''; } catch { $('del-msg').textContent = 'Aktualisieren fehlgeschlagen.'; } });
 
     $('csv').addEventListener('click', () => {
-      const rows = data.filter((r) => r.module === mod).sort(SORT.az);
-      const csv = 'code;modul;fortschritt_prozent\n' + rows.map((r) => `${r.code};${r.module};${r.progress}`).join('\n');
+      const rows = currentRows().sort((a, b) => semSort(a.semester, b.semester) || SORT.az(a, b));
+      const csv = 'code;modul;semester;fortschritt_prozent\n' + rows.map((r) => `${r.code};${r.module};${r.semester};${r.progress}`).join('\n');
       const url = URL.createObjectURL(new Blob(['\ufeff' + csv], { type: 'text/csv;charset=utf-8' }));
-      el('a', { href: url, download: `qm-training-fortschritt-${mod}.csv` }).click();
+      el('a', { href: url, download: `qm-training-fortschritt-${mod}-${sem || 'alle-semester'}.csv` }).click();
       URL.revokeObjectURL(url);
     });
   </script>

@@ -53,6 +53,9 @@ Konto, auch wenn jemand gerade mit einem anderen Konto angemeldet ist. Aktuell: 
 npx wrangler d1 execute qm-training --remote --file=schema.sql
 ```
 
+Die Datei legt nur fehlende Tabellen an (`IF NOT EXISTS`). Kommt später eine Tabelle hinzu (z. B. `hidden_semesters`, 09.12.2026),
+genügt es, den Befehl erneut auszuführen; bestehende Codes und Versuche bleiben unverändert.
+
 Erwartet: „… commands executed successfully“.
 
 ## Schritt 6 – App und API veröffentlichen

@@ -6,16 +6,21 @@
 //   POST /api/attempts         Header Authorization: Bearer <code>, Body { task_id, variant, round, correct, revealed }
 //                                                                -> gespeicherter Versuch (attempt_no serverseitig)
 //   POST /api/admin/progress   Header Authorization: Bearer <ADMIN_TOKEN>, Body { tasks: { QM1: [task_id…], QM2: […] } }
-//                                                                -> [ { code, module, progress } ]
+//                                                                -> { rows: [ { code, module, semester, progress } ],
+//                                                                     hidden: [ { module, semester, count } ] }
+//   POST /api/admin/semester   Header Authorization: Bearer <ADMIN_TOKEN>, Body { module, semester, hidden }
+//                                                                -> { ok }  (Semester nur in der Übersicht aus-/einblenden;
+//                                                                   die Codes bleiben gültig, nichts wird gelöscht)
 //   POST /api/admin/delete     Header Authorization: Bearer <ADMIN_TOKEN>, Body { codes: [code…] }
 //                                                                -> { deleted }  (Code + alle zugehörigen Versuche)
 //
-// Die Dozenten-Antwort enthält bewusst NUR Code, Modul und Fortschritt in Prozent – keine Einzelantworten,
+// Die Dozenten-Antwort enthält bewusst NUR Code, Modul, Semester (Angabe zum Code) und Fortschritt in Prozent – keine Einzelantworten,
 // keine Fehler, keine Zeitstempel. Das wird hier im Backend erzwungen, nicht nur in der Oberfläche.
 // Datensparsam: keine IP-Speicherung, keine Logs (siehe wrangler.toml).
 
 const CODE_RE = /^[a-z0-9-]{4,32}$/;
 const TASK_RE = /^[a-z0-9_.]{1,100}$/;
+const SEM_RE = /^[A-Za-z0-9_-]{1,20}$/;
 // Missbrauchsschutz pro Aufgabe statt pro Code: Ein Zählen aller Versuche eines Codes würde bei jedem
 // Speichern Hunderte Zeilen lesen (D1 berechnet gelesene Zeilen). So wird nur die eine Aufgabe gezählt.
 const MAX_ATTEMPTS_PER_TASK = 500;
@@ -135,6 +140,20 @@ export default {
         return json({ deleted }, 200, h);
       }
 
+      if (pathname === '/api/admin/semester' && request.method === 'POST') {
+        if (!isAdmin()) return json({ error: 'Nicht autorisiert' }, 401, h);
+        const b = await readJson(request);
+        if (!b || !['QM1', 'QM2'].includes(b.module) || !SEM_RE.test(String(b.semester || ''))) {
+          return json({ error: 'Ungültige Daten' }, 400, h);
+        }
+        // Nur die Sichtbarkeit in der Übersicht – Codes und Versuche bleiben unverändert, die Codes funktionieren weiter.
+        const stmt = b.hidden
+          ? 'INSERT OR IGNORE INTO hidden_semesters (module, semester) VALUES (?, ?)'
+          : 'DELETE FROM hidden_semesters WHERE module = ? AND semester = ?';
+        await env.DB.prepare(stmt).bind(b.module, b.semester).run();
+        return json({ ok: true }, 200, h);
+      }
+
       if (pathname === '/api/admin/progress' && request.method === 'POST') {
         if (!isAdmin()) return json({ error: 'Nicht autorisiert' }, 401, h);
         const b = await readJson(request);
@@ -144,7 +163,14 @@ export default {
           if (!['QM1', 'QM2'].includes(mod) || !Array.isArray(ids)) continue;
           sets[mod] = new Set(ids.filter((id) => TASK_RE.test(String(id))));
         }
-        const { results: codes } = await env.DB.prepare('SELECT code, module FROM codes ORDER BY code').all();
+        const [{ results: codes }, { results: hidden }] = await env.DB.batch([
+          env.DB.prepare(`SELECT code, module, semester FROM codes
+            WHERE NOT EXISTS (SELECT 1 FROM hidden_semesters hs WHERE hs.module = codes.module AND hs.semester = codes.semester)
+            ORDER BY code`),
+          env.DB.prepare(`SELECT hs.module, hs.semester, COUNT(c.code) AS count FROM hidden_semesters hs
+            LEFT JOIN codes c ON c.module = hs.module AND c.semester = hs.semester
+            GROUP BY hs.module, hs.semester ORDER BY hs.semester`),
+        ]);
         const { results: solved } = await env.DB.prepare(
           'SELECT DISTINCT code, task_id FROM attempts WHERE correct = 1',
         ).all();
@@ -153,14 +179,14 @@ export default {
           if (!byCode.has(r.code)) byCode.set(r.code, []);
           byCode.get(r.code).push(r.task_id);
         }
-        // Ausschließlich Code, Modul und Fortschritt in Prozent
-        const out = codes.map(({ code, module }) => {
+        // Ausschließlich Code, Modul, Semester und Fortschritt in Prozent
+        const rows = codes.map(({ code, module, semester }) => {
           const ids = sets[module];
-          if (!ids || !ids.size) return { code, module, progress: 0 };
+          if (!ids || !ids.size) return { code, module, semester, progress: 0 };
           const n = (byCode.get(code) || []).filter((t) => ids.has(t)).length;
-          return { code, module, progress: Math.round((n / ids.size) * 100) };
+          return { code, module, semester, progress: Math.round((n / ids.size) * 100) };
         });
-        return json(out, 200, h);
+        return json({ rows, hidden }, 200, h);
       }
 
       if (pathname.startsWith('/api/')) return json({ error: 'Nicht gefunden' }, 404, h);

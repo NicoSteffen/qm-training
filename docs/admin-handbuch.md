@@ -240,8 +240,15 @@ Adresse: `…/admin/`. Ablauf: Token eingeben → **QM I oder QM II wählen** �
 - Zwei Blöcke je Modul: **In Bearbeitung** und **Abgeschlossen (100 %)**. Codes rutschen automatisch in den zweiten Block.
 - **Sortieren** je Block: In Bearbeitung nach Fortschritt (auf- oder absteigend) oder alphabetisch; Abgeschlossen alphabetisch (A–Z/Z–A).
 - **Löschen** von Codes: siehe [5.1](#51-einzelne-codes-über-die-dozentenseite).
-- **CSV-Export** des gewählten Moduls; **Aktualisieren** lädt den aktuellen Stand; **Modul wechseln** ohne neue Anmeldung.
-- Sichtbar sind bewusst **nur Code, Modul und Fortschritt in %**. Einzelantworten, Fehler oder Zeiten liefert der Server nicht aus (Datenschutz).
+- **Semester-Filter:** „Alle Semester“ oder ein einzelnes Semester (neuestes zuerst). Kennzahlen, Tabelle und CSV-Export folgen dem Filter.
+- **Kennzahlen** oben: Anzahl Codes, davon mit Fortschritt (> 0 %), abgeschlossen (100 %) und Ø Fortschritt.
+  Sie werden nur aus den Prozentwerten berechnet, nicht aus Einzelantworten.
+- **CSV-Export** (Spalten `code;modul;semester;fortschritt_prozent`) des gewählten Moduls und Semesters, z. B. zum internen Abgleich mit der Zuordnungsliste;
+  **Aktualisieren** lädt den aktuellen Stand; **Modul wechseln** ohne neue Anmeldung.
+- **Semester ausblenden:** Semester wählen → **„… aus der Übersicht ausblenden“** → bestätigen. Die Codes bleiben **gültig**, Studierende
+  können weiter üben und ihr Fortschritt bleibt gespeichert; das Semester erscheint nur nicht mehr in der Übersicht. Unten unter
+  **„Ausgeblendete Semester“** lässt es sich jederzeit **wieder einblenden**. Ausblenden ist kein Löschen (dafür [Abschnitt 5](#5-codes-löschen)).
+- Sichtbar sind bewusst **nur Code, Modul, Semester und Fortschritt in %**. Einzelantworten, Fehler oder Zeiten liefert der Server nicht aus (Datenschutz).
 - Fortschritt = Anteil der Aufgaben des Moduls, die mindestens einmal richtig gelöst wurden.
   Kommen Aufgaben hinzu, sinkt der Prozentwert aller Codes entsprechend.
 - Das Token wird nicht gespeichert. Nach dem Neuladen der Seite muss es neu eingegeben werden.
@@ -438,8 +445,9 @@ Nach einem frischen `git clone` fehlen deshalb `Materials/` und `legacy/`. Bei B
 - [ ] Bei Bedarf Fortschritt auf der Dozentenseite ansehen / CSV exportieren
 
 **Nach Semesterende** (sobald Fortschritt nicht mehr benötigt wird)
-- [ ] Ggf. CSV exportieren und intern ablegen
-- [ ] Codes des Semesters löschen ([Abschnitt 5](#5-codes-löschen)) und interne Zuordnungsliste löschen
+- [ ] Ggf. CSV des Semesters exportieren und intern ablegen
+- [ ] Semester auf der Dozentenseite **ausblenden** (Codes bleiben gültig, Studierende können weiter üben)
+- [ ] Spätestens zur festgelegten Frist: Codes des Semesters löschen ([Abschnitt 5](#5-codes-löschen)) und interne Zuordnungsliste löschen
 - [ ] Bei Personalwechsel: Token ändern ([Abschnitt 3](#3-das-admin-token)), Zugänge bei GitHub/Cloudflare entziehen
 
 ## 11. Datenschutz – feste Regeln

@@ -23,7 +23,7 @@ Ersetzt die bisherigen learnr/exams2learnr-Übungen (liegen unter `legacy/`).
 - Keine Geheimnisse ins Repo: Dozenten-Token nur als Cloudflare-Secret `ADMIN_TOKEN`, Codes nur in D1.
   `worker/codes-*.csv|sql`, `worker/.dev.vars`, `Materials/`, `legacy/` nie committen (stehen in `.gitignore`).
 - Keine echten Codes, Tokens oder Code-Listen lesen, ausgeben oder in Dateien schreiben.
-- Dozentenseite (`admin/`): geschützter Endpunkt liefert ausschließlich Code, Modul + Fortschritt in %.
+- Dozentenseite (`admin/`): geschützter Endpunkt liefert ausschließlich Code, Modul, Semester + Fortschritt in %.
   Keine Fehler, keine Einzelantworten, keine Analysen – das erzwingt das Backend, nicht nur die UI. Diese Grenze nicht aufweichen.
 - Datensparsam: keine Namen, keine IP-Speicherung, keine Logs, EU-Standort für D1, Löschbarkeit pro Semester.
 - Entschlüsselungsdatei (Code ↔ Person) existiert nur intern beim Lehrstuhl, niemals im Projekt.
@@ -48,11 +48,13 @@ Ersetzt die bisherigen learnr/exams2learnr-Übungen (liegen unter `legacy/`).
 - Backend: Cloudflare Worker (`worker/src/index.js`) + Cloudflare D1 (`worker/schema.sql`, Speicherort EU).
   - Tabelle `codes`: gültige Codes + Modul (QM1/QM2) + Semester. Codes nur in D1, nie im Repo.
   - Tabelle `attempts`: code, task_id, variant, round, correct, revealed, attempt_no, timestamp.
-  - Admin-Endpunkte `/api/admin/progress` und `/api/admin/delete` (löscht Code + Versuche), Bearer-Token.
+  - Tabelle `hidden_semesters`: auf der Dozentenseite ausgeblendete Semester (Codes bleiben gültig, nichts wird gelöscht).
+  - Admin-Endpunkte `/api/admin/progress`, `/api/admin/delete` (löscht Code + Versuche) und `/api/admin/semester` (aus-/einblenden), Bearer-Token.
 - `assets/js/config.js`: auf `localhost` (außer Port 8787) läuft ein **simuliertes** Backend im localStorage (`backend.js`, MockServer).
 - Code `test`: kein Schreiben ins Backend, Fortschritt nur im localStorage.
-- Dozentenseite: ein Token für beide Module; nach der Anmeldung Wahl QM I/QM II, Blöcke „In Bearbeitung“/„Abgeschlossen (100 %)“,
-  Sortierung, Löschen einzelner Codes.
+- Dozentenseite: ein Token für beide Module; nach der Anmeldung Wahl QM I/QM II, Semester-Filter, Kennzahlen (nur aus den %-Werten),
+  Blöcke „In Bearbeitung“/„Abgeschlossen (100 %)“, Sortierung, CSV-Export je Semester, Löschen einzelner Codes,
+  Semester ausblenden/wieder einblenden (Entscheidung 09.12.2026: ausgeblendete Codes bleiben für Studierende gültig).
 
 ## Festgelegte Entscheidungen
 - Ein Code pro Modul (QM1 und QM2 getrennt). Format `xxxx-xxxx` (`worker/scripts/generate-codes.mjs`).

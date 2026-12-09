@@ -9,7 +9,7 @@ CREATE TABLE IF NOT EXISTS codes (
 );
 
 CREATE TABLE IF NOT EXISTS attempts (
-  id         INTEGER PRIMARY KEY AUTOINCREMENT,
+  id         INTEGER PRIMARY KEY,                      -- ohne AUTOINCREMENT: spart einen Schreibvorgang je Versuch
   code       TEXT    NOT NULL REFERENCES codes(code) ON DELETE CASCADE,
   task_id    TEXT    NOT NULL,
   variant    INTEGER NOT NULL,
@@ -20,4 +20,6 @@ CREATE TABLE IF NOT EXISTS attempts (
   timestamp  TEXT    NOT NULL DEFAULT (strftime('%Y-%m-%dT%H:%M:00Z', 'now'))  -- minutengenau, reicht
 );
 
+-- Einziger Index: macht Laden der eigenen Versuche und Zählen pro Aufgabe billig.
+-- Jeder weitere Index kostet bei jedem Speichern eine zusätzlich geschriebene Zeile.
 CREATE INDEX IF NOT EXISTS idx_attempts_code_task ON attempts (code, task_id);

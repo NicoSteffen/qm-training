@@ -16,7 +16,9 @@
 
 const CODE_RE = /^[a-z0-9-]{4,32}$/;
 const TASK_RE = /^[a-z0-9_.]{1,100}$/;
-const MAX_ATTEMPTS_PER_CODE = 50000;
+// Missbrauchsschutz pro Aufgabe statt pro Code: Ein Zählen aller Versuche eines Codes würde bei jedem
+// Speichern Hunderte Zeilen lesen (D1 berechnet gelesene Zeilen). So wird nur die eine Aufgabe gezählt.
+const MAX_ATTEMPTS_PER_TASK = 500;
 
 function cors(request, env) {
   const origin = request.headers.get('Origin') || '';
@@ -100,16 +102,17 @@ export default {
             || !Number.isInteger(round) || round < 0 || round > 10000) {
             return json({ error: 'Ungültige Daten' }, 400, h);
           }
-          const count = await env.DB.prepare('SELECT COUNT(*) AS n FROM attempts WHERE code = ?').bind(row.code).first();
-          if (count.n >= MAX_ATTEMPTS_PER_CODE) return json({ error: 'Limit erreicht' }, 429, h);
           const revealed = b.revealed ? 1 : 0;
           const correct = b.correct && !revealed ? 1 : 0;
-          // attempt_no wird serverseitig bestimmt, nicht dem Client geglaubt
+          // attempt_no wird serverseitig bestimmt, nicht dem Client geglaubt. Eine Abfrage: zählt nur die Versuche
+          // dieser Aufgabe (Index code+task_id), speichert und liefert die Zeile zurück – oder nichts, wenn das Limit erreicht ist.
           const saved = await env.DB.prepare(
             `INSERT INTO attempts (code, task_id, variant, round, correct, revealed, attempt_no)
-             SELECT ?1, ?2, ?3, ?4, ?5, ?6, (SELECT COUNT(*) + 1 FROM attempts WHERE code = ?1 AND task_id = ?2)
+             SELECT ?1, ?2, ?3, ?4, ?5, ?6, n + 1
+             FROM (SELECT COUNT(*) AS n FROM attempts WHERE code = ?1 AND task_id = ?2) WHERE n < ?7
              RETURNING task_id, variant, round, correct, revealed, attempt_no, timestamp`,
-          ).bind(row.code, b.task_id, variant, round, correct, revealed).first();
+          ).bind(row.code, b.task_id, variant, round, correct, revealed, MAX_ATTEMPTS_PER_TASK).first();
+          if (!saved) return json({ error: 'Limit erreicht' }, 429, h);
           return json(toClient(saved), 201, h);
         }
       }

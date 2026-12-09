@@ -146,7 +146,7 @@ function explanationList(options, mode) {
       el('span', { class: 'stmt' }),
       el('div', {}, ''),
     );
-    li.querySelector('.stmt').textContent = o.text;
+    li.querySelector('.stmt').innerHTML = o.text; // wie Prompt und Erklärung: HTML aus den eigenen Aufgabendateien (z. B. <sub>)
     li.lastChild.innerHTML = o.explanation;
     ul.appendChild(li);
   }
@@ -196,7 +196,7 @@ function renderChoice(wrap, spec, mode, rng, ctx) {
     const label = el('label', { for: id });
     const input = el('input', { type: mode === 'single' ? 'radio' : 'checkbox', name, id, value: String(i) });
     const span = el('span');
-    span.textContent = o.text;
+    span.innerHTML = o.text;
     label.append(input, span);
     li.appendChild(label);
     list.appendChild(li);

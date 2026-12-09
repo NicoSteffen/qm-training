@@ -42,6 +42,9 @@ Ersetzt die bisherigen learnr/exams2learnr-Übungen (liegen unter `legacy/`).
 - Veröffentlichung: Cloudflare Worker mit Static Assets (`worker/`) liefert App **und** API unter einer Adresse aus
   (Entscheidung 27.11.2026 statt GitHub Pages). Veröffentlicht wird nur, was `worker/scripts/build.mjs` kopiert
   (`index.html`, `app.html`, `trainer.html`, `admin/`, `assets/`, `data/`). Einrichtung: `docs/backend-einrichtung.md`.
+- Live: <https://qm-training.cfhmethoden.workers.dev> (Cloudflare-Konto des Lehrstuhls, `account_id` fest in `worker/wrangler.toml`).
+- Kostenlos-Tarif (Limits pro Tag: 100.000 geschriebene / 5 Mio. gelesene D1-Zeilen). Abfragen sparsam halten: keine Abfrage,
+  die bei jeder Antwort alle Versuche eines Codes liest; keinen weiteren Index auf `attempts` ohne Not (kostet je Antwort eine Schreibzeile).
 - Backend: Cloudflare Worker (`worker/src/index.js`) + Cloudflare D1 (`worker/schema.sql`, Speicherort EU).
   - Tabelle `codes`: gültige Codes + Modul (QM1/QM2) + Semester. Codes nur in D1, nie im Repo.
   - Tabelle `attempts`: code, task_id, variant, round, correct, revealed, attempt_no, timestamp.

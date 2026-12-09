@@ -3,7 +3,9 @@
 #   npx wrangler secret put ADMIN_TOKEN
 # gesetzt und liegt nur bei Cloudflare.
 
-name = "qm-training"   # Adresse: https://qm-training.<ihr-subdomain>.workers.dev
+name = "qm-training"   # Adresse: https://qm-training.cfhmethoden.workers.dev
+# Lehrstuhl-Konto (keine geheime Angabe). Fest eingetragen, damit nie versehentlich in ein anderes Konto veröffentlicht wird.
+account_id = "0317755996a2a67513b155d6bc63ec1e"
 main = "src/index.js"
 compatibility_date = "2025-09-01"
 
@@ -33,4 +35,4 @@ ALLOWED_ORIGINS = "http://localhost:8000"
 binding = "DB"
 database_name = "qm-training"
 # Wird beim Einrichten durch die ID ersetzt, die `npx wrangler d1 create` ausgibt (Schritt 4 der Anleitung).
-database_id = "089ee091-6faf-4a76-a672-14a8247b9f8c"
+database_id = "f7ff5c67-a6c8-49dd-b835-401d81056e2e"

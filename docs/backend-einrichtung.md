@@ -44,6 +44,8 @@ npx wrangler d1 create qm-training --jurisdiction eu
 
 Die Ausgabe enthält eine Zeile `database_id = "…"`. Diese ID in `worker/wrangler.toml` bei
 `database_id = "HIER-DIE-DATABASE-ID-EINTRAGEN"` einsetzen (die ID ist kein Geheimnis und darf ins Repository).
+Ebenso `account_id` auf die Konto-ID setzen, die `npx wrangler whoami` anzeigt. Dann landet jedes Deployment sicher im richtigen
+Konto, auch wenn jemand gerade mit einem anderen Konto angemeldet ist. Aktuell: Lehrstuhl-Konto, Adresse <https://qm-training.cfhmethoden.workers.dev>.
 
 ## Schritt 5 – Tabellen anlegen
 

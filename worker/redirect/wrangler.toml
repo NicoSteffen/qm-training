@@ -1,0 +1,9 @@
+# Weiterleitung der alten Adresse (qm-training.nico-3f0.workers.dev, privates Konto) auf die neue Adresse.
+# Nur für den Umzug Dezember 2026. Veröffentlichen, während wrangler am ALTEN Konto angemeldet ist:
+#   cd worker/redirect && npx wrangler deploy
+name = "qm-training"
+main = "index.js"
+compatibility_date = "2025-09-01"
+
+[observability]
+enabled = false

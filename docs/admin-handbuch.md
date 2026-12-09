@@ -3,8 +3,8 @@
 Für alle am Lehrstuhl, die das QM-Training betreuen: neues Gerät einrichten, Codes verwalten, Aufgaben ändern, veröffentlichen.
 Einmalige Grundeinrichtung (Cloudflare-Konto, Datenbank anlegen, Token festlegen): [`backend-einrichtung.md`](backend-einrichtung.md).
 
-> **Die Webseite:** <https://qm-training.nico-3f0.workers.dev>
-> **Die Dozentenseite:** <https://qm-training.nico-3f0.workers.dev/admin/>
+> **Die Webseite:** <https://qm-training.cfhmethoden.workers.dev>
+> **Die Dozentenseite:** <https://qm-training.cfhmethoden.workers.dev/admin/>
 > **Das Repository:** <https://github.com/NicoSteffen/qm-training>
 
 Alle Befehle stehen in grauen Kästen und werden im **Terminal** ausgeführt (Mac: Programme → Dienstprogramme → Terminal).
@@ -47,10 +47,10 @@ Nur nötig, wenn Sie Codes verwalten, Aufgaben ändern oder veröffentlichen wol
 | Zugang | Wofür | Wer vergibt ihn |
 |---|---|---|
 | GitHub-Konto mit Zugriff auf `NicoSteffen/qm-training` | Quelltext holen und Änderungen speichern | Repository-Inhaber (GitHub → Settings → Collaborators) |
-| Mitglied im Cloudflare-Konto des Lehrstuhls | Codes verwalten, veröffentlichen | Kontoinhaber (Cloudflare-Dashboard → Manage Account → Members) |
+| Zugang zum Cloudflare-Konto des Lehrstuhls | Codes verwalten, veröffentlichen | Login im Passwortmanager des Lehrstuhls (Eintrag „Cloudflare QM-Training“) |
 | Admin-Token | Dozentenseite | Passwortmanager des Lehrstuhls (siehe [Abschnitt 3](#3-das-admin-token)) |
 
-Jede Person nutzt **ihr eigenes** Cloudflare-Login. Zugangsdaten werden nicht weitergegeben.
+Zugangsdaten nur über den Passwortmanager weitergeben, nie per E-Mail, Chat oder an einen KI-Assistenten.
 
 ### 2.2 Programme installieren (einmal pro Gerät)
 
@@ -103,13 +103,14 @@ npm install
 npx wrangler login
 ```
 
-Es öffnet sich ein Browserfenster: mit dem **eigenen** Cloudflare-Konto anmelden → **Allow**. Kontrolle:
+Es öffnet sich ein Browserfenster: mit dem **Cloudflare-Konto des Lehrstuhls** anmelden → **Allow**. Kontrolle:
 
 ```bash
 npx wrangler whoami
 ```
 
-Das Konto des Lehrstuhls muss in der Liste stehen. Gehören Sie zu mehreren Konten, fragt `wrangler` bei Befehlen nach, welches gemeint ist.
+Das Konto des Lehrstuhls muss in der Liste stehen. Die Konto-ID ist in `worker/wrangler.toml` fest eingetragen (`account_id`);
+ist ein anderes Konto angemeldet, bricht `wrangler` mit einem Fehler ab, statt versehentlich dorthin zu veröffentlichen.
 
 ### 2.5 Kurztest
 
@@ -137,6 +138,12 @@ die Dozentenseite akzeptiert jedes Token. Es werden keine echten Daten gelesen o
 > **Neues Cloudflare-Konto?** Wenn das Projekt einmal zu einem anderen Konto umzieht, gilt die komplette
 > Grundeinrichtung in [`backend-einrichtung.md`](backend-einrichtung.md) (Datenbank, `database_id` in `worker/wrangler.toml`, Token, Codes).
 > Die Adresse der Webseite ändert sich dann; dieses Handbuch und die Links für Studierende anpassen.
+
+> **Kosten:** Das Projekt läuft im kostenlosen Cloudflare-Tarif. Der wird nie automatisch berechnet; wird ein Tageslimit
+> erreicht, schlägt das Speichern bis 01:00 Uhr (00:00 UTC) fehl. Seitenaufrufe sind unbegrenzt; je Antwort fallen 1 Anfrage und
+> 2 geschriebene Zeilen an (Limit 100.000 Zeilen/Tag ≈ 50.000 Antworten/Tag). Verbrauch: Cloudflare-Dashboard → Storage & Databases → D1.
+> Bei Engpässen hebt der Tarif „Workers Paid“ (5 $/Monat) die Limits auf. Kein weiterer Index auf `attempts` ohne Not:
+> jeder Index kostet bei jeder Antwort eine zusätzlich geschriebene Zeile.
 
 ## 3. Das Admin-Token
 

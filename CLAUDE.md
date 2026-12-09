@@ -8,6 +8,7 @@ Ersetzt die bisherigen learnr/exams2learnr-Übungen (liegen unter `legacy/`).
 ## Weitere Dokumente (vor jeder Arbeit lesen)
 - `docs/konzept.md`: Gesamtkonzept, Panel, Dozentenseite, interaktive Module, Vorgehen.
 - `docs/fehlerliste.md`: Fehler, Prüfliste, Dubletten und Lücken der Altaufgaben.
+- `docs/admin-handbuch.md`: Handbuch für Mitarbeitende (Gerät einrichten, Codes, Workflow). Bei Änderungen an Abläufen mitpflegen.
 - `materials/`: Vorlesungsfolien QM I/II (Markdown für Inhalte, einzelne PDFs als Design-Referenz).
 
 ## Sprache und Stil
@@ -27,8 +28,10 @@ Ersetzt die bisherigen learnr/exams2learnr-Übungen (liegen unter `legacy/`).
   - Tabelle `codes`: gültige Codes + Modul (QM1/QM2). Codes nur in D1, nie im Repo.
   - Tabelle `attempts`: code, task_id, variant, correct, attempt_no, timestamp.
 - Code `test`: kein Schreiben ins Backend, Fortschritt nur im localStorage.
-- Dozentenseite (`admin/`): geschützter Endpunkt liefert ausschließlich Code + Fortschritt in %.
+- Dozentenseite (`admin/`): geschützter Endpunkt liefert ausschließlich Code, Modul + Fortschritt in %.
   Keine Fehler, keine Einzelantworten, keine Analysen – das erzwingt das Backend, nicht nur die UI.
+  Ein Token für beide Module; nach der Anmeldung Wahl QM I/QM II, Blöcke „In Bearbeitung“/„Abgeschlossen (100 %)“,
+  Sortierung, Löschen einzelner Codes (`/api/admin/delete`, löscht Code + Versuche).
 - Entschlüsselungsdatei (Code ↔ Person) existiert nur intern beim Lehrstuhl, niemals im Projekt.
 
 ## Festgelegte Entscheidungen

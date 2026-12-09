@@ -1,7 +1,7 @@
 # QM-Training (Prototyp)
 
 Interaktive Übungsplattform für Quantitative Methoden I und II (Bachelor Psychologie, CFH).
-Statisches HTML/CSS/JS ohne Build-Schritt; veröffentlicht über einen Cloudflare Worker (App + API, siehe `docs/backend-einrichtung.md`). Konzept und Regeln: `CLAUDE.md`, `docs/`.
+Statisches HTML/CSS/JS ohne Build-Schritt; veröffentlicht über einen Cloudflare Worker (App + API, siehe `docs/backend-einrichtung.md`). Konzept und Regeln: `CLAUDE.md`, `docs/`. **Für Mitarbeitende: [`docs/admin-handbuch.md`](docs/admin-handbuch.md).**
 
 ## Lokal öffnen
 
@@ -28,9 +28,9 @@ Statistiktrainer (ohne Anmeldung) unter <http://localhost:8000/trainer.html>.
 | Code | Verhalten |
 |---|---|
 | `test` | Modulauswahl, Fortschritt nur im localStorage dieses Browsers, kein Backend |
-| `demo1`, `demo2`, `demo3` | Platzhalter-Codes (QM I) für das **gemockte** Backend |
+| `demo1`–`demo3` (QM I), `demo4`, `demo5` (QM II) | Platzhalter-Codes für das **gemockte** Backend |
 
-Die Dozentenseite akzeptiert im Mock jedes nicht leere Token und zeigt nur Code und Fortschritt in %.
+Die Dozentenseite akzeptiert im Mock jedes nicht leere Token und zeigt nur Code, Modul und Fortschritt in %.
 Alle Daten des Mocks liegen im localStorage des Browsers (Schlüssel `qmt_mock_db`); Löschen der Website-Daten setzt alles zurück.
 
 ## Aufbau

@@ -176,7 +176,7 @@ npx wrangler dev
 ```
 
 Dann <http://localhost:8787> öffnen (lokale Testdatenbank, eigenes Token in `worker/.dev.vars`: `ADMIN_TOKEN=…`).
-Der bisherige Weg (`python3 -m http.server 8000`) nutzt weiterhin den simulierten Mock mit `demo1`–`demo3`.
+Der bisherige Weg (`python3 -m http.server 8000`) nutzt weiterhin den simulierten Mock mit `demo1`–`demo3` (QM I) und `demo4`, `demo5` (QM II).
 
 ## Löschen am Semesterende
 

@@ -20,11 +20,12 @@ Alle Befehle stehen in grauen Kästen und werden im **Terminal** ausgeführt (Ma
 5. [Codes löschen](#5-codes-löschen)
 6. [Die Dozentenseite](#6-die-dozentenseite)
 7. [Arbeitsablauf: Änderungen vornehmen und veröffentlichen](#7-arbeitsablauf-änderungen-vornehmen-und-veröffentlichen)
-8. [Ordnerstruktur](#8-ordnerstruktur)
-9. [Semester-Checkliste](#9-semester-checkliste)
-10. [Datenschutz – feste Regeln](#10-datenschutz--feste-regeln)
-11. [Wenn etwas schiefgeht](#11-wenn-etwas-schiefgeht)
-12. [Befehle auf einen Blick](#12-befehle-auf-einen-blick)
+8. [Mit KI-Assistenten arbeiten (Claude Code, Codex)](#8-mit-ki-assistenten-arbeiten-claude-code-codex)
+9. [Ordnerstruktur](#9-ordnerstruktur)
+10. [Semester-Checkliste](#10-semester-checkliste)
+11. [Datenschutz – feste Regeln](#11-datenschutz--feste-regeln)
+12. [Wenn etwas schiefgeht](#12-wenn-etwas-schiefgeht)
+13. [Befehle auf einen Blick](#13-befehle-auf-einen-blick)
 
 ---
 
@@ -266,8 +267,16 @@ holen → ändern → lokal testen → committen → zu GitHub pushen → veröf
    ```
 
 2. **Ändern**, z. B. Aufgaben in `data/qm1/einheitXX.json` / `data/qm2/einheitXX.json`
-   (Aufbau und Aufgabentypen: `README.md` und `docs/konzept.md`). Mit Claude Code arbeiten: Claude liest `CLAUDE.md` automatisch.
-3. **Lokal testen** (siehe [2.6](#26-lokal-ansehen-ohne-internet-ohne-echte-daten)), mit Code `test` alle geänderten Aufgaben durchklicken.
+   (Aufbau und Aufgabentypen: `README.md` und `docs/konzept.md`). Mit KI-Assistenten: siehe [Abschnitt 8](#8-mit-ki-assistenten-arbeiten-claude-code-codex).
+3. **Prüfen und lokal testen.** Zuerst das Prüfskript (findet kaputtes JSON, doppelte IDs, fehlende richtige Antworten,
+   Varianten mit „NaN“ usw.; muss „Keine Fehler.“ melden):
+
+   ```bash
+   node tools/check-tasks.mjs
+   ```
+
+   Dann im Browser (siehe [2.6](#26-lokal-ansehen-ohne-internet-ohne-echte-daten)) mit Code `test` alle geänderten Aufgaben durchklicken,
+   auch eine falsche Antwort und „Lösung anzeigen“.
 4. **Committen und pushen:**
 
    ```bash
@@ -309,7 +318,51 @@ Rscript tools/generate_pools_qm2.R
 Achtung: Neue Pools bedeuten neue Varianten, d. h. Studierende sehen bei bereits geöffneten Aufgaben andere Zahlen.
 Am besten zwischen den Semestern.
 
-## 8. Ordnerstruktur
+## 8. Mit KI-Assistenten arbeiten (Claude Code, Codex)
+
+Aufgaben ergänzen oder ändern geht gut mit einem KI-Assistenten, der direkt im Projektordner arbeitet
+(z. B. **Claude Code** oder **OpenAI Codex**, als App oder im Terminal).
+
+### 8.1 Was die KI über das Projekt weiß
+
+| Datei | Wer liest sie | Inhalt |
+|---|---|---|
+| `AGENTS.md` | Codex und die meisten KI-Werkzeuge automatisch | **Alle Regeln für KI**: Folien maßgeblich, stabile IDs, Aufgabenformat, Datenschutz, Testen, was nie ohne Freigabe passieren darf |
+| `CLAUDE.md` | Claude Code automatisch | verweist nur auf `AGENTS.md` (eine gemeinsame Quelle, nichts doppelt pflegen) |
+| `docs/…`, `README.md` | die KI bei Bedarf | Konzept, Fehlerliste, Änderungsprotokoll, technischer Überblick |
+
+Neue Entscheidungen (z. B. „Modul X freigegeben“, „Aufgabe Y nicht mehr verwenden“) gehören in `AGENTS.md`.
+Am einfachsten der KI sagen: „Halte das in AGENTS.md fest.“
+
+### 8.2 Voraussetzungen
+
+- Projekt wie in [Abschnitt 2](#2-neues-gerät-einrichten) geholt; Node.js installiert (für das Prüfskript).
+- Für inhaltliche Arbeit: den Ordner `Materials/` (Folien) vom Lehrstuhl-Laufwerk in den Projektordner kopieren.
+  Ohne Folien kann die KI nicht prüfen, ob Begriffe und Formeln stimmen.
+- Cloudflare-Login ist für reine Aufgabenarbeit **nicht** nötig.
+
+### 8.3 So geht man vor
+
+1. `git pull`, dann die KI im Projektordner starten (z. B. im Terminal `claude` bzw. `codex` im Ordner `qm-training`).
+2. Konkret beschreiben, was passieren soll, mit Bezug auf die Folien. Beispiele:
+   - „Ergänze in QM II Einheit 6 eine Verständnisfrage zur Multikollinearität mit 4 gleichwertigen Items, nach Folie 23–25.“
+   - „In QM I Einheit 3 haben mehrere Fragen nur 2 Items. Ergänze jeweils auf 4, passend zu den Folien.“
+   - „Studierende melden, dass bei qm1.e07.power die Erklärung zu Option B falsch ist. Prüfe gegen die Folien und korrigiere.“
+3. Die KI ändert die Dateien und sollte selbst `node tools/check-tasks.mjs` laufen lassen.
+4. **Selbst kontrollieren:** Änderungen ansehen (in der App den Diff, oder `git diff`), lokal mit `test` durchklicken.
+   Fachlich entscheidet ein Mensch, nicht die KI.
+5. Committen und pushen lassen (oder selbst, [7.2](#72-ablauf)). Veröffentlichen mit `npx wrangler deploy` erst nach eigener Kontrolle.
+
+### 8.4 Darauf achten
+
+- **Keine Codes, Tokens oder Code-Listen** in den Chat mit der KI kopieren. Die KI braucht sie für Aufgabenarbeit nie.
+- Befehle, die die **echte Datenbank** oder die **Live-Seite** betreffen (`wrangler d1 execute --remote`, `wrangler deploy`,
+  `wrangler secret`), nur ausführen lassen, wenn man genau weiß, was sie tun. `AGENTS.md` weist die KI an, dafür nachzufragen.
+- **IDs nie ändern lassen** (Fortschritt hängt daran). Bei Umbenennungen oder Löschungen nachfragen.
+- Große Umbauten (Design, Backend, neue interaktive Module) vorher mit dem Team absprechen.
+- Vor dem Arbeiten `git pull`, danach zeitnah pushen. So überschreiben sich Personen nicht gegenseitig.
+
+## 9. Ordnerstruktur
 
 ```
 qm-training/
@@ -334,7 +387,7 @@ qm-training/
 │   ├── qm1/einheit01–12.json Aufgaben QM I
 │   ├── qm2/einheit01–12.json Aufgaben QM II
 │   └── qm1|qm2/pools/        R-Outputs (je 200 Varianten)
-├── tools/                    R-Skripte, die die Pools erzeugen
+├── tools/                    R-Skripte, die die Pools erzeugen; check-tasks.mjs prüft alle Aufgaben
 ├── worker/                   Cloudflare: Server und Veröffentlichung
 │   ├── src/index.js          Server (Anmeldung, Fortschritt speichern, Dozenten-Endpunkte)
 │   ├── schema.sql            Aufbau der Datenbank
@@ -346,7 +399,8 @@ qm-training/
 │   ├── konzept.md            Gesamtkonzept
 │   ├── prototyp-aenderungen.md Änderungsprotokoll, Abweichungen von den Folien
 │   └── fehlerliste.md        Fehler der alten learnr-Aufgaben
-├── CLAUDE.md                 Regeln und Entscheidungen für die Arbeit mit Claude Code (auch für Menschen lesenswert)
+├── AGENTS.md                 Regeln und Entscheidungen für KI-Assistenten (auch für Menschen lesenswert)
+├── CLAUDE.md                 verweist für Claude Code auf AGENTS.md
 ├── README.md                 technischer Überblick
 ├── Materials/                Vorlesungsfolien        ← nicht in Git
 └── legacy/                   alte learnr-Übungen     ← nicht in Git
@@ -364,7 +418,7 @@ qm-training/
 
 Nach einem frischen `git clone` fehlen deshalb `Materials/` und `legacy/`. Bei Bedarf vom Lehrstuhl-Laufwerk in den Projektordner kopieren.
 
-## 9. Semester-Checkliste
+## 10. Semester-Checkliste
 
 **Vor Semesterbeginn**
 - [ ] `git pull`, Aufgaben gegen die aktuellen Folien prüfen, ggf. anpassen und veröffentlichen
@@ -381,7 +435,7 @@ Nach einem frischen `git clone` fehlen deshalb `Materials/` und `legacy/`. Bei B
 - [ ] Codes des Semesters löschen ([Abschnitt 5](#5-codes-löschen)) und interne Zuordnungsliste löschen
 - [ ] Bei Personalwechsel: Token ändern ([Abschnitt 3](#3-das-admin-token)), Zugänge bei GitHub/Cloudflare entziehen
 
-## 10. Datenschutz – feste Regeln
+## 11. Datenschutz – feste Regeln
 
 - Keine Namen, E-Mail-Adressen oder Matrikelnummern im System. Die Zuordnung Code ↔ Person existiert nur intern.
 - Gespeichert wird pro Versuch nur: Code, Aufgabe, Variante, richtig/falsch, Zeitpunkt (minutengenau). Keine IP-Adressen, Server-Logs sind abgeschaltet.
@@ -390,7 +444,7 @@ Nach einem frischen `git clone` fehlen deshalb `Materials/` und `legacy/`. Bei B
 - Codes, Token und Code-Listen nie per E-Mail/Chat weitergeben oder ins Repository legen.
 - Daten werden am Semesterende gelöscht.
 
-## 11. Wenn etwas schiefgeht
+## 12. Wenn etwas schiefgeht
 
 | Problem | Lösung |
 |---|---|
@@ -404,13 +458,14 @@ Nach einem frischen `git clone` fehlen deshalb `Materials/` und `legacy/`. Bei B
 | Versehentlich Daten gelöscht | Cloudflare D1 kann die Datenbank auf einen früheren Zeitpunkt zurücksetzen (Free-Tarif: bis 7 Tage, siehe `npx wrangler d1 time-travel --help`). Vorher mit dem Kontoinhaber absprechen: Das setzt **alle** Daten zurück. |
 | `git push` abgelehnt | Erst `git pull`, dann erneut `git push`. Bei Konflikten Hilfe holen. |
 
-## 12. Befehle auf einen Blick
+## 13. Befehle auf einen Blick
 
 Alle `wrangler`- und `npm`-Befehle im Ordner `worker/`, Git-Befehle im Projektordner.
 
 | Zweck | Befehl |
 |---|---|
 | Neuesten Stand holen | `git pull` |
+| Aufgaben prüfen | `node tools/check-tasks.mjs` |
 | Lokal ansehen | `python3 -m http.server 8000` |
 | Bei Cloudflare anmelden | `npx wrangler login` |
 | Veröffentlichen | `npx wrangler deploy` |

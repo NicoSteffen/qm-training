@@ -1,7 +1,7 @@
 # QM-Training (Prototyp)
 
 Interaktive Übungsplattform für Quantitative Methoden I und II (Bachelor Psychologie, CFH).
-Statisches HTML/CSS/JS ohne Build-Schritt; veröffentlicht über einen Cloudflare Worker (App + API, siehe `docs/backend-einrichtung.md`). Konzept und Regeln: `CLAUDE.md`, `docs/`. **Für Mitarbeitende: [`docs/admin-handbuch.md`](docs/admin-handbuch.md).**
+Statisches HTML/CSS/JS ohne Build-Schritt; veröffentlicht über einen Cloudflare Worker (App + API, siehe `docs/backend-einrichtung.md`). Konzept und Regeln: `AGENTS.md` (für KI-Assistenten, `CLAUDE.md` verweist darauf), `docs/`. **Für Mitarbeitende: [`docs/admin-handbuch.md`](docs/admin-handbuch.md).**
 
 ## Lokal öffnen
 
@@ -60,6 +60,7 @@ data/
   qm1/einheit01–12.json  Aufgaben QM I (stabile task_id; items = Themenpool; calc = Rechengenerator)
   qm1/pools/*.json    in R erzeugte Variantenpools (echte R-Outputs, 200 Varianten)
 tools/generate_pools.R  erzeugt die Pools neu: Rscript tools/generate_pools.R
+tools/check-tasks.mjs   prüft alle Aufgaben: node tools/check-tasks.mjs
 ```
 
 ## Aufgabenpool, Runden und Varianten

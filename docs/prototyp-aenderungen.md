@@ -100,7 +100,7 @@ G (erwartete Häufigkeiten), H (Mittelwert als Balancepunkt), I (α, β und Powe
 ## Interaktive Module – Abschluss der Auswahl (27.11.2026)
 
 - Freigegeben zusätzlich: G „Erwartete Häufigkeiten eintragen“ → `qm1.e10.erwartete_haeufigkeiten` (Modul `expected`, Einheit 10).
-- Abgelehnt und gelöscht: C, D, F, H, I (Liste in `CLAUDE.md`, damit sie nicht erneut vorgeschlagen werden).
+- Abgelehnt und gelöscht: C, D, F, H, I (Liste in `AGENTS.md`, vormals `CLAUDE.md`, damit sie nicht erneut vorgeschlagen werden).
 - Vorschauseite `labor.html` entfernt.
 
 ## QM II – Prototyp (04.12.2026)

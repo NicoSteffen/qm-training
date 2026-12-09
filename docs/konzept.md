@@ -1,6 +1,6 @@
 # Konzept QM-Training (Stand: 27.11.2026)
 
-Ergänzt `CLAUDE.md`. Hier steht das *Was* und *Warum*; `CLAUDE.md` enthält die verbindlichen Regeln.
+Ergänzt `AGENTS.md`. Hier steht das *Was* und *Warum*; `AGENTS.md` enthält die verbindlichen Regeln.
 
 ## 1. Rahmen
 - Zielgruppe: Bachelor Psychologie CFH, Module QM I (Statistik I) und QM II (Statistik II).

@@ -120,10 +120,10 @@ npx wrangler deploy
 
 ### QM II – 2. Codes erzeugen
 
-Beispiel: 120 Codes für das Sommersemester 2027. Semester und Anzahl anpassen:
+Beispiel: 30 Codes für das Sommersemester 2027. Semester und Anzahl anpassen:
 
 ```bash
-npm run codes -- QM2 SS2027 120
+npm run codes -- QM2 SS2027 30
 ```
 
 ### QM II – 3. Codes in die Datenbank einspielen

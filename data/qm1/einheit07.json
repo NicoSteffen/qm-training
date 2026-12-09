@@ -328,6 +328,114 @@
       ]
     },
     {
+      "id": "qm1.e07.testverteilung",
+      "type": "single",
+      "topic": "Hypothesentest",
+      "competency": "hypothesentests",
+      "items": [
+        {
+          "prompt": "<p>Ein Hypothesentest soll prüfen, ob ein Mittelwert von einem vorgegebenen Wert abweicht; die Populationsstandardabweichung σ ist bekannt. Welche Verteilung liegt zugrunde?</p>",
+          "options": [
+            {
+              "text": "die z-Verteilung (Standardnormalverteilung)",
+              "correct": true,
+              "explanation": "Für Mittelwerte bei bekanntem σ wird die z-Verteilung genutzt (Ein-Stichproben-z-Test)."
+            },
+            {
+              "text": "die t-Verteilung",
+              "correct": false,
+              "explanation": "Die t-Verteilung wird für Mittelwerte genutzt, wenn σ nicht bekannt ist."
+            },
+            {
+              "text": "die χ²-Verteilung",
+              "correct": false,
+              "explanation": "Die χ²-Verteilung gehört zu Häufigkeiten bzw. Proportionen."
+            },
+            {
+              "text": "die Binomialverteilung",
+              "correct": false,
+              "explanation": "Die Binomialverteilung gehört zu Wahrscheinlichkeiten bzw. Anteilen bei zwei Ausgängen."
+            }
+          ]
+        },
+        {
+          "prompt": "<p>Ein Therapieverfahren soll eine Rückfallquote von höchstens 30 % haben; geprüft wird, wie viele von 100 Patient:innen rückfällig werden. Welcher Test passt?</p>",
+          "options": [
+            {
+              "text": "der Binomialtest",
+              "correct": true,
+              "explanation": "Die Hypothese betrifft eine Wahrscheinlichkeit (p = .3) bei zwei Ausgängen (Rückfall ja/nein) – zugrunde liegt die Binomialverteilung."
+            },
+            {
+              "text": "der t-Test",
+              "correct": false,
+              "explanation": "Der t-Test vergleicht Mittelwerte, nicht Wahrscheinlichkeiten."
+            },
+            {
+              "text": "der F-Test",
+              "correct": false,
+              "explanation": "Die F-Verteilung gehört zu Varianzen."
+            },
+            {
+              "text": "die Korrelation",
+              "correct": false,
+              "explanation": "Die Korrelation prüft Zusammenhänge zwischen zwei Variablen."
+            }
+          ]
+        },
+        {
+          "prompt": "<p>Ein Hypothesentest soll prüfen, ob ein Mittelwert von einem vorgegebenen Wert abweicht; σ ist unbekannt und wird aus der Stichprobe geschätzt. Welche Verteilung liegt zugrunde?</p>",
+          "options": [
+            {
+              "text": "die t-Verteilung",
+              "correct": true,
+              "explanation": "Für Mittelwerte bei unbekanntem σ wird die t-Verteilung genutzt."
+            },
+            {
+              "text": "die z-Verteilung",
+              "correct": false,
+              "explanation": "Die z-Verteilung setzt ein bekanntes σ voraus."
+            },
+            {
+              "text": "die F-Verteilung",
+              "correct": false,
+              "explanation": "Die F-Verteilung gehört zu Varianzen."
+            },
+            {
+              "text": "die Binomialverteilung",
+              "correct": false,
+              "explanation": "Die Binomialverteilung gehört zu Wahrscheinlichkeiten."
+            }
+          ]
+        },
+        {
+          "prompt": "<p>Geprüft werden soll, ob sich beobachtete Häufigkeiten von erwarteten Häufigkeiten unterscheiden. Welche Verteilung liegt zugrunde?</p>",
+          "options": [
+            {
+              "text": "die χ²-Verteilung",
+              "correct": true,
+              "explanation": "Für Häufigkeiten bzw. Proportionen wird die χ²-Verteilung genutzt."
+            },
+            {
+              "text": "die t-Verteilung",
+              "correct": false,
+              "explanation": "Die t-Verteilung gehört zu Mittelwerten."
+            },
+            {
+              "text": "die z-Verteilung",
+              "correct": false,
+              "explanation": "Die z-Verteilung gehört zu Mittelwerten bei bekanntem σ."
+            },
+            {
+              "text": "die F-Verteilung",
+              "correct": false,
+              "explanation": "Die F-Verteilung gehört zu Varianzen."
+            }
+          ]
+        }
+      ]
+    },
+    {
       "id": "qm1.e07.fehlerarten",
       "type": "single",
       "topic": "Fehler beim Hypothesentest",
@@ -411,6 +519,89 @@
       ]
     },
     {
+      "id": "qm1.e07.p_wert",
+      "type": "multiple",
+      "topic": "p-Wert",
+      "competency": "hypothesentests",
+      "items": [
+        {
+          "prompt": "<p>Welche Aussagen zum p-Wert treffen laut Vorlesung zu?</p>",
+          "options": [
+            {
+              "text": "Der p-Wert ist die Wahrscheinlichkeit des beobachteten Ergebnisses unter der Annahme, dass die H₀ gilt.",
+              "correct": true,
+              "explanation": "p = P(beobachtetes Ergebnis | H₀)."
+            },
+            {
+              "text": "Ist p kleiner als α, wird die H₀ verworfen.",
+              "correct": true,
+              "explanation": "Dann ist das Ergebnis unter der H₀ ausreichend unwahrscheinlich – der Test ist signifikant."
+            },
+            {
+              "text": "Der p-Wert gibt die Wahrscheinlichkeit an, dass die H₀ zutrifft.",
+              "correct": false,
+              "explanation": "Das ist eine der in der Vorlesung genannten Fehlinterpretationen."
+            },
+            {
+              "text": "Je kleiner der p-Wert, desto größer der Effekt.",
+              "correct": false,
+              "explanation": "Der p-Wert ist keine Effektgröße; er hängt z. B. auch stark von n ab."
+            }
+          ]
+        },
+        {
+          "prompt": "<p>Eine Software gibt für einen Test einen zweiseitigen p-Wert von .08 aus. Die H₁ ist gerichtet, das Ergebnis liegt in der vorhergesagten Richtung, α = .05. Welche Aussagen treffen zu?</p>",
+          "options": [
+            {
+              "text": "Für die gerichtete H₁ wird der p-Wert durch 2 geteilt: p = .04.",
+              "correct": true,
+              "explanation": "Wird der zweiseitige p-Wert angegeben und die H₁ ist gerichtet, muss man ihn durch 2 dividieren."
+            },
+            {
+              "text": "Der einseitige Test ist signifikant.",
+              "correct": true,
+              "explanation": ".04 < .05 – und die Teststatistik liegt in der vorhergesagten Richtung."
+            },
+            {
+              "text": "Ohne Prüfung der Richtung darf man den p-Wert halbieren.",
+              "correct": false,
+              "explanation": "Bei einseitigen Hypothesen muss zusätzlich geprüft werden, ob die Teststatistik im Verwerfungsbereich, also in der vorhergesagten Richtung liegt."
+            },
+            {
+              "text": "Der zweiseitige Test bei α = .05 wäre ebenfalls signifikant.",
+              "correct": false,
+              "explanation": "Zweiseitig gilt p = .08 > .05 – nicht signifikant."
+            }
+          ]
+        },
+        {
+          "prompt": "<p>Ein Test ergibt p = .003 bei α = .05. Welche Aussagen treffen zu?</p>",
+          "options": [
+            {
+              "text": "Das Ergebnis ist signifikant, die H₀ wird verworfen.",
+              "correct": true,
+              "explanation": ".003 < .05."
+            },
+            {
+              "text": "Die H₁ wird vorläufig angenommen.",
+              "correct": true,
+              "explanation": "Ist der Test signifikant, wird die H₀ verworfen und die H₁ vorläufig angenommen."
+            },
+            {
+              "text": "Damit ist bewiesen, dass der Effekt groß ist.",
+              "correct": false,
+              "explanation": "Der p-Wert ist keine Effektgröße; über die Größe des Effekts informiert z. B. Cohen's d."
+            },
+            {
+              "text": "Die Wahrscheinlichkeit, dass die H₀ wahr ist, beträgt 0,3 %.",
+              "correct": false,
+              "explanation": "Der p-Wert ist P(Ergebnis | H₀), nicht P(H₀ | Ergebnis)."
+            }
+          ]
+        }
+      ]
+    },
+    {
       "id": "qm1.e07.power_relevanz",
       "type": "multiple",
       "topic": "Power und Ergebnisdarstellung",
@@ -468,6 +659,61 @@
               "text": "Mit genügend großer Stichprobe lässt sich praktisch jede H<sub>0</sub> verwerfen.",
               "correct": true,
               "explanation": "Deshalb sollte man praktische Relevanz (Effektgröße) mitberücksichtigen."
+            }
+          ]
+        },
+        {
+          "prompt": "<p>Wodurch steigt die Teststärke (Power) eines Tests – bei sonst gleichen Bedingungen?</p>",
+          "options": [
+            {
+              "text": "durch einen größeren Stichprobenumfang n",
+              "correct": true,
+              "explanation": "Je größer n, desto mehr Power."
+            },
+            {
+              "text": "durch eine einseitige statt einer zweiseitigen H₁",
+              "correct": true,
+              "explanation": "Bei einseitiger H₁ ist die Power höher."
+            },
+            {
+              "text": "durch eine geringere Streuung der Variable in der Population",
+              "correct": true,
+              "explanation": "Je größer die Streuung, desto weniger Power – geringere Streuung erhöht sie."
+            },
+            {
+              "text": "durch ein kleineres Signifikanzniveau α (z. B. .001 statt .05)",
+              "correct": false,
+              "explanation": "Je kleiner α, desto weniger Power."
+            },
+            {
+              "text": "durch einen kleineren Effekt",
+              "correct": false,
+              "explanation": "Je größer der Effekt, desto leichter wird er entdeckt; ein kleinerer Effekt senkt die Power."
+            }
+          ]
+        },
+        {
+          "prompt": "<p>Welche Angaben gehören laut Vorlesung zur Darstellung des Ergebnisses eines Hypothesentests?</p>",
+          "options": [
+            {
+              "text": "das Signifikanzniveau α und der Stichprobenumfang N",
+              "correct": true,
+              "explanation": "Beides gehört zur Darstellung des Ergebnisses."
+            },
+            {
+              "text": "die Teststatistik (gegebenenfalls mit Freiheitsgraden) und der p-Wert",
+              "correct": true,
+              "explanation": "Teststatistik, df und p-Wert werden berichtet."
+            },
+            {
+              "text": "Teststärke und Effektgröße",
+              "correct": true,
+              "explanation": "Auch Teststärke und Effektgröße gehören dazu."
+            },
+            {
+              "text": "bei nicht signifikantem Ergebnis die Aussage „Die H₀ wurde bewiesen.“",
+              "correct": false,
+              "explanation": "Korrekt ist: Die H₀ wird beibehalten. Bewiesen ist sie damit nicht."
             }
           ]
         }

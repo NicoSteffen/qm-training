@@ -87,6 +87,114 @@
       ]
     },
     {
+      "id": "qm2.e02.f_und_t",
+      "type": "single",
+      "topic": "F-Wert und t-Wert",
+      "competency": "anova",
+      "items": [
+        {
+          "prompt": "<p>Ein t-Test für unabhängige Stichproben ergibt t(98) = 6.07. Welchen F-Wert liefert eine einfaktorielle ANOVA mit denselben zwei Gruppen?</p>",
+          "options": [
+            {
+              "text": "F(1, 98) ≈ 36.87",
+              "correct": true,
+              "explanation": "Das Quadrat des t-Werts entspricht dem F-Wert einer einfaktoriellen ANOVA mit zwei Stufen: 6.07² ≈ 36.87."
+            },
+            {
+              "text": "F(1, 98) ≈ 6.07",
+              "correct": false,
+              "explanation": "F entspricht nicht t, sondern t²."
+            },
+            {
+              "text": "F(1, 98) ≈ 2.46",
+              "correct": false,
+              "explanation": "2.46 wäre die Wurzel aus t; F = t²."
+            },
+            {
+              "text": "Die beiden Tests lassen sich nicht vergleichen.",
+              "correct": false,
+              "explanation": "Der t-Test ist ein Spezialfall der Varianzanalyse."
+            }
+          ]
+        },
+        {
+          "prompt": "<p>Wie hängen t-Test und einfaktorielle ANOVA zusammen?</p>",
+          "options": [
+            {
+              "text": "Der t-Test entspricht einer ANOVA mit zweistufigem Faktor; die ANOVA ist eine Verallgemeinerung des t-Tests.",
+              "correct": true,
+              "explanation": "Darum lassen sich die Konzepte des t-Tests auf die ANOVA übertragen."
+            },
+            {
+              "text": "Die ANOVA ist ein Spezialfall des t-Tests.",
+              "correct": false,
+              "explanation": "Umgekehrt: Der t-Test ist ein Spezialfall der ANOVA."
+            },
+            {
+              "text": "Beide Verfahren liefern bei zwei Gruppen unterschiedliche Testentscheidungen.",
+              "correct": false,
+              "explanation": "Bei zwei Gruppen gilt F = t², die Entscheidung ist dieselbe."
+            },
+            {
+              "text": "Die ANOVA ist nur für nominalskalierte AVs gedacht.",
+              "correct": false,
+              "explanation": "Die ANOVA setzt eine intervallskalierte AV voraus."
+            }
+          ]
+        },
+        {
+          "prompt": "<p>Welche Größen beeinflussen laut Vorlesung die Signifikanz einer ANOVA (Determinanten)?</p>",
+          "options": [
+            {
+              "text": "Signifikanzniveau, Teststärke, Effektgröße und Stichprobengröße",
+              "correct": true,
+              "explanation": "Das sind die vier genannten Determinanten."
+            },
+            {
+              "text": "nur die Stichprobengröße",
+              "correct": false,
+              "explanation": "Auch α, Teststärke und Effektgröße gehören dazu."
+            },
+            {
+              "text": "die Anzahl der Post-hoc-Tests",
+              "correct": false,
+              "explanation": "Post-hoc-Tests folgen erst nach der ANOVA."
+            },
+            {
+              "text": "das Skalenniveau der UV und die Reihenfolge der Gruppen",
+              "correct": false,
+              "explanation": "Diese Größen sind keine Determinanten der Signifikanz."
+            }
+          ]
+        },
+        {
+          "prompt": "<p>Warum erhöht ein größerer Stichprobenumfang die Teststärke einer ANOVA?</p>",
+          "options": [
+            {
+              "text": "Die Varianz zwischen wächst mit n, und mehr Fehlerfreiheitsgrade verkleinern den kritischen F-Wert.",
+              "correct": true,
+              "explanation": "Beide Gründe werden in der Vorlesung genannt."
+            },
+            {
+              "text": "Die Varianz innerhalb wird mit n automatisch 0.",
+              "correct": false,
+              "explanation": "Die Residualvarianz bleibt bestehen; sie wird nur genauer geschätzt."
+            },
+            {
+              "text": "Mit größerem n wird α automatisch größer.",
+              "correct": false,
+              "explanation": "α wird vorab festgelegt und hängt nicht von n ab."
+            },
+            {
+              "text": "Größere Stichproben haben größere Populationseffekte.",
+              "correct": false,
+              "explanation": "Der Populationseffekt hängt nicht von der Stichprobe ab."
+            }
+          ]
+        }
+      ]
+    },
+    {
       "id": "qm2.e02.omega_output",
       "type": "numeric",
       "topic": "Effektstärke ω²",
@@ -113,6 +221,114 @@
       "contexts": []
     },
     {
+      "id": "qm2.e02.posthoc",
+      "type": "single",
+      "topic": "Post-hoc-Analysen",
+      "competency": "anova",
+      "items": [
+        {
+          "prompt": "<p>Eine ANOVA über drei Medikamentgruppen ist signifikant. Wozu dienen anschließend Post-hoc-Tests?</p>",
+          "options": [
+            {
+              "text": "um zu prüfen, welche Gruppen sich genau voneinander unterscheiden",
+              "correct": true,
+              "explanation": "Post-hoc-Verfahren analysieren die genaue Struktur der unspezifischen H₁."
+            },
+            {
+              "text": "um zu prüfen, ob die ANOVA wirklich signifikant ist",
+              "correct": false,
+              "explanation": "Die Signifikanz der ANOVA steht bereits fest."
+            },
+            {
+              "text": "um die Effektstärke ω² zu berechnen",
+              "correct": false,
+              "explanation": "ω² wird aus F, df und N berechnet."
+            },
+            {
+              "text": "um die Varianzhomogenität zu prüfen",
+              "correct": false,
+              "explanation": "Das leistet der Levene-Test."
+            }
+          ]
+        },
+        {
+          "prompt": "<p>Was gibt die HSD („honest significant difference“) beim Tukey-Test an?</p>",
+          "options": [
+            {
+              "text": "die kleinste Mittelwertsdifferenz, die auf dem festgelegten kumulierten α-Niveau noch signifikant ist",
+              "correct": true,
+              "explanation": "Mittelwertspaare, deren Differenz die HSD überschreitet, unterscheiden sich signifikant."
+            },
+            {
+              "text": "die größte mögliche Differenz zwischen zwei Gruppen",
+              "correct": false,
+              "explanation": "Die HSD ist ein kritischer Wert, kein Maximalwert."
+            },
+            {
+              "text": "den Anteil aufgeklärter Varianz",
+              "correct": false,
+              "explanation": "Das geben ω² oder η² an."
+            },
+            {
+              "text": "die Differenz zwischen dem größten und kleinsten Messwert",
+              "correct": false,
+              "explanation": "Das wäre die Spannweite der Rohwerte."
+            }
+          ]
+        },
+        {
+          "prompt": "<p>Wovon hängt der kritische q-Wert für den Tukey-HSD-Test ab?</p>",
+          "options": [
+            {
+              "text": "von der Anzahl der verglichenen Mittelwerte, dem Signifikanzniveau und df_innerhalb",
+              "correct": true,
+              "explanation": "Diese drei Größen bestimmen den Tabellenwert der studentized range."
+            },
+            {
+              "text": "nur von der Gesamtstichprobe N",
+              "correct": false,
+              "explanation": "N geht nur über df_innerhalb ein; Anzahl der Mittelwerte und α zählen ebenfalls."
+            },
+            {
+              "text": "vom F-Wert der ANOVA",
+              "correct": false,
+              "explanation": "Der F-Wert wird für den q-Wert nicht gebraucht."
+            },
+            {
+              "text": "von der Effektstärke ω²",
+              "correct": false,
+              "explanation": "Die Effektstärke geht nicht in den kritischen q-Wert ein."
+            }
+          ]
+        },
+        {
+          "prompt": "<p>Im Tukey-Test sind die Differenzen Medikament 1 – Placebo = 4.45 und Medikament 2 – Placebo = 3.85 signifikant, Medikament 1 – Medikament 2 = 0.60 nicht; HSD = 1.79. Was folgt daraus?</p>",
+          "options": [
+            {
+              "text": "Beide Medikamente sind besser als Placebo, unterscheiden sich aber nicht signifikant voneinander.",
+              "correct": true,
+              "explanation": "Nur Differenzen über HSD = 1.79 sind signifikant."
+            },
+            {
+              "text": "Medikament 1 ist signifikant besser als Medikament 2.",
+              "correct": false,
+              "explanation": "0.60 < 1.79 – dieser Unterschied ist nicht signifikant."
+            },
+            {
+              "text": "Kein Vergleich ist signifikant.",
+              "correct": false,
+              "explanation": "4.45 und 3.85 überschreiten die HSD."
+            },
+            {
+              "text": "Die ANOVA hätte nicht signifikant sein dürfen.",
+              "correct": false,
+              "explanation": "Die Post-hoc-Ergebnisse passen zu einer signifikanten ANOVA."
+            }
+          ]
+        }
+      ]
+    },
+    {
       "id": "qm2.e02.tukey_output",
       "type": "output",
       "topic": "Post-hoc-Tests",
@@ -127,6 +343,94 @@
       "competency": "voraussetzungen",
       "generator": "aovAssumptions",
       "pool": "qm2/pools/voraussetzungen.json"
+    },
+    {
+      "id": "qm2.e02.voraussetzungen_anova",
+      "type": "multiple",
+      "topic": "Voraussetzungen",
+      "competency": "voraussetzungen",
+      "items": [
+        {
+          "prompt": "<p>Welche Voraussetzungen hat die einfaktorielle ANOVA?</p>",
+          "options": [
+            {
+              "text": "Die abhängige Variable ist intervallskaliert.",
+              "correct": true,
+              "explanation": "Das muss man durch Kenntnis des Messinstruments wissen."
+            },
+            {
+              "text": "Das Merkmal ist in der Population normalverteilt.",
+              "correct": true,
+              "explanation": "Geprüft wird das in jeder Gruppe, z. B. mit dem Shapiro-Wilk-Test."
+            },
+            {
+              "text": "Varianzhomogenität",
+              "correct": true,
+              "explanation": "Die Varianzen in den Gruppen sind ungefähr gleich; Prüfung mit dem Levene-Test."
+            },
+            {
+              "text": "Die Messwerte in allen Bedingungen sind unabhängig voneinander.",
+              "correct": true,
+              "explanation": "Erreicht z. B. durch randomisierte Zuweisung zu den Faktorstufen."
+            },
+            {
+              "text": "Alle Gruppen haben denselben Mittelwert.",
+              "correct": false,
+              "explanation": "Das ist die Nullhypothese, keine Voraussetzung."
+            }
+          ]
+        },
+        {
+          "prompt": "<p>Der Levene-Test ergibt p = .748, alle Shapiro-Wilk-Tests ergeben p > .05. Welche Aussagen treffen zu?</p>",
+          "options": [
+            {
+              "text": "Varianzhomogenität kann angenommen werden.",
+              "correct": true,
+              "explanation": "Ein nicht signifikanter Levene-Test spricht nicht gegen gleiche Varianzen."
+            },
+            {
+              "text": "Die Normalverteilungsannahme kann angenommen werden.",
+              "correct": true,
+              "explanation": "Nicht signifikante Shapiro-Wilk-Tests sprechen nicht gegen die NV."
+            },
+            {
+              "text": "Die ANOVA ist damit signifikant.",
+              "correct": false,
+              "explanation": "Die Voraussetzungstests sagen nichts über die Hypothese der ANOVA."
+            },
+            {
+              "text": "Die Varianzhomogenität ist verletzt.",
+              "correct": false,
+              "explanation": "Verletzt wäre sie bei einem signifikanten Levene-Test."
+            }
+          ]
+        },
+        {
+          "prompt": "<p>Wie wird die Unabhängigkeit der Messwerte in einer ANOVA sichergestellt?</p>",
+          "options": [
+            {
+              "text": "durch randomisierte Zuweisung der Personen zu den Faktorstufen",
+              "correct": true,
+              "explanation": "Das ist der in der Vorlesung genannte Weg."
+            },
+            {
+              "text": "falls Randomisierung nicht möglich ist, gegebenenfalls durch Kontrolle von Störvariablen",
+              "correct": true,
+              "explanation": "So steht es in der Vorlesung."
+            },
+            {
+              "text": "durch einen signifikanten Levene-Test",
+              "correct": false,
+              "explanation": "Der Levene-Test prüft die Varianzhomogenität."
+            },
+            {
+              "text": "durch möglichst ungleich große Gruppen",
+              "correct": false,
+              "explanation": "Die Gruppengröße stellt keine Unabhängigkeit her."
+            }
+          ]
+        }
+      ]
     },
     {
       "id": "qm2.e02.anova_apa",

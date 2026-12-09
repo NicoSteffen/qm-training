@@ -87,12 +87,311 @@
       ]
     },
     {
+      "id": "qm2.e07.interaktionsarten",
+      "type": "single",
+      "topic": "Arten von Interaktionen",
+      "competency": "interaktion",
+      "items": [
+        {
+          "prompt": "<p>Welche Kombinationen von Prädiktoren erlaubt eine Regression mit Interaktion?</p>",
+          "options": [
+            {
+              "text": "stetig × stetig, stetig × diskret und diskret × diskret",
+              "correct": true,
+              "explanation": "Die Regression erlaubt alle Kombinationen; diskrete Prädiktoren dürfen 2 oder mehr Stufen haben."
+            },
+            {
+              "text": "nur diskret × diskret",
+              "correct": false,
+              "explanation": "Das ist die einzige Interaktionsart der ANOVA."
+            },
+            {
+              "text": "nur stetig × stetig",
+              "correct": false,
+              "explanation": "Auch diskrete Prädiktoren sind möglich (Dummy-Kodierung)."
+            },
+            {
+              "text": "nur Prädiktoren mit genau 2 Stufen",
+              "correct": false,
+              "explanation": "Diskrete Prädiktoren dürfen auch mehr als 2 Stufen haben."
+            }
+          ]
+        },
+        {
+          "prompt": "<p>Welche Art von Interaktion kann eine mehrfaktorielle ANOVA prüfen?</p>",
+          "options": [
+            {
+              "text": "nur diskret × diskret",
+              "correct": true,
+              "explanation": "Bei der ANOVA sind die UVs immer kategorial."
+            },
+            {
+              "text": "stetig × stetig",
+              "correct": false,
+              "explanation": "Stetige UVs sind in der ANOVA nicht vorgesehen."
+            },
+            {
+              "text": "stetig × diskret",
+              "correct": false,
+              "explanation": "Dafür braucht man die Regression."
+            },
+            {
+              "text": "alle drei Arten",
+              "correct": false,
+              "explanation": "Das gilt für die Regression, nicht für die ANOVA."
+            }
+          ]
+        },
+        {
+          "prompt": "<p>Wie lautet die Modellgleichung einer Regression mit zwei Prädiktoren und ihrer Interaktion?</p>",
+          "options": [
+            {
+              "text": "Y = a + b₁·X₁ + b₂·X₂ + b₃·(X₁·X₂) + ε",
+              "correct": true,
+              "explanation": "Der Interaktionsterm ist das Produkt der beiden Prädiktoren mit eigenem Steigungsparameter b₃."
+            },
+            {
+              "text": "Y = a + b₁·X₁ + b₂·X₂ + ε",
+              "correct": false,
+              "explanation": "Das ist das Modell ohne Interaktion."
+            },
+            {
+              "text": "Y = a + b₁·(X₁ + X₂) + ε",
+              "correct": false,
+              "explanation": "Eine Summe der Prädiktoren ist kein Interaktionsterm."
+            },
+            {
+              "text": "Y = a · X₁ · X₂ + ε",
+              "correct": false,
+              "explanation": "Die Haupteffekte bleiben im Modell; die Interaktion kommt als zusätzlicher Term hinzu."
+            }
+          ]
+        },
+        {
+          "prompt": "<p>Ein Modell prüft, ob die Erfahrung von Therapeut:innen den Effekt der Konfrontationsbereitschaft auf den Therapieerfolg beeinflusst. Welche Rolle hat die Erfahrung?</p>",
+          "options": [
+            {
+              "text": "Moderator",
+              "correct": true,
+              "explanation": "Die Frage, ob eine Variable den Effekt einer UV auf die AV beeinflusst, ist eine Moderationshypothese."
+            },
+            {
+              "text": "AV",
+              "correct": false,
+              "explanation": "AV ist der Therapieerfolg."
+            },
+            {
+              "text": "Kovariate ohne Einfluss auf den Zusammenhang",
+              "correct": false,
+              "explanation": "Eine Kovariate wird nur kontrolliert; hier geht es um die Veränderung eines Effekts."
+            },
+            {
+              "text": "Residuum",
+              "correct": false,
+              "explanation": "Residuen sind Vorhersagefehler, keine Variablen im Modell."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "qm2.e07.kovariate",
+      "type": "single",
+      "topic": "Kontrolle und Kovariaten",
+      "competency": "interaktion",
+      "items": [
+        {
+          "prompt": "<p>Nach Hinzunahme der Konfrontationsbereitschaft ändert sich die Steigung für Erfahrung leicht. Warum?</p>",
+          "options": [
+            {
+              "text": "Die Steigung für Erfahrung ist nun für den Einfluss der Konfrontationsbereitschaft kontrolliert.",
+              "correct": true,
+              "explanation": "Der Einfluss der Kovariaten wurde herausgerechnet."
+            },
+            {
+              "text": "Weil ein Rechenfehler vorliegt.",
+              "correct": false,
+              "explanation": "Steigungen dürfen sich ändern, wenn weitere Prädiktoren aufgenommen werden."
+            },
+            {
+              "text": "Weil die Stichprobe kleiner geworden ist.",
+              "correct": false,
+              "explanation": "Die Stichprobe bleibt gleich."
+            },
+            {
+              "text": "Weil Erfahrung nun dummy-kodiert ist.",
+              "correct": false,
+              "explanation": "Erfahrung war auch vorher dummy-kodiert."
+            }
+          ]
+        },
+        {
+          "prompt": "<p>Wie nennt man eine Variable, die in ein Modell aufgenommen wird, um ihren Einfluss aus den anderen Steigungen herauszurechnen?</p>",
+          "options": [
+            {
+              "text": "Kovariate (Kontrollvariable)",
+              "correct": true,
+              "explanation": "So wird z. B. die Konfrontationsbereitschaft im Beispiel bezeichnet."
+            },
+            {
+              "text": "Moderator",
+              "correct": false,
+              "explanation": "Ein Moderator verändert den Effekt einer UV; das wird über einen Interaktionsterm geprüft."
+            },
+            {
+              "text": "Referenzkategorie",
+              "correct": false,
+              "explanation": "Die Referenzkategorie ist die mit 0 kodierte Stufe eines diskreten Prädiktors."
+            },
+            {
+              "text": "Residuum",
+              "correct": false,
+              "explanation": "Residuen sind Vorhersagefehler."
+            }
+          ]
+        },
+        {
+          "prompt": "<p>Im Modell ohne Interaktion ist Erfahrung signifikant (t(49) = 8.89, p < .001), Konfrontationsbereitschaft nicht (t(49) = 1.89, p = .066). Was gilt?</p>",
+          "options": [
+            {
+              "text": "Bei Konstanthaltung der Konfrontationsbereitschaft ist Erfahrung signifikant mit dem Therapieerfolg assoziiert.",
+              "correct": true,
+              "explanation": "In der multiplen Regression gilt jede Steigung bei Konstanthaltung der übrigen Prädiktoren."
+            },
+            {
+              "text": "Konfrontationsbereitschaft ist signifikant, weil p < .10.",
+              "correct": false,
+              "explanation": "Bei α = .05 ist p = .066 nicht signifikant."
+            },
+            {
+              "text": "Es liegt eine signifikante Moderation vor.",
+              "correct": false,
+              "explanation": "Ohne Interaktionsterm kann keine Moderation geprüft werden."
+            },
+            {
+              "text": "Erfahrung verursacht den Therapieerfolg.",
+              "correct": false,
+              "explanation": "Ein signifikanter Zusammenhang beweist keine Kausalität."
+            }
+          ]
+        }
+      ]
+    },
+    {
       "id": "qm2.e07.diskret_stetig",
       "type": "output",
       "topic": "Interaktion diskret x stetig",
       "competency": "interaktion",
       "generator": "interDsOutput",
       "pool": "qm2/pools/inter_ds.json"
+    },
+    {
+      "id": "qm2.e07.referenzkategorie",
+      "type": "single",
+      "topic": "Referenzkategorie",
+      "competency": "interaktion",
+      "items": [
+        {
+          "prompt": "<p>In einem Modell Erfolg ~ Erfahrung (0 = niedrig, 1 = hoch) × Konfrontationsbereitschaft wird für die Konfrontationsbereitschaft eine Steigung ausgegeben. Für welche Gruppe gilt sie?</p>",
+          "options": [
+            {
+              "text": "für die Referenzkategorie (niedrige Erfahrung)",
+              "correct": true,
+              "explanation": "Bei einem Modell mit Interaktion bezieht sich die Steigung des stetigen Prädiktors auf die mit 0 kodierte Gruppe."
+            },
+            {
+              "text": "für die Gruppe mit hoher Erfahrung",
+              "correct": false,
+              "explanation": "Dafür müsste die Referenzkategorie getauscht werden."
+            },
+            {
+              "text": "für beide Gruppen gemittelt",
+              "correct": false,
+              "explanation": "Im Modell mit Interaktion ist sie die Steigung der Referenzgruppe."
+            },
+            {
+              "text": "für keine Gruppe – sie ist der Interaktionseffekt",
+              "correct": false,
+              "explanation": "Der Interaktionseffekt ist der Unterschied der Steigungen (b₃)."
+            }
+          ]
+        },
+        {
+          "prompt": "<p>Was prüft der Signifikanztest des Interaktionsterms in einem Modell mit dichotomem Moderator und stetiger UV?</p>",
+          "options": [
+            {
+              "text": "ob sich die Steigungen der beiden Gruppen signifikant unterscheiden",
+              "correct": true,
+              "explanation": "Er prüft nicht, ob die Steigung der Nicht-Referenzgruppe von 0 verschieden ist."
+            },
+            {
+              "text": "ob die Steigung der Nicht-Referenzgruppe von 0 verschieden ist",
+              "correct": false,
+              "explanation": "Dafür müsste man die Referenzkategorie tauschen."
+            },
+            {
+              "text": "ob die Gruppenmittelwerte gleich sind",
+              "correct": false,
+              "explanation": "Das betrifft den Haupteffekt der Gruppe."
+            },
+            {
+              "text": "ob das Gesamtmodell signifikant ist",
+              "correct": false,
+              "explanation": "Das prüft der Omnibustest des Gesamtmodells."
+            }
+          ]
+        },
+        {
+          "prompt": "<p>Man möchte wissen, ob die Steigung bei hoher Erfahrung (bisher kodiert mit 1) signifikant von 0 verschieden ist. Was tut man?</p>",
+          "options": [
+            {
+              "text": "die Referenzkategorie tauschen, so dass hohe Erfahrung = 0 ist",
+              "correct": true,
+              "explanation": "Dann beziehen sich Y-Achsenabschnitt und Steigung auf hohe Erfahrung."
+            },
+            {
+              "text": "den Interaktionsterm entfernen",
+              "correct": false,
+              "explanation": "Dann ließe sich die Moderation nicht mehr prüfen."
+            },
+            {
+              "text": "den p-Wert des Interaktionsterms halbieren",
+              "correct": false,
+              "explanation": "Das prüft eine andere Hypothese."
+            },
+            {
+              "text": "den Prädiktor zentrieren",
+              "correct": false,
+              "explanation": "Zentrieren hilft bei stetigen Prädiktoren ohne sinnvollen Nullpunkt."
+            }
+          ]
+        },
+        {
+          "prompt": "<p>Bei signifikanter Interaktion fällt der Haupteffekt der Konfrontationsbereitschaft im Omnibustest viel schwächer aus. Laut Vorlesung liegt das daran, dass …</p>",
+          "options": [
+            {
+              "text": "der Effekt in beiden Gruppen gegenläufig ist (disordinale Interaktion).",
+              "correct": true,
+              "explanation": "Bei signifikanter Interaktion müssen Haupteffekte vorsichtig interpretiert werden."
+            },
+            {
+              "text": "die Konfrontationsbereitschaft nicht zentriert wurde.",
+              "correct": false,
+              "explanation": "Die Zentrierung betrifft die Interpretation des Nullpunkts, nicht gegenläufige Effekte."
+            },
+            {
+              "text": "die Stichprobe zu groß ist.",
+              "correct": false,
+              "explanation": "Eine größere Stichprobe macht Effekte eher signifikant."
+            },
+            {
+              "text": "Multikollinearität vorliegt.",
+              "correct": false,
+              "explanation": "Der Grund sind gegenläufige Steigungen in den Gruppen."
+            }
+          ]
+        }
+      ]
     },
     {
       "id": "qm2.e07.steigung",
@@ -103,12 +402,203 @@
       "pool": "qm2/pools/inter_ds.json"
     },
     {
+      "id": "qm2.e07.zentrierung",
+      "type": "single",
+      "topic": "Zentrierung",
+      "competency": "interaktion",
+      "items": [
+        {
+          "prompt": "<p>Im Modell Erfolg ~ Erfahrung × IQ ist der Effekt der Erfahrung nicht signifikant, obwohl er im Omnibustest deutlich ist. Was ist laut Vorlesung die Ursache?</p>",
+          "options": [
+            {
+              "text": "Die Steigung der Erfahrung gilt für IQ = 0, und IQ = 0 ist kein sinnvoller Wert.",
+              "correct": true,
+              "explanation": "Lösung: den IQ zentrieren."
+            },
+            {
+              "text": "Erfahrung hat in Wahrheit keinen Effekt.",
+              "correct": false,
+              "explanation": "Der Omnibustest zeigt, dass Erfahrung signifikant Varianz erklärt."
+            },
+            {
+              "text": "Die Stichprobe ist zu klein.",
+              "correct": false,
+              "explanation": "Die Ursache ist der fehlende sinnvolle Nullpunkt des IQ."
+            },
+            {
+              "text": "IQ und Erfahrung korrelieren perfekt.",
+              "correct": false,
+              "explanation": "Das ist hier nicht die Ursache."
+            }
+          ]
+        },
+        {
+          "prompt": "<p>Der IQ (M = 100) wird zentriert. Welchen Wert hat eine Person mit IQ 112 danach?</p>",
+          "options": [
+            {
+              "text": "12",
+              "correct": true,
+              "explanation": "x_zentriert = x − x̄ = 112 − 100 = 12, also 12 Einheiten über dem Durchschnitt."
+            },
+            {
+              "text": "112",
+              "correct": false,
+              "explanation": "Beim Zentrieren wird der Mittelwert abgezogen."
+            },
+            {
+              "text": "0.8",
+              "correct": false,
+              "explanation": "Das wäre eine z-Standardisierung (12 / 15); zentriert wird nur durch Abziehen des Mittelwerts."
+            },
+            {
+              "text": "−12",
+              "correct": false,
+              "explanation": "Werte über dem Mittelwert werden positiv."
+            }
+          ]
+        },
+        {
+          "prompt": "<p>Nach dem Zentrieren aller stetigen Prädiktoren: Wie ist der Y-Achsenabschnitt zu interpretieren?</p>",
+          "options": [
+            {
+              "text": "als erwarteter Wert der AV für eine Person mit durchschnittlichen Werten auf den Prädiktoren",
+              "correct": true,
+              "explanation": "Der Mittelwert ist der neue Nullpunkt."
+            },
+            {
+              "text": "als erwarteter Wert der AV bei Prädiktorwerten von 0 in der Originalmetrik",
+              "correct": false,
+              "explanation": "Nach dem Zentrieren entspricht 0 dem Mittelwert."
+            },
+            {
+              "text": "als Steigung der Interaktion",
+              "correct": false,
+              "explanation": "Die Interaktion hat einen eigenen Koeffizienten."
+            },
+            {
+              "text": "Er ist nach dem Zentrieren nicht mehr interpretierbar.",
+              "correct": false,
+              "explanation": "Er wird durch das Zentrieren gerade sinnvoll interpretierbar."
+            }
+          ]
+        }
+      ]
+    },
+    {
       "id": "qm2.e07.diskret_diskret",
       "type": "numeric",
       "topic": "Interaktion diskret x diskret",
       "competency": "interaktion",
       "generator": "interDdMean",
       "pool": "qm2/pools/inter_dd.json"
+    },
+    {
+      "id": "qm2.e07.koeffizienten_lesen",
+      "type": "single",
+      "topic": "Koeffizienten interpretieren",
+      "competency": "interaktion",
+      "items": [
+        {
+          "prompt": "<p>Testergebnis ~ Lernstrategie (A = 0, B = 1) × Motivation (niedrig = 0, hoch = 1): a = 59.72, b_Strategie = 9.42, b_Motivation = 5.53, b_Interaktion = 5.85. Welcher Mittelwert wird für Strategie B mit hoher Motivation geschätzt?</p>",
+          "options": [
+            {
+              "text": "80.52",
+              "correct": true,
+              "explanation": "59.72 + 9.42 + 5.53 + 5.85 = 80.52."
+            },
+            {
+              "text": "74.67",
+              "correct": false,
+              "explanation": "Der Interaktionsterm (5.85) muss mit addiert werden."
+            },
+            {
+              "text": "69.14",
+              "correct": false,
+              "explanation": "Das ist der Mittelwert für Strategie B mit niedriger Motivation."
+            },
+            {
+              "text": "65.25",
+              "correct": false,
+              "explanation": "Das ist der Mittelwert für Strategie A mit hoher Motivation."
+            }
+          ]
+        },
+        {
+          "prompt": "<p>Im selben Modell: Was bedeutet der Y-Achsenabschnitt a = 59.72?</p>",
+          "options": [
+            {
+              "text": "das durchschnittliche Testergebnis mit Lernstrategie A und niedriger Motivation (Referenzgruppe)",
+              "correct": true,
+              "explanation": "a gilt, wenn beide Dummy-Variablen 0 sind."
+            },
+            {
+              "text": "das Gesamtmittel aller Personen",
+              "correct": false,
+              "explanation": "a ist der Mittelwert der Referenzgruppe."
+            },
+            {
+              "text": "den Unterschied zwischen Strategie A und B",
+              "correct": false,
+              "explanation": "Das beschreibt b_Strategie (bei niedriger Motivation)."
+            },
+            {
+              "text": "das Testergebnis bei hoher Motivation",
+              "correct": false,
+              "explanation": "Hohe Motivation ist mit 1 kodiert."
+            }
+          ]
+        },
+        {
+          "prompt": "<p>Depressivität ~ Schlafqualität × Therapiegruppe (Warteliste = 0, Psychotherapie = 1): b_Schlaf = −2.27, b_Interaktion = −1.64. Wie stark sinkt die erwartete Depressivität in der Psychotherapiegruppe pro Einheit Schlafqualität?</p>",
+          "options": [
+            {
+              "text": "um 3.91 Einheiten",
+              "correct": true,
+              "explanation": "Steigung der Psychotherapiegruppe = −2.27 + (−1.64) = −3.91."
+            },
+            {
+              "text": "um 2.27 Einheiten",
+              "correct": false,
+              "explanation": "Das ist die Steigung der Referenzgruppe (Warteliste)."
+            },
+            {
+              "text": "um 1.64 Einheiten",
+              "correct": false,
+              "explanation": "Das ist der Unterschied der Steigungen, nicht die Steigung selbst."
+            },
+            {
+              "text": "um 0.63 Einheiten",
+              "correct": false,
+              "explanation": "Die Steigungen werden addiert, nicht voneinander abgezogen."
+            }
+          ]
+        },
+        {
+          "prompt": "<p>Depressivität ~ Kindheitstrauma × Resilienz (beide zentriert), Interaktion b = −0.06 (signifikant), Kindheitstrauma b = 0.13. Wie ist die Interaktion inhaltlich zu interpretieren?</p>",
+          "options": [
+            {
+              "text": "Mit zunehmender Resilienz wird der positive Zusammenhang zwischen Kindheitstrauma und Depressivität schwächer.",
+              "correct": true,
+              "explanation": "Resilienz wirkt als Moderator und schwächt den Zusammenhang ab."
+            },
+            {
+              "text": "Kindheitstrauma senkt die Depressivität.",
+              "correct": false,
+              "explanation": "b = 0.13: Mehr Kindheitstrauma geht mit höherer Depressivität einher."
+            },
+            {
+              "text": "Resilienz hat keinen Einfluss.",
+              "correct": false,
+              "explanation": "Die signifikante Interaktion zeigt, dass Resilienz den Zusammenhang verändert."
+            },
+            {
+              "text": "Je mehr Kindheitstrauma, desto mehr Resilienz.",
+              "correct": false,
+              "explanation": "Der Interaktionsterm beschreibt keinen Zusammenhang zwischen den Prädiktoren."
+            }
+          ]
+        }
+      ]
     },
     {
       "id": "qm2.e07.stetig_stetig",

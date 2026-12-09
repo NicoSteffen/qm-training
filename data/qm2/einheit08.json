@@ -87,6 +87,114 @@
       ]
     },
     {
+      "id": "qm2.e08.varianzquellen",
+      "type": "single",
+      "topic": "Varianzzerlegung mit Messwiederholung",
+      "competency": "anova",
+      "items": [
+        {
+          "prompt": "<p>Welche zusätzliche Varianzquelle berücksichtigt die ANOVA mit Messwiederholung gegenüber der ANOVA ohne Messwiederholung?</p>",
+          "options": [
+            {
+              "text": "die Personenvarianz (Unterschiede zwischen den Personen, z. B. Persönlichkeit, Motivation)",
+              "correct": true,
+              "explanation": "σ²_gesamt = σ²_Vpn + σ²_Zeit + σ²_Res."
+            },
+            {
+              "text": "die Varianz zwischen Gruppen",
+              "correct": false,
+              "explanation": "Bei reiner Messwiederholung gibt es keine unabhängigen Gruppen."
+            },
+            {
+              "text": "die Varianz der Kovariaten",
+              "correct": false,
+              "explanation": "Kovariaten gehören zur Regression."
+            },
+            {
+              "text": "die Interaktion zweier Gruppenfaktoren",
+              "correct": false,
+              "explanation": "Hier gibt es nur einen Messwiederholungsfaktor."
+            }
+          ]
+        },
+        {
+          "prompt": "<p>Woraus wird die Residualvarianz bei der ANOVA mit Messwiederholung geschätzt?</p>",
+          "options": [
+            {
+              "text": "aus der Wechselwirkung zwischen Messwiederholungsfaktor und Personenfaktor (A × Vpn)",
+              "correct": true,
+              "explanation": "Die beobachteten Werte werden mit den aufgrund von Zeitpunkt- und Personenmittelwerten erwarteten Werten verglichen."
+            },
+            {
+              "text": "aus der Varianz innerhalb unabhängiger Gruppen",
+              "correct": false,
+              "explanation": "Die Messungen sind abhängig; es gibt keine unabhängigen Gruppen."
+            },
+            {
+              "text": "aus der Personenvarianz",
+              "correct": false,
+              "explanation": "Die Personenvarianz ist eine eigene Varianzquelle und geht nicht in den F-Bruch ein."
+            },
+            {
+              "text": "aus den Abweichungen der Zeitpunktmittelwerte vom Gesamtmittelwert",
+              "correct": false,
+              "explanation": "Daraus wird die systematische Varianz des Zeiteffekts geschätzt."
+            }
+          ]
+        },
+        {
+          "prompt": "<p>Gesamtmittelwert Ḡ = 15.6, Mittelwert zu t₁ = 10.4, Mittelwert von Person 1 über alle Zeitpunkte = 16.67. Welcher Wert ist für Person 1 zu t₁ zu erwarten?</p>",
+          "options": [
+            {
+              "text": "11.47",
+              "correct": true,
+              "explanation": "x_erwartet = Āᵢ + P̄ₘ − Ḡ = 10.4 + 16.67 − 15.6 = 11.47."
+            },
+            {
+              "text": "13.54",
+              "correct": false,
+              "explanation": "Das ist der Mittelwert aus 10.4 und 16.67; der Gesamtmittelwert muss abgezogen werden."
+            },
+            {
+              "text": "27.07",
+              "correct": false,
+              "explanation": "10.4 + 16.67 – der Gesamtmittelwert fehlt noch."
+            },
+            {
+              "text": "15.6",
+              "correct": false,
+              "explanation": "Das ist der Gesamtmittelwert."
+            }
+          ]
+        },
+        {
+          "prompt": "<p>Warum hat die ANOVA mit Messwiederholung meist eine höhere Teststärke als eine ANOVA mit unabhängigen Gruppen?</p>",
+          "options": [
+            {
+              "text": "Unterschiede zwischen den Personen werden als eigene Varianzquelle herausgerechnet und verkleinern nicht den Nenner des F-Bruchs.",
+              "correct": true,
+              "explanation": "Sie kann zusätzlich zur Effektvarianz auch Personenvarianz aufklären."
+            },
+            {
+              "text": "Weil die Messungen unabhängig voneinander sind.",
+              "correct": false,
+              "explanation": "Die Messungen sind gerade abhängig."
+            },
+            {
+              "text": "Weil das α automatisch größer ist.",
+              "correct": false,
+              "explanation": "α wird vorab festgelegt."
+            },
+            {
+              "text": "Weil keine Voraussetzungen geprüft werden müssen.",
+              "correct": false,
+              "explanation": "Zusätzlich muss sogar die Sphärizität geprüft werden."
+            }
+          ]
+        }
+      ]
+    },
+    {
       "id": "qm2.e08.rm_rechnen",
       "type": "numeric",
       "topic": "ANOVA mit Messwiederholung",
@@ -98,12 +206,203 @@
       ]
     },
     {
+      "id": "qm2.e08.f_test_rm",
+      "type": "single",
+      "topic": "F-Test mit Messwiederholung",
+      "competency": "anova",
+      "items": [
+        {
+          "prompt": "<p>Eine ANOVA mit Messwiederholung hat p = 3 Messzeitpunkte und n = 5 Personen. Welche Freiheitsgrade hat der F-Test des Zeiteffekts?</p>",
+          "options": [
+            {
+              "text": "F(2, 8)",
+              "correct": true,
+              "explanation": "df_A = p − 1 = 2; df_A×Vpn = (p − 1) · (n − 1) = 2 · 4 = 8."
+            },
+            {
+              "text": "F(2, 12)",
+              "correct": false,
+              "explanation": "12 = p · (n − 1) wäre df_innerhalb bei unabhängigen Gruppen."
+            },
+            {
+              "text": "F(3, 5)",
+              "correct": false,
+              "explanation": "Es gilt df_A = p − 1 und df_Res = (p − 1) · (n − 1)."
+            },
+            {
+              "text": "F(2, 14)",
+              "correct": false,
+              "explanation": "14 = N − 1 bei 15 Messwerten; das ist nicht df_Res."
+            }
+          ]
+        },
+        {
+          "prompt": "<p>Wie lautet die Nullhypothese einer ANOVA mit Messwiederholung über drei Zeitpunkte?</p>",
+          "options": [
+            {
+              "text": "μ_t1 = μ_t2 = μ_t3",
+              "correct": true,
+              "explanation": "Alle Zeitpunkte werden auf einmal verglichen (Omnibustest)."
+            },
+            {
+              "text": "μ_t1 < μ_t2 < μ_t3",
+              "correct": false,
+              "explanation": "Eine Rangfolge wäre gerichtet; die H₁ der ANOVA ist ungerichtet."
+            },
+            {
+              "text": "μ_t1 = μ_t2 (nur die ersten beiden Zeitpunkte)",
+              "correct": false,
+              "explanation": "Das wäre die H₀ eines einzelnen abhängigen t-Tests."
+            },
+            {
+              "text": "Die Messwerte sind unabhängig.",
+              "correct": false,
+              "explanation": "Das ist keine Hypothese – und bei Messwiederholung gerade nicht der Fall."
+            }
+          ]
+        },
+        {
+          "prompt": "<p>Eine ANOVA mit Messwiederholung über drei Zeitpunkte ist signifikant. Was bedeutet das inhaltlich?</p>",
+          "options": [
+            {
+              "text": "Zwischen mindestens zwei Messzeitpunkten gibt es einen signifikanten Unterschied.",
+              "correct": true,
+              "explanation": "Welche Zeitpunkte sich unterscheiden, zeigen Post-hoc-Vergleiche."
+            },
+            {
+              "text": "Alle drei Zeitpunkte unterscheiden sich signifikant voneinander.",
+              "correct": false,
+              "explanation": "Das zeigen erst Post-hoc-Tests."
+            },
+            {
+              "text": "Die Werte steigen linear an.",
+              "correct": false,
+              "explanation": "Die ANOVA prüft keinen bestimmten Verlauf."
+            },
+            {
+              "text": "Die Personen unterscheiden sich signifikant voneinander.",
+              "correct": false,
+              "explanation": "Geprüft wird der Zeiteffekt, nicht die Personenvarianz."
+            }
+          ]
+        },
+        {
+          "prompt": "<p>Die ANOVA mit Messwiederholung ist eine Erweiterung welches Tests?</p>",
+          "options": [
+            {
+              "text": "des abhängigen t-Tests",
+              "correct": true,
+              "explanation": "Sie vergleicht ≥ 2 Messzeitpunkte simultan."
+            },
+            {
+              "text": "des unabhängigen t-Tests",
+              "correct": false,
+              "explanation": "Die einfaktorielle ANOVA ohne Messwiederholung erweitert den unabhängigen t-Test."
+            },
+            {
+              "text": "des χ²-Tests",
+              "correct": false,
+              "explanation": "Der χ²-Test vergleicht Häufigkeiten."
+            },
+            {
+              "text": "des Levene-Tests",
+              "correct": false,
+              "explanation": "Der Levene-Test prüft eine Voraussetzung."
+            }
+          ]
+        }
+      ]
+    },
+    {
       "id": "qm2.e08.rm_output",
       "type": "output",
       "topic": "ANOVA mit Messwiederholung",
       "competency": "anova",
       "generator": "rmOutput",
       "pool": "qm2/pools/rm.json"
+    },
+    {
+      "id": "qm2.e08.voraussetzungen_rm",
+      "type": "multiple",
+      "topic": "Voraussetzungen",
+      "competency": "voraussetzungen",
+      "items": [
+        {
+          "prompt": "<p>Welche Aussagen zu den Voraussetzungen der ANOVA mit Messwiederholung treffen zu?</p>",
+          "options": [
+            {
+              "text": "Die AV ist intervallskaliert.",
+              "correct": true,
+              "explanation": "Wie bei der ANOVA ohne Messwiederholung."
+            },
+            {
+              "text": "Das Merkmal ist in der Population normalverteilt.",
+              "correct": true,
+              "explanation": "Wie bei der ANOVA ohne Messwiederholung."
+            },
+            {
+              "text": "Zusätzlich wird die Sphärizität geprüft.",
+              "correct": true,
+              "explanation": "Diese Voraussetzung kommt neu hinzu."
+            },
+            {
+              "text": "Die Messwerte in allen Bedingungen müssen unabhängig sein.",
+              "correct": false,
+              "explanation": "Diese Voraussetzung gilt hier nicht – die Daten sind explizit abhängig."
+            }
+          ]
+        },
+        {
+          "prompt": "<p>Welche Aussagen zur Prüfung der Sphärizität treffen laut Vorlesung zu?</p>",
+          "options": [
+            {
+              "text": "Sie wird mit dem Mauchly-Test geprüft.",
+              "correct": true,
+              "explanation": "Ein signifikanter Mauchly-Test spricht gegen Sphärizität."
+            },
+            {
+              "text": "Sie muss erst ab mehr als zwei Messzeitpunkten getestet werden.",
+              "correct": true,
+              "explanation": "Bei zwei Zeitpunkten gibt es nur eine Korrelation."
+            },
+            {
+              "text": "Bei Verletzung kann der Zeiteffekt überschätzt werden.",
+              "correct": true,
+              "explanation": "Es würden ggf. signifikante Ergebnisse gefunden, wo kein Effekt existiert."
+            },
+            {
+              "text": "Ein nicht signifikanter Mauchly-Test zeigt eine Verletzung an.",
+              "correct": false,
+              "explanation": "Verletzt ist die Sphärizität bei einem signifikanten Mauchly-Test."
+            }
+          ]
+        },
+        {
+          "prompt": "<p>Bei 4 Messzeitpunkten ist der Mauchly-Test signifikant, Greenhouse-Geisser-ε = 0.81. Welche Aussagen treffen zu?</p>",
+          "options": [
+            {
+              "text": "Die Huynh-Feldt-Korrektur wird verwendet.",
+              "correct": true,
+              "explanation": "Nach Box gilt: ε ≥ 0.75 → Huynh-Feldt (liberaler)."
+            },
+            {
+              "text": "Die Untergrenze von ε liegt hier bei 1/3.",
+              "correct": true,
+              "explanation": "Untergrenze: ε = 1 / (p − 1) = 1/3."
+            },
+            {
+              "text": "Die Greenhouse-Geisser-Korrektur wird verwendet.",
+              "correct": false,
+              "explanation": "Greenhouse-Geisser (strenger) ist für ε < 0.75 vorgesehen."
+            },
+            {
+              "text": "Je größer ε, desto stärker ist die Verletzung.",
+              "correct": false,
+              "explanation": "Kleineres ε bedeutet stärkere Verletzung."
+            }
+          ]
+        }
+      ]
     },
     {
       "id": "qm2.e08.wert_finden",
@@ -121,6 +420,114 @@
       "competency": "effektstaerke",
       "generator": "rmEta",
       "pool": "qm2/pools/rm.json"
+    },
+    {
+      "id": "qm2.e08.effekt_format",
+      "type": "single",
+      "topic": "Effektstärke und Datenformat",
+      "competency": "effektstaerke",
+      "items": [
+        {
+          "prompt": "<p>Eine ANOVA mit Messwiederholung berichtet η²_p = .86. Wie ist das zu interpretieren?</p>",
+          "options": [
+            {
+              "text": "86 % der Varianz werden auf Stichprobenebene durch den Messwiederholungsfaktor aufgeklärt; ein starker Effekt.",
+              "correct": true,
+              "explanation": "η²_p = QS_A / (QS_A + QS_A×Vpn)."
+            },
+            {
+              "text": "86 % der Personen haben sich verbessert.",
+              "correct": false,
+              "explanation": "η²_p bezieht sich auf Varianz, nicht auf Personen."
+            },
+            {
+              "text": "Die Wahrscheinlichkeit für die H₀ beträgt 86 %.",
+              "correct": false,
+              "explanation": "η²_p ist keine Wahrscheinlichkeit."
+            },
+            {
+              "text": "Der Effekt ist klein.",
+              "correct": false,
+              "explanation": ".86 ist ein sehr großer Effekt."
+            }
+          ]
+        },
+        {
+          "prompt": "<p>Wie wird η²_p bei der ANOVA mit Messwiederholung berechnet?</p>",
+          "options": [
+            {
+              "text": "QS_A / (QS_A + QS_A×Vpn)",
+              "correct": true,
+              "explanation": "Die Personenvarianz geht nicht in den Nenner ein."
+            },
+            {
+              "text": "QS_A / QS_gesamt",
+              "correct": false,
+              "explanation": "Das wäre ein nicht-partielles η²; bei Messwiederholung wird das partielle Maß verwendet."
+            },
+            {
+              "text": "QS_Vpn / QS_gesamt",
+              "correct": false,
+              "explanation": "Die Personenvarianz ist nicht der interessierende Effekt."
+            },
+            {
+              "text": "F / N",
+              "correct": false,
+              "explanation": "So wird η²_p nicht berechnet."
+            }
+          ]
+        },
+        {
+          "prompt": "<p>Ein Datensatz hat pro Person eine Zeile mit den Spalten ID, t1, t2, t3. In welchem Format liegt er vor?</p>",
+          "options": [
+            {
+              "text": "im Wide-Format",
+              "correct": true,
+              "explanation": "Jede Person hat eine Zeile, jede Messung eine eigene Spalte."
+            },
+            {
+              "text": "im Long-Format",
+              "correct": false,
+              "explanation": "Im Long-Format hat jede Person mehrere Zeilen und es gibt eine Zeit-Variable."
+            },
+            {
+              "text": "in einer Kreuztabelle",
+              "correct": false,
+              "explanation": "Eine Kreuztabelle enthält Häufigkeiten."
+            },
+            {
+              "text": "in einer Korrelationsmatrix",
+              "correct": false,
+              "explanation": "Eine Korrelationsmatrix enthält Korrelationen zwischen Variablen."
+            }
+          ]
+        },
+        {
+          "prompt": "<p>Was muss ein Datensatz im Long-Format für eine ANOVA mit Messwiederholung enthalten?</p>",
+          "options": [
+            {
+              "text": "eine ID-Variable, die jede Zeile einer Person zuordnet, und eine Variable wie Zeit, die angibt, warum es mehrere Werte pro Person gibt",
+              "correct": true,
+              "explanation": "Beides wird in der Vorlesung als wichtig genannt."
+            },
+            {
+              "text": "für jede Messung eine eigene Spalte",
+              "correct": false,
+              "explanation": "Das kennzeichnet das Wide-Format."
+            },
+            {
+              "text": "genau eine Zeile pro Person",
+              "correct": false,
+              "explanation": "Das kennzeichnet das Wide-Format."
+            },
+            {
+              "text": "keine ID-Variable, weil die Reihenfolge reicht",
+              "correct": false,
+              "explanation": "Ohne ID lassen sich die Zeilen nicht eindeutig zuordnen."
+            }
+          ]
+        }
+      ]
     },
     {
       "id": "qm2.e08.rm_apa",

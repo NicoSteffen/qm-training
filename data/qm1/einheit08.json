@@ -171,6 +171,139 @@
               "explanation": "Bei verletzter Voraussetzung entspricht das reale α nicht dem vorgegebenen."
             }
           ]
+        },
+        {
+          "prompt": "<p>Was gilt laut Vorlesung, wenn eine oder mehrere Voraussetzungen des t-Tests für unabhängige Stichproben verletzt sind?</p>",
+          "options": [
+            {
+              "text": "Es liegt keine t-Verteilung vor.",
+              "correct": true,
+              "explanation": "Die Prüfgröße folgt dann nicht mehr der t-Verteilung."
+            },
+            {
+              "text": "Das reale α entspricht nicht dem vorgegebenen α; es kann zu Fehlentscheidungen kommen.",
+              "correct": true,
+              "explanation": "Genau das sind die genannten Folgen verletzter Voraussetzungen."
+            },
+            {
+              "text": "Sind alle Voraussetzungen erfüllt, ist der t-Test der mächtigste Test zum Vergleich zweier unabhängiger Stichproben.",
+              "correct": true,
+              "explanation": "So steht es in der Vorlesung."
+            },
+            {
+              "text": "Verletzte Voraussetzungen machen den Test automatisch signifikant.",
+              "correct": false,
+              "explanation": "Verletzte Voraussetzungen verzerren α und β in unbekannte Richtung; sie führen nicht automatisch zu Signifikanz."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "qm1.e08.voraussetzungen_pruefen",
+      "type": "single",
+      "topic": "Voraussetzungen",
+      "competency": "ttest",
+      "items": [
+        {
+          "prompt": "<p>Wie wird die Voraussetzung „Normalverteilung in beiden Populationen“ geprüft?</p>",
+          "options": [
+            {
+              "text": "grafisch (Histogramm, QQ-Plot) oder mit einem Signifikanztest wie dem Shapiro-Wilk-Test",
+              "correct": true,
+              "explanation": "Die Normalverteilung wird anhand der Stichprobe geprüft – grafisch oder per Test (Shapiro-Wilk, Kolmogorov-Smirnov)."
+            },
+            {
+              "text": "mit dem Levene-Test (F-Test)",
+              "correct": false,
+              "explanation": "Der Levene-Test prüft die Homogenität der Varianzen."
+            },
+            {
+              "text": "anhand des Studiendesigns",
+              "correct": false,
+              "explanation": "Anhand des Designs wird die Unabhängigkeit der Stichproben beurteilt."
+            },
+            {
+              "text": "anhand des Messinstruments",
+              "correct": false,
+              "explanation": "Anhand des Messinstruments wird beurteilt, ob die AV metrisch ist."
+            }
+          ]
+        },
+        {
+          "prompt": "<p>Der Shapiro-Wilk-Test für eine Gruppe ist signifikant. Was bedeutet das?</p>",
+          "options": [
+            {
+              "text": "Die Normalverteilungsannahme ist verletzt.",
+              "correct": true,
+              "explanation": "Wenn der Test signifikant ist, ist die NV-Annahme verletzt."
+            },
+            {
+              "text": "Die Daten sind normalverteilt.",
+              "correct": false,
+              "explanation": "Umgekehrt: Ein signifikanter Test spricht gegen die Normalverteilung."
+            },
+            {
+              "text": "Die Varianzen sind homogen.",
+              "correct": false,
+              "explanation": "Der Shapiro-Wilk-Test prüft die Normalverteilung, nicht die Varianzen."
+            },
+            {
+              "text": "Der t-Test ist signifikant.",
+              "correct": false,
+              "explanation": "Der Shapiro-Wilk-Test prüft nur eine Voraussetzung, nicht die Hypothese des t-Tests."
+            }
+          ]
+        },
+        {
+          "prompt": "<p>Wie wird die Voraussetzung „unabhängige Stichproben“ geprüft?</p>",
+          "options": [
+            {
+              "text": "ohne formellen Test, anhand der Kenntnis des Studiendesigns (z. B. liegt eine Messwiederholung vor?)",
+              "correct": true,
+              "explanation": "Für die Unabhängigkeit gibt es keinen formellen Test."
+            },
+            {
+              "text": "mit dem Shapiro-Wilk-Test",
+              "correct": false,
+              "explanation": "Der Shapiro-Wilk-Test prüft die Normalverteilung."
+            },
+            {
+              "text": "mit dem Levene-Test",
+              "correct": false,
+              "explanation": "Der Levene-Test prüft die Varianzhomogenität."
+            },
+            {
+              "text": "über die Korrelation der Mittelwerte",
+              "correct": false,
+              "explanation": "Die Unabhängigkeit ergibt sich aus dem Design, nicht aus einer Berechnung."
+            }
+          ]
+        },
+        {
+          "prompt": "<p>Wie wird die Voraussetzung „homogene Varianzen“ geprüft?</p>",
+          "options": [
+            {
+              "text": "mit dem Levene-Test (F-Test)",
+              "correct": true,
+              "explanation": "Der F-Test vergleicht zwei unabhängige Varianzen; die größere steht im Zähler."
+            },
+            {
+              "text": "mit dem Shapiro-Wilk-Test",
+              "correct": false,
+              "explanation": "Der Shapiro-Wilk-Test prüft die Normalverteilung."
+            },
+            {
+              "text": "anhand des Messinstruments",
+              "correct": false,
+              "explanation": "Anhand des Messinstruments wird beurteilt, ob die AV metrisch ist."
+            },
+            {
+              "text": "Sie muss nicht geprüft werden, wenn die Gruppen gleich groß sind.",
+              "correct": false,
+              "explanation": "Auch bei gleich großen Gruppen wird die Varianzhomogenität geprüft."
+            }
+          ]
         }
       ]
     },
@@ -229,6 +362,31 @@
               "explanation": "Bei geschätzter Varianz nutzt man die t-Verteilung."
             }
           ]
+        },
+        {
+          "prompt": "<p>Dieselbe Mittelwertsdifferenz wird einmal einseitig (in der vorhergesagten Richtung) und einmal zweiseitig getestet, jeweils mit α = .05. Was gilt?</p>",
+          "options": [
+            {
+              "text": "Einseitig wird sie leichter signifikant, weil der Betrag von t_krit kleiner ist.",
+              "correct": true,
+              "explanation": "Beim einseitigen Test liegen die gesamten 5 % auf der vorhergesagten Seite; der Ablehnungsbereich ist dort größer."
+            },
+            {
+              "text": "Zweiseitig wird sie leichter signifikant, weil es zwei Ablehnungsbereiche gibt.",
+              "correct": false,
+              "explanation": "Jeder der beiden Bereiche umfasst nur 2,5 %; der kritische Wert liegt daher weiter außen."
+            },
+            {
+              "text": "Es gibt keinen Unterschied, weil α gleich ist.",
+              "correct": false,
+              "explanation": "Die Aufteilung von α auf eine oder zwei Seiten verändert den kritischen Wert."
+            },
+            {
+              "text": "Einseitig ist der Test immer signifikant, unabhängig von der Richtung.",
+              "correct": false,
+              "explanation": "Die Mittelwertsdifferenz muss in der vorhergesagten Richtung auftreten."
+            }
+          ]
         }
       ]
     },
@@ -269,6 +427,89 @@
         "In einer Studie zur Wirksamkeit eines Entspannungstrainings wurde ein Stresswert erhoben.",
         "In einem Experiment zur Emotionsinduktion wurde die Stimmung auf einer Skala erfasst.",
         "In einer Therapieevaluation wurde die Symptombelastung gemessen."
+      ]
+    },
+    {
+      "id": "qm1.e08.abhaengig_prinzip",
+      "type": "multiple",
+      "topic": "Abhängiger t-Test",
+      "competency": "ttest",
+      "items": [
+        {
+          "prompt": "<p>Welche Aussagen zum abhängigen t-Test treffen zu?</p>",
+          "options": [
+            {
+              "text": "Er betrachtet die Differenz der Werte jeder einzelnen Person.",
+              "correct": true,
+              "explanation": "Statt der Mittelwerte beider Zeitpunkte geht die Differenz dᵢ jeder Person in die Auswertung ein."
+            },
+            {
+              "text": "Allgemeine Unterschiede zwischen Personen, die zu beiden Zeitpunkten wirken, gehen nicht mit ein.",
+              "correct": true,
+              "explanation": "Durch die Differenzbildung fallen stabile Personenunterschiede heraus."
+            },
+            {
+              "text": "Die Freiheitsgrade betragen df = N − 1 (Anzahl der Messwertpaare − 1).",
+              "correct": true,
+              "explanation": "So werden die df beim abhängigen t-Test berechnet."
+            },
+            {
+              "text": "Die Freiheitsgrade betragen df = n₁ + n₂ − 2.",
+              "correct": false,
+              "explanation": "Das gilt für den unabhängigen t-Test."
+            }
+          ]
+        },
+        {
+          "prompt": "<p>In einer Studie wird die Anzahl richtiger Sequenzen in einer motorischen Aufgabe bei denselben 36 Personen zu t₀ und t₁ gemessen. Welche Aussagen treffen zu?</p>",
+          "options": [
+            {
+              "text": "Der relevante Effekt ist der Mittelwert der Differenzen x̄_d.",
+              "correct": true,
+              "explanation": "x̄_d = Σdᵢ / N."
+            },
+            {
+              "text": "Der Standardfehler der Differenzen ist σ̂_d / √N.",
+              "correct": true,
+              "explanation": "σ̂_x̄d = σ̂_d / √N."
+            },
+            {
+              "text": "Die ungerichtete Nullhypothese lautet μ_d = 0.",
+              "correct": true,
+              "explanation": "Kein Unterschied zwischen den Messzeitpunkten bedeutet eine mittlere Differenz von 0."
+            },
+            {
+              "text": "Es handelt sich um unabhängige Stichproben, weil zwei Zeitpunkte verglichen werden.",
+              "correct": false,
+              "explanation": "Dieselben Personen wurden zweimal gemessen – die Werte lassen sich paarweise zuordnen, die Stichproben sind abhängig."
+            }
+          ]
+        },
+        {
+          "prompt": "<p>Welche der folgenden Situationen erfordern einen abhängigen t-Test?</p>",
+          "options": [
+            {
+              "text": "Ehepaare werden hinsichtlich ihrer Beziehungszufriedenheit verglichen (Partner A vs. Partner B).",
+              "correct": true,
+              "explanation": "Bei Paaren lassen sich die Elemente der zwei Stichproben paarweise zuordnen."
+            },
+            {
+              "text": "Je zwei Personen mit gleicher Punktzahl im Vortest werden zu Paaren zusammengefasst und unterschiedlichen Bedingungen zugeteilt.",
+              "correct": true,
+              "explanation": "Parallelisierte Stichproben sind abhängig."
+            },
+            {
+              "text": "Frauen und Männer (keine Paare) werden hinsichtlich ihrer Lesezeit verglichen.",
+              "correct": false,
+              "explanation": "Ohne Paarbildung sind die Stichproben unabhängig."
+            },
+            {
+              "text": "Personen werden zufällig einer Versuchs- und einer Kontrollgruppe zugeteilt.",
+              "correct": false,
+              "explanation": "Zufällige Zuteilung ergibt unabhängige Stichproben."
+            }
+          ]
+        }
       ]
     },
     {

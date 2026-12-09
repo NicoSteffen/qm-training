@@ -59,11 +59,6 @@
           "n": 11,
           "title": "Effektstärke und Power",
           "file": "qm1/einheit11.json"
-        },
-        {
-          "n": 12,
-          "title": "Übungsaufgaben Schritt-für-Schritt",
-          "file": "qm1/einheit12.json"
         }
       ],
       "competencies": [
@@ -152,32 +147,28 @@
           "id": "ttest",
           "title": "t-Test",
           "units": [
-            8,
-            12
+            8
           ]
         },
         {
           "id": "korrelation",
           "title": "Korrelation",
           "units": [
-            9,
-            12
+            9
           ]
         },
         {
           "id": "chi2",
           "title": "χ²-Tests",
           "units": [
-            10,
-            12
+            10
           ]
         },
         {
           "id": "effektstaerke",
           "title": "Effektstärke & Power",
           "units": [
-            11,
-            12
+            11
           ]
         }
       ]

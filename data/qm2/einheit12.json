@@ -112,6 +112,197 @@
       ]
     },
     {
+      "id": "qm2.e12.nonparametrisch",
+      "type": "single",
+      "topic": "Parametrisch vs. nonparametrisch",
+      "competency": "robust",
+      "items": [
+        {
+          "prompt": "<p>Was kennzeichnet parametrische Verfahren wie t-Test und ANOVA?</p>",
+          "options": [
+            {
+              "text": "Sie setzen bestimmte Verteilungseigenschaften der Daten voraus, z. B. Normalverteilung und Varianzhomogenität.",
+              "correct": true,
+              "explanation": "Sind diese verletzt, liefern sie keine akkuraten Ergebnisse."
+            },
+            {
+              "text": "Sie arbeiten ausschließlich mit Rangplätzen.",
+              "correct": false,
+              "explanation": "Das kennzeichnet nonparametrische Verfahren."
+            },
+            {
+              "text": "Sie haben keine Voraussetzungen.",
+              "correct": false,
+              "explanation": "Gerade ihre Voraussetzungen machen robuste Alternativen nötig."
+            },
+            {
+              "text": "Sie sind nur für nominalskalierte Daten geeignet.",
+              "correct": false,
+              "explanation": "Sie setzen eine intervallskalierte AV voraus."
+            }
+          ]
+        },
+        {
+          "prompt": "<p>Warum werden parametrische Verfahren bevorzugt, wenn ihre Voraussetzungen erfüllt sind?</p>",
+          "options": [
+            {
+              "text": "weil sie mehr Informationen der Daten einbeziehen",
+              "correct": true,
+              "explanation": "Die gelockerten Ansprüche nonparametrischer Verfahren führen zu eingeschränkten Aussagemöglichkeiten."
+            },
+            {
+              "text": "weil nonparametrische Verfahren immer falsche Ergebnisse liefern",
+              "correct": false,
+              "explanation": "Nonparametrische Verfahren sind gültige Alternativen."
+            },
+            {
+              "text": "weil nonparametrische Verfahren mehr Personen benötigen",
+              "correct": false,
+              "explanation": "Sie gelten gerade bei sehr kleinen Stichproben als Alternative."
+            },
+            {
+              "text": "weil parametrische Verfahren kein α festlegen müssen",
+              "correct": false,
+              "explanation": "Auch parametrische Verfahren testen mit einem festgelegten α."
+            }
+          ]
+        },
+        {
+          "prompt": "<p>Welches Skalenniveau setzen nonparametrische Tests wie U-, Wilcoxon- und H-Test in der Regel voraus?</p>",
+          "options": [
+            {
+              "text": "Ordinalskalenniveau",
+              "correct": true,
+              "explanation": "Sie arbeiten mit Rangplätzen."
+            },
+            {
+              "text": "Intervallskalenniveau",
+              "correct": false,
+              "explanation": "Intervallskalenniveau benötigen sie nicht."
+            },
+            {
+              "text": "Verhältnisskalenniveau",
+              "correct": false,
+              "explanation": "Das ist nicht nötig."
+            },
+            {
+              "text": "Nominalskalenniveau genügt immer",
+              "correct": false,
+              "explanation": "Für Ränge braucht man eine Rangordnung; nominale Kategorien haben keine."
+            }
+          ]
+        },
+        {
+          "prompt": "<p>Warum erzeugt die Umwandlung in Rangplätze eine künstliche Äquidistanz?</p>",
+          "options": [
+            {
+              "text": "Benachbarte Ränge haben immer genau den Abstand 1, unabhängig vom Abstand der Messwerte.",
+              "correct": true,
+              "explanation": "Nonparametrische Verfahren legen eine eigene Verteilung (Rangverteilung) zugrunde."
+            },
+            {
+              "text": "Weil die Messwerte dabei normalverteilt werden.",
+              "correct": false,
+              "explanation": "Ränge sind gleichverteilt, nicht normalverteilt."
+            },
+            {
+              "text": "Weil die Rangplätze z-standardisiert werden.",
+              "correct": false,
+              "explanation": "Ränge werden nicht standardisiert."
+            },
+            {
+              "text": "Weil Ausreißer doppelt gezählt werden.",
+              "correct": false,
+              "explanation": "Ausreißer erhalten nur den nächsthöheren Rang."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "qm2.e12.rangbildung",
+      "type": "single",
+      "topic": "Rangbildung",
+      "competency": "robust",
+      "items": [
+        {
+          "prompt": "<p>Wie werden beim Mann-Whitney U-Test die Rangplätze gebildet?</p>",
+          "options": [
+            {
+              "text": "eine gemeinsame Rangreihe für alle Personen der Stichprobe, unabhängig von der Gruppe",
+              "correct": true,
+              "explanation": "Der niedrigste Messwert erhält Rang 1; die Gruppenzugehörigkeit spielt zunächst keine Rolle."
+            },
+            {
+              "text": "eine eigene Rangreihe pro Gruppe",
+              "correct": false,
+              "explanation": "Es wird eine Rangreihe für alle Personen erstellt."
+            },
+            {
+              "text": "Der höchste Messwert erhält Rang 1.",
+              "correct": false,
+              "explanation": "Der niedrigste Messwert erhält Rang 1."
+            },
+            {
+              "text": "Ränge werden nach der Reihenfolge der Datenerhebung vergeben.",
+              "correct": false,
+              "explanation": "Die Ränge richten sich nach den Messwerten."
+            }
+          ]
+        },
+        {
+          "prompt": "<p>Zwei Personen teilen sich die Plätze 10 und 11. Welchen Rang erhalten sie?</p>",
+          "options": [
+            {
+              "text": "beide 10.5",
+              "correct": true,
+              "explanation": "Bei verbundenen Rängen erhalten die Personen den durchschnittlichen Rang."
+            },
+            {
+              "text": "beide 10",
+              "correct": false,
+              "explanation": "Verwendet wird der Durchschnitt der geteilten Plätze."
+            },
+            {
+              "text": "10 und 11",
+              "correct": false,
+              "explanation": "Gleiche Werte erhalten denselben (gemittelten) Rang."
+            },
+            {
+              "text": "beide 11",
+              "correct": false,
+              "explanation": "Verwendet wird der Durchschnitt der geteilten Plätze."
+            }
+          ]
+        },
+        {
+          "prompt": "<p>In einer Gruppe mit 8 Personen beträgt die Rangsumme T = 98. Wie groß ist der mittlere Rang?</p>",
+          "options": [
+            {
+              "text": "12.25",
+              "correct": true,
+              "explanation": "R̄ = T / n = 98 / 8."
+            },
+            {
+              "text": "98",
+              "correct": false,
+              "explanation": "Das ist die Rangsumme."
+            },
+            {
+              "text": "8",
+              "correct": false,
+              "explanation": "Das ist die Gruppengröße."
+            },
+            {
+              "text": "10.89",
+              "correct": false,
+              "explanation": "Geteilt wird durch die Gruppengröße n = 8."
+            }
+          ]
+        }
+      ]
+    },
+    {
       "id": "qm2.e12.u_test",
       "type": "numeric",
       "topic": "Mann-Whitney U-Test",
@@ -119,6 +310,114 @@
       "calc": "utest",
       "check": 0,
       "contexts": []
+    },
+    {
+      "id": "qm2.e12.u_test_logik",
+      "type": "single",
+      "topic": "Logik des U-Tests",
+      "competency": "robust",
+      "items": [
+        {
+          "prompt": "<p>Wie lautet die Nullhypothese des U-Tests in numerischer Form?</p>",
+          "options": [
+            {
+              "text": "U = U′ (gleich viele Rangplatzüber- und -unterschreitungen)",
+              "correct": true,
+              "explanation": "Je stärker der Gruppenunterschied, desto ungleicher werden U und U′."
+            },
+            {
+              "text": "U = 0",
+              "correct": false,
+              "explanation": "U = 0 wäre ein extremer Gruppenunterschied."
+            },
+            {
+              "text": "μ₁ = μ₂",
+              "correct": false,
+              "explanation": "Der U-Test vergleicht Rangplätze, nicht Mittelwerte."
+            },
+            {
+              "text": "U = n₁ · n₂",
+              "correct": false,
+              "explanation": "Das ist der Maximalwert; es gilt U = n₁ · n₂ − U′."
+            }
+          ]
+        },
+        {
+          "prompt": "<p>Zwei Gruppen haben n₁ = 8 und n₂ = 10. Welcher U-Wert ist unter der H₀ zu erwarten?</p>",
+          "options": [
+            {
+              "text": "40",
+              "correct": true,
+              "explanation": "μ_U = n₁ · n₂ / 2 = 80 / 2."
+            },
+            {
+              "text": "80",
+              "correct": false,
+              "explanation": "80 = n₁ · n₂ ist die Summe aus U und U′."
+            },
+            {
+              "text": "18",
+              "correct": false,
+              "explanation": "18 ist das empirische U im Beispiel der Vorlesung."
+            },
+            {
+              "text": "9",
+              "correct": false,
+              "explanation": "μ_U = n₁ · n₂ / 2."
+            }
+          ]
+        },
+        {
+          "prompt": "<p>Ab wann darf beim U-Test die Standardnormalverteilung als Prüfverteilung genutzt werden?</p>",
+          "options": [
+            {
+              "text": "bei Gruppengrößen über 20 (und etwa gleich groß)",
+              "correct": true,
+              "explanation": "Dann wird z_U = (U − μ_U) / σ_U berechnet."
+            },
+            {
+              "text": "immer",
+              "correct": false,
+              "explanation": "Bei kleinen Stichproben werden exakte Werte aus der U-Tabelle genutzt."
+            },
+            {
+              "text": "nur bei Gruppengrößen unter 5",
+              "correct": false,
+              "explanation": "Bei kleinen Gruppen ist keine Normalverteilungsapproximation anzunehmen."
+            },
+            {
+              "text": "nie",
+              "correct": false,
+              "explanation": "Bei großen Stichproben ist die Approximation zulässig."
+            }
+          ]
+        },
+        {
+          "prompt": "<p>Was gibt der U-Wert an?</p>",
+          "options": [
+            {
+              "text": "die Summe der Rangplatzüberschreitungen durch die andere Gruppe",
+              "correct": true,
+              "explanation": "U′ ist entsprechend die Summe der Rangplatzunterschreitungen."
+            },
+            {
+              "text": "die Differenz der Gruppenmittelwerte",
+              "correct": false,
+              "explanation": "Der U-Test arbeitet mit Rängen."
+            },
+            {
+              "text": "die Summe aller Rangplätze",
+              "correct": false,
+              "explanation": "Die Rangsumme einer Gruppe ist T."
+            },
+            {
+              "text": "den Anteil aufgeklärter Varianz",
+              "correct": false,
+              "explanation": "U ist eine Teststatistik, keine Effektstärke."
+            }
+          ]
+        }
+      ]
     },
     {
       "id": "qm2.e12.wilcoxon",
@@ -130,6 +429,114 @@
       "contexts": []
     },
     {
+      "id": "qm2.e12.wilcoxon_vorgehen",
+      "type": "single",
+      "topic": "Wilcoxon-Test",
+      "competency": "robust",
+      "items": [
+        {
+          "prompt": "<p>Was ist das nonparametrische Pendant zum abhängigen t-Test?</p>",
+          "options": [
+            {
+              "text": "der Wilcoxon-Test",
+              "correct": true,
+              "explanation": "Er bildet Rangplätze der Differenzen zwischen Messwertpaaren."
+            },
+            {
+              "text": "der Mann-Whitney U-Test",
+              "correct": false,
+              "explanation": "Der U-Test ist das Pendant zum unabhängigen t-Test."
+            },
+            {
+              "text": "der Kruskal-Wallis H-Test",
+              "correct": false,
+              "explanation": "Der H-Test ist das Pendant zur einfaktoriellen ANOVA ohne Messwiederholung."
+            },
+            {
+              "text": "der χ²-Test",
+              "correct": false,
+              "explanation": "Der χ²-Test analysiert Häufigkeiten."
+            }
+          ]
+        },
+        {
+          "prompt": "<p>Wie wird beim Wilcoxon-Test mit Differenzen von 0 umgegangen?</p>",
+          "options": [
+            {
+              "text": "Sie werden ignoriert und von der Anzahl N abgezogen.",
+              "correct": true,
+              "explanation": "Nulldifferenzen gehen nicht in die Rangreihe ein."
+            },
+            {
+              "text": "Sie erhalten Rang 1.",
+              "correct": false,
+              "explanation": "Rang 1 erhält der kleinste Betrag ungleich 0."
+            },
+            {
+              "text": "Sie erhalten ein negatives Vorzeichen.",
+              "correct": false,
+              "explanation": "Nulldifferenzen werden ignoriert."
+            },
+            {
+              "text": "Sie werden doppelt gezählt.",
+              "correct": false,
+              "explanation": "Nulldifferenzen werden ignoriert."
+            }
+          ]
+        },
+        {
+          "prompt": "<p>In welcher Reihenfolge geht der Wilcoxon-Test vor?</p>",
+          "options": [
+            {
+              "text": "Differenzen bilden → Beträge nehmen → Rangreihe der Beträge → Ränge negativer Differenzen mit negativem Vorzeichen versehen",
+              "correct": true,
+              "explanation": "So entstehen die gerichteten Ränge („signed ranks“)."
+            },
+            {
+              "text": "eine Rangreihe aller Rohwerte bilden → Rangsummen je Messzeitpunkt vergleichen",
+              "correct": false,
+              "explanation": "Das ähnelt dem U-Test; der Wilcoxon-Test arbeitet mit Differenzen."
+            },
+            {
+              "text": "Mittelwerte bilden → t-Wert berechnen",
+              "correct": false,
+              "explanation": "Das ist der abhängige t-Test."
+            },
+            {
+              "text": "Häufigkeiten auszählen → χ² berechnen",
+              "correct": false,
+              "explanation": "Das ist der χ²-Test."
+            }
+          ]
+        },
+        {
+          "prompt": "<p>Wie lautet die H₀ des Wilcoxon-Tests in numerischer Form?</p>",
+          "options": [
+            {
+              "text": "gleich viele positive wie negative Differenzen (gerichtete Ränge)",
+              "correct": true,
+              "explanation": "Inhaltlich: kein Unterschied zwischen den Messzeitpunkten."
+            },
+            {
+              "text": "alle Differenzen sind 0",
+              "correct": false,
+              "explanation": "Die H₀ betrifft das Gleichgewicht positiver und negativer Ränge."
+            },
+            {
+              "text": "U = U′",
+              "correct": false,
+              "explanation": "Das ist die H₀ des U-Tests."
+            },
+            {
+              "text": "die Rangsummen aller Gruppen sind gleich",
+              "correct": false,
+              "explanation": "Das entspricht der Logik des H-Tests."
+            }
+          ]
+        }
+      ]
+    },
+    {
       "id": "qm2.e12.kruskal",
       "type": "numeric",
       "topic": "Kruskal-Wallis H-Test",
@@ -137,6 +544,89 @@
       "calc": "kruskal",
       "check": 0,
       "contexts": []
+    },
+    {
+      "id": "qm2.e12.kruskal_wallis",
+      "type": "single",
+      "topic": "Kruskal-Wallis H-Test",
+      "competency": "robust",
+      "items": [
+        {
+          "prompt": "<p>Welcher Verteilung folgt der H-Wert näherungsweise, wenn keine Gruppe weniger als 5 Personen hat?</p>",
+          "options": [
+            {
+              "text": "der χ²-Verteilung mit df = p − 1",
+              "correct": true,
+              "explanation": "p ist die Anzahl der Gruppen."
+            },
+            {
+              "text": "der Standardnormalverteilung",
+              "correct": false,
+              "explanation": "Die Standardnormalverteilung wird beim U-Test großer Stichproben genutzt."
+            },
+            {
+              "text": "der F-Verteilung",
+              "correct": false,
+              "explanation": "Die F-Verteilung gehört zur parametrischen ANOVA."
+            },
+            {
+              "text": "der t-Verteilung mit df = N − 2",
+              "correct": false,
+              "explanation": "Der H-Wert wird mit der χ²-Verteilung geprüft."
+            }
+          ]
+        },
+        {
+          "prompt": "<p>Ein Kruskal-Wallis-Test mit drei Altersgruppen ergibt H = 6.52; χ²_krit (df = 2, α = .05) = 5.99. Was folgt?</p>",
+          "options": [
+            {
+              "text": "Der Test ist signifikant; es besteht ein Gruppenunterschied.",
+              "correct": true,
+              "explanation": "H > χ²_krit → H₀ verwerfen."
+            },
+            {
+              "text": "Der Test ist nicht signifikant.",
+              "correct": false,
+              "explanation": "6.52 liegt über 5.99."
+            },
+            {
+              "text": "Alle drei Gruppen unterscheiden sich voneinander.",
+              "correct": false,
+              "explanation": "Der Test zeigt nur, dass ein Gruppenunterschied besteht."
+            },
+            {
+              "text": "Die Prüfungsangst ist normalverteilt.",
+              "correct": false,
+              "explanation": "Der H-Test prüft keine Normalverteilung."
+            }
+          ]
+        },
+        {
+          "prompt": "<p>Wofür ist der Kruskal-Wallis H-Test eine Alternative?</p>",
+          "options": [
+            {
+              "text": "für die einfaktorielle ANOVA ohne Messwiederholung (Rangvarianzanalyse)",
+              "correct": true,
+              "explanation": "Er nutzt eine Rangreihe wie der U-Test, aber für mehr als zwei Gruppen."
+            },
+            {
+              "text": "für die ANOVA mit Messwiederholung",
+              "correct": false,
+              "explanation": "Der H-Test vergleicht unabhängige Gruppen."
+            },
+            {
+              "text": "für den abhängigen t-Test",
+              "correct": false,
+              "explanation": "Das ist der Wilcoxon-Test."
+            },
+            {
+              "text": "für die lineare Regression",
+              "correct": false,
+              "explanation": "Der H-Test vergleicht Gruppen."
+            }
+          ]
+        }
+      ]
     },
     {
       "id": "qm2.e12.nonparam_output",

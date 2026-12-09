@@ -112,6 +112,89 @@
       ]
     },
     {
+      "id": "qm1.e09.zusammenhang_begriff",
+      "type": "single",
+      "topic": "Zusammenhang",
+      "competency": "korrelation",
+      "items": [
+        {
+          "prompt": "<p>Im Streudiagramm bildet die Punktewolke eine sehr enge, von links unten nach rechts oben ansteigende Ellipse. Was lässt sich ablesen?</p>",
+          "options": [
+            {
+              "text": "ein starker positiver Zusammenhang",
+              "correct": true,
+              "explanation": "Je enger die elliptische Form, desto stärker der Zusammenhang; hohe Werte auf X gehen mit hohen Werten auf Y einher."
+            },
+            {
+              "text": "ein schwacher negativer Zusammenhang",
+              "correct": false,
+              "explanation": "Eine ansteigende, enge Ellipse zeigt einen starken positiven Zusammenhang."
+            },
+            {
+              "text": "kein Zusammenhang",
+              "correct": false,
+              "explanation": "Kein Zusammenhang zeigt sich in einer kreisförmigen Punktewolke."
+            },
+            {
+              "text": "ein perfekter negativer Zusammenhang",
+              "correct": false,
+              "explanation": "Ein negativer Zusammenhang fällt von links oben nach rechts unten ab."
+            }
+          ]
+        },
+        {
+          "prompt": "<p>Im Streudiagramm ist die Punktewolke annähernd kreisförmig. Was bedeutet das?</p>",
+          "options": [
+            {
+              "text": "Es besteht kein Zusammenhang; hohe X-Werte gehen mal mit hohen, mal mit niedrigen Y-Werten einher.",
+              "correct": true,
+              "explanation": "Ist die Punktewolke kreisförmig, besteht kein Zusammenhang; die Merkmale sind stochastisch unabhängig."
+            },
+            {
+              "text": "Es besteht ein starker positiver Zusammenhang.",
+              "correct": false,
+              "explanation": "Ein starker Zusammenhang zeigt sich in einer engen Ellipse."
+            },
+            {
+              "text": "Es besteht ein perfekter Zusammenhang.",
+              "correct": false,
+              "explanation": "Bei r = ±1 liegen alle Punkte auf einer Geraden."
+            },
+            {
+              "text": "Die Kovarianz ist maximal.",
+              "correct": false,
+              "explanation": "Ohne Zusammenhang liegt die Kovarianz nahe 0."
+            }
+          ]
+        },
+        {
+          "prompt": "<p>„Überdurchschnittlich müde Menschen haben in der Regel eine niedrigere Konzentrationsfähigkeit als weniger müde Menschen.“ Welche Art von Zusammenhang wird hier postuliert?</p>",
+          "options": [
+            {
+              "text": "ein negativer Zusammenhang",
+              "correct": true,
+              "explanation": "Hohe Werte in der einen Variable (Müdigkeit) entsprechen niedrigen Werten in der anderen (Konzentration)."
+            },
+            {
+              "text": "ein positiver Zusammenhang",
+              "correct": false,
+              "explanation": "Positiv wäre der Zusammenhang, wenn hohe Werte mit hohen Werten einhergingen."
+            },
+            {
+              "text": "kein Zusammenhang",
+              "correct": false,
+              "explanation": "Die Aussage beschreibt ein systematisches gemeinsames Variieren."
+            },
+            {
+              "text": "ein kausaler Zusammenhang",
+              "correct": false,
+              "explanation": "Ein Zusammenhang allein gibt keine Auskunft über Kausalität."
+            }
+          ]
+        }
+      ]
+    },
+    {
       "id": "qm1.e09.korrelation_schaetzen",
       "type": "interactive",
       "module": "corr",
@@ -172,6 +255,31 @@
               "text": "r = 0 bedeutet, dass kein (linearer) Zusammenhang besteht.",
               "correct": true,
               "explanation": "Nullkorrelation."
+            }
+          ]
+        },
+        {
+          "prompt": "<p>Die Kovarianz zwischen Körpergröße und Gewicht wird einmal mit der Größe in cm und einmal mit der Größe in m berechnet. Welche Aussagen treffen zu?</p>",
+          "options": [
+            {
+              "text": "Mit der Größe in cm ergibt sich eine höhere Kovarianz.",
+              "correct": true,
+              "explanation": "Die Abweichungen hängen vom Maßstab ab; in cm sind sie 100-mal so groß."
+            },
+            {
+              "text": "Die Korrelation r ist in beiden Fällen gleich.",
+              "correct": true,
+              "explanation": "r ist maßstabsunabhängig, weil die Kovarianz durch σ̂ₓ · σ̂ᵧ geteilt wird."
+            },
+            {
+              "text": "Aus der Kovarianz lässt sich die Richtung des Zusammenhangs erkennen.",
+              "correct": true,
+              "explanation": "Das Vorzeichen der Kovarianz zeigt die Richtung; die Höhe ist nicht direkt interpretierbar."
+            },
+            {
+              "text": "Die Kovarianz eignet sich, um die Stärke beider Zusammenhänge zu vergleichen.",
+              "correct": false,
+              "explanation": "Die Höhe der Kovarianz hängt vom Maßstab ab; zum Vergleich braucht man die Korrelation."
             }
           ]
         }
@@ -315,6 +423,31 @@
               "explanation": "Eine negative Korrelation ist ein Zusammenhang."
             }
           ]
+        },
+        {
+          "prompt": "<p>In einer Stichprobe korrelieren die Zahl der wöchentlichen Sportstunden und die Lebenszufriedenheit mit r = .35. Welche Erklärung ist mit diesem Ergebnis allein vereinbar?</p>",
+          "options": [
+            {
+              "text": "Alle genannten Kausalmöglichkeiten: Sport → Zufriedenheit, Zufriedenheit → Sport oder ein drittes Merkmal (z. B. Gesundheit) beeinflusst beides.",
+              "correct": true,
+              "explanation": "Eine Korrelation sagt nichts über die Kausalrichtung; X → Y, Y → X und eine Scheinkorrelation durch ein drittes Merkmal sind möglich."
+            },
+            {
+              "text": "Nur: Sport verursacht höhere Lebenszufriedenheit.",
+              "correct": false,
+              "explanation": "Das gemeinsame Auftreten beweist keine Ursache-Wirkungs-Beziehung."
+            },
+            {
+              "text": "Nur: Lebenszufriedenheit verursacht mehr Sport.",
+              "correct": false,
+              "explanation": "Auch diese Richtung ist durch die Korrelation allein nicht belegt."
+            },
+            {
+              "text": "Keine, weil r = .35 zu klein für einen Zusammenhang ist.",
+              "correct": false,
+              "explanation": "Nach Cohen ist |r| ≥ .3 ein mittlerer Zusammenhang."
+            }
+          ]
         }
       ]
     },
@@ -366,6 +499,89 @@
         "Eine Psychologin erfasst Schlafdauer (X, in Stunden) und Konzentrationsleistung (Y, Punkte).",
         "Erfasst wurden Lerndauer (X, Stunden) und Prüfungsleistung (Y, Punkte).",
         "Erfasst wurden Stresserleben (X) und Schlafqualität (Y) von Studierenden."
+      ]
+    },
+    {
+      "id": "qm1.e09.korrelation_hypothesen",
+      "type": "single",
+      "topic": "Signifikanztest r",
+      "competency": "korrelation",
+      "items": [
+        {
+          "prompt": "<p>Ein Psychologe vermutet einen positiven Zusammenhang zwischen Schlafdauer und Aufmerksamkeitsleistung. Welches Hypothesenpaar passt?</p>",
+          "options": [
+            {
+              "text": "H₀: ρ ≤ 0; H₁: ρ > 0",
+              "correct": true,
+              "explanation": "Eine gerichtete (positive) Zusammenhangshypothese; ρ bezeichnet den Zusammenhang in der Population."
+            },
+            {
+              "text": "H₀: ρ = 0; H₁: ρ ≠ 0",
+              "correct": false,
+              "explanation": "Das ist das ungerichtete Hypothesenpaar."
+            },
+            {
+              "text": "H₀: r ≤ 0; H₁: r > 0",
+              "correct": false,
+              "explanation": "Hypothesen beziehen sich auf die Population (ρ), nicht auf die Stichprobenkorrelation r."
+            },
+            {
+              "text": "H₀: ρ > 0; H₁: ρ ≤ 0",
+              "correct": false,
+              "explanation": "Der vermutete Effekt gehört in die H₁, nicht in die H₀."
+            }
+          ]
+        },
+        {
+          "prompt": "<p>Für den Signifikanztest einer Korrelation mit N = 16 Personen wird die t-Verteilung genutzt. Wie viele Freiheitsgrade hat der Test?</p>",
+          "options": [
+            {
+              "text": "df = 14",
+              "correct": true,
+              "explanation": "df = N − 2 = 16 − 2 = 14."
+            },
+            {
+              "text": "df = 15",
+              "correct": false,
+              "explanation": "N − 1 gilt z. B. für den Ein-Stichproben-t-Test; beim Korrelationstest ist df = N − 2."
+            },
+            {
+              "text": "df = 16",
+              "correct": false,
+              "explanation": "Beim Korrelationstest ist df = N − 2."
+            },
+            {
+              "text": "df = 30",
+              "correct": false,
+              "explanation": "df = 30 ergäbe sich bei n₁ + n₂ − 2 mit zwei Gruppen von je 16 – hier gibt es nur eine Stichprobe von Messwertpaaren."
+            }
+          ]
+        },
+        {
+          "prompt": "<p>Eine Korrelation wird mit ungerichteter Hypothese bei α = .05 getestet. Welche Spalte der t-Tabelle wird für t_krit genutzt?</p>",
+          "options": [
+            {
+              "text": "die Spalte für 0,975",
+              "correct": true,
+              "explanation": "Zweiseitig: t(df; 1 − α/2) = t(df; 0,975)."
+            },
+            {
+              "text": "die Spalte für 0,95",
+              "correct": false,
+              "explanation": "Die Spalte 0,95 wird bei gerichteter Hypothese verwendet."
+            },
+            {
+              "text": "die Spalte für 0,05",
+              "correct": false,
+              "explanation": "Die Tabelle wird mit 1 − α bzw. 1 − α/2 gelesen."
+            },
+            {
+              "text": "die Spalte für 0,025",
+              "correct": false,
+              "explanation": "Die Tabelle wird mit 1 − α/2 = 0,975 gelesen, nicht mit α/2."
+            }
+          ]
+        }
       ]
     }
   ]

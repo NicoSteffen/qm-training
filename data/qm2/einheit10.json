@@ -77,12 +77,361 @@
       ]
     },
     {
+      "id": "qm2.e10.eindimensional",
+      "type": "single",
+      "topic": "Eindimensionaler χ²-Test",
+      "competency": "chi2",
+      "items": [
+        {
+          "prompt": "<p>Bei N = 120 Personen und k = 4 Kategorien soll eine Gleichverteilung geprüft werden. Wie groß ist die erwartete Häufigkeit je Kategorie?</p>",
+          "options": [
+            {
+              "text": "30",
+              "correct": true,
+              "explanation": "Unter der Gleichverteilungsannahme gilt f_e = N / k = 120 / 4 = 30."
+            },
+            {
+              "text": "25",
+              "correct": false,
+              "explanation": "f_e = N / k = 120 / 4."
+            },
+            {
+              "text": "4",
+              "correct": false,
+              "explanation": "4 ist die Zahl der Kategorien."
+            },
+            {
+              "text": "120",
+              "correct": false,
+              "explanation": "Das ist die Gesamtstichprobe."
+            }
+          ]
+        },
+        {
+          "prompt": "<p>Theoretisch wird angenommen, dass eine Merkmalsstufe mit p = .75 auftritt. Wie groß ist ihre erwartete Häufigkeit bei N = 324?</p>",
+          "options": [
+            {
+              "text": "243",
+              "correct": true,
+              "explanation": "f_e = N · pᵢ = 324 · .75 = 243."
+            },
+            {
+              "text": "162",
+              "correct": false,
+              "explanation": "162 wäre die erwartete Häufigkeit unter Gleichverteilung (N / 2)."
+            },
+            {
+              "text": "81",
+              "correct": false,
+              "explanation": "81 = 324 · .25 ist die erwartete Häufigkeit der anderen Stufe."
+            },
+            {
+              "text": "75",
+              "correct": false,
+              "explanation": ".75 ist eine Wahrscheinlichkeit; sie muss mit N multipliziert werden."
+            }
+          ]
+        },
+        {
+          "prompt": "<p>Welche Aussage zur Nullhypothese des χ²-Tests trifft zu?</p>",
+          "options": [
+            {
+              "text": "Jede begründete Annahme über die Verteilung kann als H₀ dienen; die erwarteten Häufigkeiten entsprechen der H₀.",
+              "correct": true,
+              "explanation": "Häufig ist die Gleichverteilungsannahme, aber z. B. auch 30 % vs. 70 % ist denkbar."
+            },
+            {
+              "text": "Die H₀ ist immer die Gleichverteilung.",
+              "correct": false,
+              "explanation": "Auch nicht gleich verteilte Annahmen sind möglich."
+            },
+            {
+              "text": "Die H₀ besagt, dass die Mittelwerte gleich sind.",
+              "correct": false,
+              "explanation": "Bei nominalskalierten AVs gibt es keine Mittelwerte; verglichen werden Häufigkeiten."
+            },
+            {
+              "text": "Die H₀ wird aus den beobachteten Häufigkeiten festgelegt.",
+              "correct": false,
+              "explanation": "Die H₀ wird vorab theoretisch begründet."
+            }
+          ]
+        },
+        {
+          "prompt": "<p>Ein eindimensionaler χ²-Test hat k = 5 Kategorien. Wie viele Freiheitsgrade hat er?</p>",
+          "options": [
+            {
+              "text": "4",
+              "correct": true,
+              "explanation": "df = k − 1 = 5 − 1."
+            },
+            {
+              "text": "5",
+              "correct": false,
+              "explanation": "df = k − 1."
+            },
+            {
+              "text": "1",
+              "correct": false,
+              "explanation": "df = 1 gilt bei k = 2."
+            },
+            {
+              "text": "N − 1",
+              "correct": false,
+              "explanation": "Beim χ²-Test hängen die df von der Zahl der Kategorien ab, nicht von N."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "qm2.e10.nominaldaten",
+      "type": "single",
+      "topic": "Nominaldaten und Voraussetzungen",
+      "competency": "chi2",
+      "items": [
+        {
+          "prompt": "<p>Welche deskriptiven Kennwerte lassen sich für eine nominalskalierte Variable sinnvoll angeben?</p>",
+          "options": [
+            {
+              "text": "absolute und relative Häufigkeiten der Kategorien",
+              "correct": true,
+              "explanation": "Lage- und Streuungsmaße lassen sich nicht berechnen, Kategorien aber auszählen."
+            },
+            {
+              "text": "Mittelwert und Standardabweichung",
+              "correct": false,
+              "explanation": "Bei Nominaldaten gibt es keine Abstände zwischen den Kategorien."
+            },
+            {
+              "text": "Median und Quartile",
+              "correct": false,
+              "explanation": "Nominale Kategorien haben keine Rangfolge."
+            },
+            {
+              "text": "die Korrelation mit sich selbst",
+              "correct": false,
+              "explanation": "Das ist kein deskriptiver Kennwert der Verteilung."
+            }
+          ]
+        },
+        {
+          "prompt": "<p>Welche Voraussetzung haben χ²-Tests?</p>",
+          "options": [
+            {
+              "text": "Die erwarteten Häufigkeiten in den Zellen sind größer als 5.",
+              "correct": true,
+              "explanation": "Sonst bietet sich der exakte Test nach Fisher an."
+            },
+            {
+              "text": "Die AV ist normalverteilt.",
+              "correct": false,
+              "explanation": "χ²-Tests arbeiten mit Häufigkeiten nominaler Variablen."
+            },
+            {
+              "text": "Die Varianzen sind homogen.",
+              "correct": false,
+              "explanation": "Varianzhomogenität ist eine Voraussetzung von t-Test und ANOVA."
+            },
+            {
+              "text": "Jede Person darf mehreren Kategorien angehören.",
+              "correct": false,
+              "explanation": "Jede Person muss eindeutig einer Kategorie(nkombination) zugeordnet sein."
+            }
+          ]
+        },
+        {
+          "prompt": "<p>Dieselben Personen werden zweimal befragt; beide Antworten gehen als eigene Beobachtungen in einen χ²-Test ein. Welche Voraussetzung ist verletzt?</p>",
+          "options": [
+            {
+              "text": "die Unabhängigkeit der Einzelbeobachtungen",
+              "correct": true,
+              "explanation": "Jede Beobachtung muss von den anderen unabhängig sein."
+            },
+            {
+              "text": "die Normalverteilung",
+              "correct": false,
+              "explanation": "Normalverteilung ist keine Voraussetzung des χ²-Tests."
+            },
+            {
+              "text": "die Varianzhomogenität",
+              "correct": false,
+              "explanation": "Varianzhomogenität ist keine Voraussetzung des χ²-Tests."
+            },
+            {
+              "text": "keine",
+              "correct": false,
+              "explanation": "Die Beobachtungen derselben Person sind nicht unabhängig."
+            }
+          ]
+        },
+        {
+          "prompt": "<p>Für welche Fragestellung ist ein χ²-Test geeignet?</p>",
+          "options": [
+            {
+              "text": "ob Rückfälle (ja/nein) in zwei Behandlungsgruppen unterschiedlich häufig sind",
+              "correct": true,
+              "explanation": "Die AV ist nominalskaliert; verglichen werden Häufigkeiten."
+            },
+            {
+              "text": "ob sich die mittleren BDI-Werte zweier Gruppen unterscheiden",
+              "correct": false,
+              "explanation": "Für intervallskalierte AVs nutzt man t-Test oder ANOVA."
+            },
+            {
+              "text": "ob der IQ die Testleistung linear vorhersagt",
+              "correct": false,
+              "explanation": "Das ist eine Fragestellung für die lineare Regression."
+            },
+            {
+              "text": "ob sich die Gedächtnisleistung über drei Zeitpunkte verändert",
+              "correct": false,
+              "explanation": "Dafür eignet sich die ANOVA mit Messwiederholung."
+            }
+          ]
+        }
+      ]
+    },
+    {
       "id": "qm2.e10.chi1_output",
       "type": "output",
       "topic": "Eindimensionaler χ²-Test",
       "competency": "chi2",
       "generator": "chi1Output",
       "pool": "qm2/pools/chi1.json"
+    },
+    {
+      "id": "qm2.e10.kontingenz",
+      "type": "single",
+      "topic": "Zweidimensionaler χ²-Test",
+      "competency": "chi2",
+      "items": [
+        {
+          "prompt": "<p>Wie lautet die Nullhypothese eines zweidimensionalen χ²-Tests (Kontingenzanalyse)?</p>",
+          "options": [
+            {
+              "text": "Die beiden Merkmale sind stochastisch unabhängig.",
+              "correct": true,
+              "explanation": "Die H₁ besagt, dass irgendeine Art von Zusammenhang zwischen den Stufen besteht."
+            },
+            {
+              "text": "Die beiden Merkmale korrelieren perfekt.",
+              "correct": false,
+              "explanation": "Das wäre ein Extremfall der H₁."
+            },
+            {
+              "text": "Alle Zellen enthalten gleich viele Personen.",
+              "correct": false,
+              "explanation": "Erwartet werden Häufigkeiten aus den Randhäufigkeiten, nicht gleiche Zellen."
+            },
+            {
+              "text": "Die Mittelwerte der Gruppen sind gleich.",
+              "correct": false,
+              "explanation": "Verglichen werden Häufigkeiten."
+            }
+          ]
+        },
+        {
+          "prompt": "<p>Wie werden die erwarteten Häufigkeiten in einer Kreuztabelle unter der H₀ berechnet?</p>",
+          "options": [
+            {
+              "text": "Zeilensumme · Spaltensumme / N",
+              "correct": true,
+              "explanation": "f_eij = nᵢ · nⱼ / N; die Randhäufigkeiten müssen sich in jeder Stufe widerspiegeln."
+            },
+            {
+              "text": "N / Anzahl der Zellen",
+              "correct": false,
+              "explanation": "Das wäre eine Gleichverteilung über alle Zellen."
+            },
+            {
+              "text": "beobachtete Häufigkeit / N",
+              "correct": false,
+              "explanation": "Das ist die relative beobachtete Häufigkeit."
+            },
+            {
+              "text": "Zeilensumme + Spaltensumme − N",
+              "correct": false,
+              "explanation": "Die Randhäufigkeiten werden multipliziert, nicht addiert."
+            }
+          ]
+        },
+        {
+          "prompt": "<p>Eine 3 × 4-Kreuztabelle wird mit dem χ²-Test ausgewertet. Wie viele Freiheitsgrade hat der Test?</p>",
+          "options": [
+            {
+              "text": "6",
+              "correct": true,
+              "explanation": "df = (k − 1) · (l − 1) = 2 · 3."
+            },
+            {
+              "text": "12",
+              "correct": false,
+              "explanation": "12 ist die Zahl der Zellen."
+            },
+            {
+              "text": "11",
+              "correct": false,
+              "explanation": "df = (k − 1) · (l − 1)."
+            },
+            {
+              "text": "5",
+              "correct": false,
+              "explanation": "(3 − 1) + (4 − 1) = 5; die Faktoren werden multipliziert."
+            }
+          ]
+        },
+        {
+          "prompt": "<p>In einer 2 × 2-Tabelle hatten 49 von 100 Personen einen Therapieerfolg, 50 waren in der Therapiegruppe. Welche Häufigkeit „Therapie & Erfolg“ ist unter der H₀ zu erwarten?</p>",
+          "options": [
+            {
+              "text": "24.5",
+              "correct": true,
+              "explanation": "50 · 49 / 100 = 24.5."
+            },
+            {
+              "text": "25",
+              "correct": false,
+              "explanation": "Das wäre eine Gleichverteilung über alle vier Zellen."
+            },
+            {
+              "text": "49",
+              "correct": false,
+              "explanation": "49 ist die Randhäufigkeit für Erfolg."
+            },
+            {
+              "text": "50",
+              "correct": false,
+              "explanation": "50 ist die Randhäufigkeit der Therapiegruppe."
+            }
+          ]
+        },
+        {
+          "prompt": "<p>Was ist der Vierfelder-χ²-Test?</p>",
+          "options": [
+            {
+              "text": "ein Spezialfall des zweidimensionalen χ²-Tests für zwei dichotome Merkmale (2 × 2) mit vereinfachter Formel",
+              "correct": true,
+              "explanation": "Randhäufigkeiten müssen dabei nicht eigens berechnet werden."
+            },
+            {
+              "text": "ein Test für vier unabhängige Stichproben",
+              "correct": false,
+              "explanation": "Es geht um eine 2 × 2-Kontingenztafel."
+            },
+            {
+              "text": "ein eindimensionaler Test mit vier Kategorien",
+              "correct": false,
+              "explanation": "Dafür gilt der eindimensionale χ²-Test mit df = 3."
+            },
+            {
+              "text": "ein Test, der immer gerichtet ist",
+              "correct": false,
+              "explanation": "Gerichtet testen lässt sich nur der eindimensionale χ²-Test mit 2 Stufen."
+            }
+          ]
+        }
+      ]
     },
     {
       "id": "qm2.e10.erwartete_haeufigkeiten",
@@ -118,6 +467,114 @@
       "competency": "chi2",
       "generator": "chiEffect",
       "pool": "qm2/pools/chi2.json"
+    },
+    {
+      "id": "qm2.e10.effektstaerke_chi",
+      "type": "single",
+      "topic": "Effektstärken beim χ²-Test",
+      "competency": "chi2",
+      "items": [
+        {
+          "prompt": "<p>Ein χ²-Test mit N = 100 ergibt χ² = 21.17. Wie groß ist die Effektstärke ŵ²?</p>",
+          "options": [
+            {
+              "text": "0.21",
+              "correct": true,
+              "explanation": "ŵ² = χ² / N = 21.17 / 100."
+            },
+            {
+              "text": "0.46",
+              "correct": false,
+              "explanation": "0.46 ist Cramers Index √(χ² / (N · (R − 1)))."
+            },
+            {
+              "text": "21.17",
+              "correct": false,
+              "explanation": "Das ist der χ²-Wert selbst."
+            },
+            {
+              "text": "2.12",
+              "correct": false,
+              "explanation": "χ² wird durch N geteilt, nicht durch 10."
+            }
+          ]
+        },
+        {
+          "prompt": "<p>Welche Aussage zu Cramers Index (CI) trifft zu?</p>",
+          "options": [
+            {
+              "text": "Er liegt zwischen 0 und 1 und darf wie ein Korrelationsmaß interpretiert werden; 0 bedeutet stochastische Unabhängigkeit.",
+              "correct": true,
+              "explanation": "CI = √(χ² / (N · (R − 1))) mit R = min(k; l)."
+            },
+            {
+              "text": "Er kann negative Werte annehmen und zeigt die Richtung des Zusammenhangs.",
+              "correct": false,
+              "explanation": "CI liegt zwischen 0 und 1."
+            },
+            {
+              "text": "Er ist der p-Wert des χ²-Tests.",
+              "correct": false,
+              "explanation": "CI ist eine Effektstärke."
+            },
+            {
+              "text": "Er kann nur bei eindimensionalen χ²-Tests berechnet werden.",
+              "correct": false,
+              "explanation": "CI wird beim zweidimensionalen χ²-Test verwendet."
+            }
+          ]
+        },
+        {
+          "prompt": "<p>Welche Effektstärke entspricht der Korrelation zweier dichotomer Variablen in einer Vierfeldertafel?</p>",
+          "options": [
+            {
+              "text": "der Phi-Koeffizient φ",
+              "correct": true,
+              "explanation": "φ = (a·d − b·c) / √((a+b)(c+d)(a+c)(b+d))."
+            },
+            {
+              "text": "Cohen's d",
+              "correct": false,
+              "explanation": "d beschreibt standardisierte Mittelwertsunterschiede."
+            },
+            {
+              "text": "η²",
+              "correct": false,
+              "explanation": "η² gehört zur Varianzanalyse."
+            },
+            {
+              "text": "das Bestimmtheitsmaß R²",
+              "correct": false,
+              "explanation": "R² gehört zur Regression."
+            }
+          ]
+        },
+        {
+          "prompt": "<p>Was ist beim Einsatz von G*Power für χ²-Tests laut Vorlesung zu beachten?</p>",
+          "options": [
+            {
+              "text": "G*Power nutzt die unquadrierte Größe w (Phi), nicht w².",
+              "correct": true,
+              "explanation": "Darauf weist die Vorlesung ausdrücklich hin."
+            },
+            {
+              "text": "G*Power kann keine χ²-Tests planen.",
+              "correct": false,
+              "explanation": "Auch für χ²-Tests ist eine Stichprobenumfangsplanung möglich."
+            },
+            {
+              "text": "G*Power erwartet den p-Wert als Effektstärke.",
+              "correct": false,
+              "explanation": "Der p-Wert ist keine Effektstärke."
+            },
+            {
+              "text": "G*Power nutzt Cohen's d.",
+              "correct": false,
+              "explanation": "Für χ²-Tests wird w verwendet."
+            }
+          ]
+        }
+      ]
     }
   ]
 }

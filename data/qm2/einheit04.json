@@ -12,6 +12,89 @@
       "pool": "qm2/pools/dummy.json"
     },
     {
+      "id": "qm2.e04.dummy_kodierung",
+      "type": "single",
+      "topic": "Dummy-Kodierung",
+      "competency": "regression",
+      "items": [
+        {
+          "prompt": "<p>Die Gruppenzugehörigkeit (0 = Kontrollgruppe, 1 = Therapiegruppe) sagt die Symptomverbesserung vorher: ŷ = 4 + 5 · x. Was bedeutet a = 4?</p>",
+          "options": [
+            {
+              "text": "den Mittelwert der Kontrollgruppe (Referenzkategorie, x = 0)",
+              "correct": true,
+              "explanation": "Bei dichotomer UV ist a der Mittelwert der mit 0 kodierten Kategorie."
+            },
+            {
+              "text": "den Mittelwert der Therapiegruppe",
+              "correct": false,
+              "explanation": "Der Mittelwert der Therapiegruppe ist a + b = 9."
+            },
+            {
+              "text": "die Mittelwertsdifferenz der Gruppen",
+              "correct": false,
+              "explanation": "Die Differenz ist die Steigung b = 5."
+            },
+            {
+              "text": "den Gesamtmittelwert beider Gruppen",
+              "correct": false,
+              "explanation": "a gehört zur Referenzkategorie."
+            }
+          ]
+        },
+        {
+          "prompt": "<p>In derselben Regression (0 = Kontrollgruppe, 1 = Therapiegruppe) ist b = 5. Was bedeutet das?</p>",
+          "options": [
+            {
+              "text": "Die Therapiegruppe hat im Mittel einen um 5 Punkte höheren Wert als die Kontrollgruppe.",
+              "correct": true,
+              "explanation": "Bei dichotomer UV entspricht die Steigung genau der Mittelwertsdifferenz."
+            },
+            {
+              "text": "Pro Person in der Therapiegruppe steigt Y um 5 Punkte.",
+              "correct": false,
+              "explanation": "b beschreibt den Übergang von der Referenz zur mit 1 kodierten Kategorie."
+            },
+            {
+              "text": "Die Therapiegruppe hat einen Mittelwert von 5.",
+              "correct": false,
+              "explanation": "Ihr Mittelwert ist a + b."
+            },
+            {
+              "text": "5 % der Varianz werden erklärt.",
+              "correct": false,
+              "explanation": "Die aufgeklärte Varianz gibt R² an."
+            }
+          ]
+        },
+        {
+          "prompt": "<p>Eine Regression mit dichotomer UV und ein unabhängiger t-Test werden an denselben Daten gerechnet. Was gilt?</p>",
+          "options": [
+            {
+              "text": "Der Test der Steigung kommt zum identischen Ergebnis (t- und p-Wert) wie der t-Test.",
+              "correct": true,
+              "explanation": "Beide beruhen auf dem Allgemeinen Linearen Modell."
+            },
+            {
+              "text": "Die Regression ist immer signifikant, der t-Test nicht.",
+              "correct": false,
+              "explanation": "Beide Tests liefern dieselbe Entscheidung."
+            },
+            {
+              "text": "Die Verfahren sind nicht vergleichbar, weil die UV nominalskaliert ist.",
+              "correct": false,
+              "explanation": "Durch Dummy-Kodierung lässt sich die nominalskalierte UV in die Regression integrieren."
+            },
+            {
+              "text": "Der t-Wert der Regression ist das Quadrat des t-Werts des t-Tests.",
+              "correct": false,
+              "explanation": "t² = F gilt für die ANOVA mit zwei Gruppen; hier sind die t-Werte identisch."
+            }
+          ]
+        }
+      ]
+    },
+    {
       "id": "qm2.e04.beta",
       "type": "numeric",
       "topic": "Standardisierte Regressionsgewichte",
@@ -23,6 +106,114 @@
       ]
     },
     {
+      "id": "qm2.e04.regressionsgewichte",
+      "type": "single",
+      "topic": "Regressionsgewichte",
+      "competency": "regression",
+      "items": [
+        {
+          "prompt": "<p>Warum lassen sich unstandardisierte Steigungen b zweier Regressionen mit unterschiedlichen AVs nicht direkt vergleichen?</p>",
+          "options": [
+            {
+              "text": "weil b in der Originalmetrik der AV angegeben wird (z. B. Millisekunden vs. Fragebogenpunkte)",
+              "correct": true,
+              "explanation": "1 Einheit Reaktionszeit ist nicht gleich 1 Einheit Fragebogenpunkte."
+            },
+            {
+              "text": "weil b immer zwischen −1 und +1 liegt",
+              "correct": false,
+              "explanation": "Das gilt für β in der einfachen Regression, nicht für b."
+            },
+            {
+              "text": "weil b nicht auf Signifikanz getestet werden kann",
+              "correct": false,
+              "explanation": "b wird mit dem Wald-Test geprüft."
+            },
+            {
+              "text": "weil b nur bei dichotomer UV definiert ist",
+              "correct": false,
+              "explanation": "b ist für jede UV definiert."
+            }
+          ]
+        },
+        {
+          "prompt": "<p>Wie wird das standardisierte Regressionsgewicht β interpretiert?</p>",
+          "options": [
+            {
+              "text": "um wie viele Standardabweichungen sich Y verändert, wenn X um eine Standardabweichung zunimmt",
+              "correct": true,
+              "explanation": "β = b · σₓ / σᵧ ist unabhängig von der Originalmetrik."
+            },
+            {
+              "text": "um wie viele Einheiten sich Y verändert, wenn X um 1 Einheit zunimmt",
+              "correct": false,
+              "explanation": "Das ist das unstandardisierte Gewicht b."
+            },
+            {
+              "text": "als Anteil erklärter Varianz",
+              "correct": false,
+              "explanation": "Das ist R²."
+            },
+            {
+              "text": "als Wert von Y bei X = 0",
+              "correct": false,
+              "explanation": "Das ist der Y-Achsenabschnitt a."
+            }
+          ]
+        },
+        {
+          "prompt": "<p>In einer einfachen linearen Regression (nur eine UV) beträgt β = .45. Was gilt?</p>",
+          "options": [
+            {
+              "text": "β entspricht der Pearson-Korrelation r zwischen X und Y, hier also r = .45.",
+              "correct": true,
+              "explanation": "Im Sonderfall der einfachen Regression ist β mit r identisch."
+            },
+            {
+              "text": "Y steigt pro Einheit X um 0.45 Einheiten.",
+              "correct": false,
+              "explanation": "Das wäre b = 0.45; β ist in Standardabweichungen angegeben."
+            },
+            {
+              "text": "β kann in der einfachen Regression beliebig groß werden.",
+              "correct": false,
+              "explanation": "Weil β = r gilt, liegt es zwischen −1 und +1."
+            },
+            {
+              "text": "45 % der Varianz sind erklärt.",
+              "correct": false,
+              "explanation": "R² = r² = .45² ≈ .20."
+            }
+          ]
+        },
+        {
+          "prompt": "<p>Eine Regression liefert b = 2, σₓ = 3 und σᵧ = 12. Wie groß ist β?</p>",
+          "options": [
+            {
+              "text": "0.5",
+              "correct": true,
+              "explanation": "β = b · σₓ / σᵧ = 2 · 3 / 12 = 0.5."
+            },
+            {
+              "text": "8",
+              "correct": false,
+              "explanation": "Die Formel lautet b · σₓ / σᵧ, nicht b · σᵧ / σₓ."
+            },
+            {
+              "text": "2",
+              "correct": false,
+              "explanation": "2 ist das unstandardisierte Gewicht b."
+            },
+            {
+              "text": "0.17",
+              "correct": false,
+              "explanation": "2 / 12 ≈ 0.17; es fehlt der Faktor σₓ = 3."
+            }
+          ]
+        }
+      ]
+    },
+    {
       "id": "qm2.e04.steigung_test",
       "type": "numeric",
       "topic": "Signifikanztest der Steigung",
@@ -31,6 +222,114 @@
       "check": 1,
       "contexts": [
         "Aus dem IQ (X) soll die Leistung im Verkehrstest (Y) vorhergesagt werden."
+      ]
+    },
+    {
+      "id": "qm2.e04.steigung_signifikanz",
+      "type": "single",
+      "topic": "Signifikanz der Steigung",
+      "competency": "regression",
+      "items": [
+        {
+          "prompt": "<p>Wie wird die Prüfgröße für den Signifikanztest der Steigung (Wald-Test) gebildet?</p>",
+          "options": [
+            {
+              "text": "t = b / s_b mit df = N − 2",
+              "correct": true,
+              "explanation": "Der unstandardisierte Koeffizient wird an seinem Standardfehler relativiert."
+            },
+            {
+              "text": "t = β / R² mit df = N − 1",
+              "correct": false,
+              "explanation": "Geteilt wird b durch seinen Standardfehler; df = N − 2."
+            },
+            {
+              "text": "F = b² / s_b mit df = N",
+              "correct": false,
+              "explanation": "Die Prüfgröße ist t-verteilt."
+            },
+            {
+              "text": "t = a / b mit df = N − 2",
+              "correct": false,
+              "explanation": "a geht nicht in den Test der Steigung ein."
+            }
+          ]
+        },
+        {
+          "prompt": "<p>Das 95 %-Konfidenzintervall für die Steigung lautet [0.05; 0.19]. Was folgt daraus?</p>",
+          "options": [
+            {
+              "text": "Die Steigung ist signifikant von 0 verschieden (α = .05).",
+              "correct": true,
+              "explanation": "Das KI umschließt den Wert 0 nicht."
+            },
+            {
+              "text": "Die Steigung ist nicht signifikant.",
+              "correct": false,
+              "explanation": "Nicht signifikant wäre sie, wenn das KI die 0 enthielte."
+            },
+            {
+              "text": "Die Steigung liegt mit Sicherheit bei 0.12.",
+              "correct": false,
+              "explanation": "Das KI gibt einen Bereich plausibler Werte an; 0.12 ist nur die Punktschätzung."
+            },
+            {
+              "text": "Das Modell erklärt 19 % der Varianz.",
+              "correct": false,
+              "explanation": "Das KI der Steigung sagt nichts über R² aus."
+            }
+          ]
+        },
+        {
+          "prompt": "<p>Welche Nullhypothese prüft der Signifikanztest der Steigung, wenn geprüft werden soll, ob überhaupt ein linearer Zusammenhang besteht?</p>",
+          "options": [
+            {
+              "text": "H₀: β = 0",
+              "correct": true,
+              "explanation": "Der lineare Zusammenhang zwischen UV und AV ist gleich null."
+            },
+            {
+              "text": "H₀: β ≠ 0",
+              "correct": false,
+              "explanation": "Das ist die H₁."
+            },
+            {
+              "text": "H₀: R² = 1",
+              "correct": false,
+              "explanation": "R² = 1 hieße perfekte Vorhersage."
+            },
+            {
+              "text": "H₀: a = b",
+              "correct": false,
+              "explanation": "Achsenabschnitt und Steigung werden nicht miteinander verglichen."
+            }
+          ]
+        },
+        {
+          "prompt": "<p>Eine Regression mit N = 20 Personen ergibt für die Steigung t = 3.83 und p = .001. Welche Aussage trifft zu (α = .05)?</p>",
+          "options": [
+            {
+              "text": "Die Steigung ist signifikant; der Test hat df = 18.",
+              "correct": true,
+              "explanation": "p < .05; df = N − 2 = 18."
+            },
+            {
+              "text": "Die Steigung ist nicht signifikant, weil p > α.",
+              "correct": false,
+              "explanation": ".001 ist kleiner als .05."
+            },
+            {
+              "text": "Der Test hat df = 19.",
+              "correct": false,
+              "explanation": "Beim Test der Steigung gilt df = N − 2."
+            },
+            {
+              "text": "Der Prädiktor erklärt 38 % der Varianz.",
+              "correct": false,
+              "explanation": "Aus t lässt sich R² so nicht ablesen."
+            }
+          ]
+        }
       ]
     },
     {
@@ -119,6 +418,114 @@
               "text": "Das Ergebnis zeigt, dass der Prädiktor signifikant ist.",
               "correct": false,
               "explanation": "Der Test sagt nichts über die Steigung aus."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "qm2.e04.modellannahmen",
+      "type": "single",
+      "topic": "Vorhergesagte Werte und Linearität",
+      "competency": "regression",
+      "items": [
+        {
+          "prompt": "<p>Wie verhält sich der Mittelwert der vorhergesagten Werte ŷ zum Mittelwert der beobachteten Werte y?</p>",
+          "options": [
+            {
+              "text": "Er ist gleich.",
+              "correct": true,
+              "explanation": "Die Regression muss repräsentativ für die ganze Verteilung bleiben; der Mittelwert der vorhergesagten Werte verändert sich nicht."
+            },
+            {
+              "text": "Er ist immer kleiner.",
+              "correct": false,
+              "explanation": "Die Mittelwerte stimmen überein."
+            },
+            {
+              "text": "Er ist immer größer.",
+              "correct": false,
+              "explanation": "Die Mittelwerte stimmen überein."
+            },
+            {
+              "text": "Er ist immer 0.",
+              "correct": false,
+              "explanation": "0 ist der Mittelwert der Residuen, nicht der vorhergesagten Werte."
+            }
+          ]
+        },
+        {
+          "prompt": "<p>Was bedeutet es, ein Regressionsmodell zu kreuzvalidieren?</p>",
+          "options": [
+            {
+              "text": "prüfen, wie gut die Vorhersagen mit neuen Daten übereinstimmen, die nicht in der ursprünglichen Stichprobe waren",
+              "correct": true,
+              "explanation": "So steht es in der Vorlesung."
+            },
+            {
+              "text": "die Regression zweimal an denselben Daten rechnen",
+              "correct": false,
+              "explanation": "Kreuzvalidierung nutzt neue Daten."
+            },
+            {
+              "text": "X und Y vertauschen",
+              "correct": false,
+              "explanation": "Das würde die Wirkrichtung ändern."
+            },
+            {
+              "text": "die Residuen auf Normalverteilung prüfen",
+              "correct": false,
+              "explanation": "Das ist eine Voraussetzungsprüfung."
+            }
+          ]
+        },
+        {
+          "prompt": "<p>Der Zusammenhang zwischen X und Y ist im Streudiagramm deutlich U-förmig. Was gilt?</p>",
+          "options": [
+            {
+              "text": "Die einfache lineare Regression ist nicht angemessen; z. B. ein quadratisches Polynom passt besser.",
+              "correct": true,
+              "explanation": "Der Zusammenhang muss theoretisch linear sein, sonst nutzt man andere Regressionsmodelle."
+            },
+            {
+              "text": "Die einfache lineare Regression ist trotzdem optimal.",
+              "correct": false,
+              "explanation": "Eine Gerade bildet einen parabolischen Verlauf schlecht ab."
+            },
+            {
+              "text": "Man braucht dafür eine weitere Variable Z.",
+              "correct": false,
+              "explanation": "Auch bei nichtlinearen Modellen gibt es weiterhin nur X und Y; nur die modellierte Beziehung ändert sich."
+            },
+            {
+              "text": "Es liegt dann kein Zusammenhang vor.",
+              "correct": false,
+              "explanation": "Es liegt ein nichtlinearer Zusammenhang vor."
+            }
+          ]
+        },
+        {
+          "prompt": "<p>Welche Aussage zum Skalenniveau in der einfachen linearen Regression trifft zu?</p>",
+          "options": [
+            {
+              "text": "Die AV muss intervallskaliert sein; der Prädiktor darf nominal, ordinal oder intervallskaliert sein.",
+              "correct": true,
+              "explanation": "So lauten die ersten beiden Voraussetzungen."
+            },
+            {
+              "text": "AV und Prädiktor müssen intervallskaliert sein.",
+              "correct": false,
+              "explanation": "Der Prädiktor darf auch nominal- oder ordinalskaliert sein."
+            },
+            {
+              "text": "Die AV darf nominalskaliert sein.",
+              "correct": false,
+              "explanation": "Für nominale AVs gibt es andere Verfahren, z. B. die logistische Regression."
+            },
+            {
+              "text": "Das Skalenniveau spielt keine Rolle.",
+              "correct": false,
+              "explanation": "Die AV muss intervallskaliert sein."
             }
           ]
         }

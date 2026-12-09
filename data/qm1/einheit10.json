@@ -63,6 +63,31 @@
               "explanation": "Normalverteilung ist keine Voraussetzung des χ²-Tests."
             }
           ]
+        },
+        {
+          "prompt": "<p>Welche Aussagen zur χ²-Verteilung und zum χ²-Wert treffen zu?</p>",
+          "options": [
+            {
+              "text": "Die χ²-Verteilung hat einen Wertebereich von 0 bis ∞.",
+              "correct": true,
+              "explanation": "Wegen der Quadrierung kann χ² nur positive Werte annehmen."
+            },
+            {
+              "text": "Ihre Form hängt von der Anzahl der Freiheitsgrade ab.",
+              "correct": true,
+              "explanation": "Wie bei der t-Verteilung bestimmen die df die Form."
+            },
+            {
+              "text": "Je größer die Abweichung der beobachteten von den erwarteten Häufigkeiten, desto größer χ².",
+              "correct": true,
+              "explanation": "Die quadrierten Abweichungen gehen in die Summe ein."
+            },
+            {
+              "text": "Der χ²-Wert zeigt an, in welche Richtung die Häufigkeiten abweichen.",
+              "correct": false,
+              "explanation": "Durch die Quadrierung geht die Information über die Richtung verloren – der Test ist unspezifisch."
+            }
+          ]
         }
       ]
     },
@@ -119,6 +144,31 @@
               "text": "α = .01",
               "correct": false,
               "explanation": "Das hat mit der Richtung nichts zu tun."
+            }
+          ]
+        },
+        {
+          "prompt": "<p>In einer Stichprobe wird geprüft, ob Frauen häufiger eine Psychotherapie beginnen als Männer (eindimensionaler χ²-Test, 2 Stufen, gerichtet). Was gilt?</p>",
+          "options": [
+            {
+              "text": "Der Test darf gerichtet durchgeführt werden, weil die Variable genau 2 Stufen hat; das α wird in der Tabelle verdoppelt.",
+              "correct": true,
+              "explanation": "Bei 2 Stufen ist die Richtung der Abweichung eindeutig; für α = .05 wird in der Tabelle α = .10 angenommen."
+            },
+            {
+              "text": "Der Test darf nicht gerichtet durchgeführt werden, weil χ²-Tests nie gerichtet sind.",
+              "correct": false,
+              "explanation": "Der eindimensionale χ²-Test mit genau 2 Stufen ist die Ausnahme."
+            },
+            {
+              "text": "Der Test ist gerichtet; das α wird in der Tabelle halbiert.",
+              "correct": false,
+              "explanation": "Beim gerichteten χ²-Test wird α verdoppelt, nicht halbiert."
+            },
+            {
+              "text": "Durch die gerichtete Testung steigt der kritische χ²-Wert.",
+              "correct": false,
+              "explanation": "χ²_krit verringert sich; der Test wird eher signifikant."
             }
           ]
         }

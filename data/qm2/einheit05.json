@@ -87,6 +87,89 @@
       ]
     },
     {
+      "id": "qm2.e05.nomenklatur",
+      "type": "single",
+      "topic": "Design und Nomenklatur",
+      "competency": "anova",
+      "items": [
+        {
+          "prompt": "<p>Der IQ wird durch Geschlecht (2 Stufen) und Bildungsabschluss (Hauptschule, Realschule, Gymnasium) vorhergesagt. Wie heißt das Design?</p>",
+          "options": [
+            {
+              "text": "2 × 3 ANOVA",
+              "correct": true,
+              "explanation": "Benannt wird nach der Stufenanzahl der Faktoren: p × q."
+            },
+            {
+              "text": "einfaktorielle ANOVA mit 5 Gruppen",
+              "correct": false,
+              "explanation": "Es gibt zwei Faktoren, nicht einen."
+            },
+            {
+              "text": "2 × 2 ANOVA",
+              "correct": false,
+              "explanation": "Der Bildungsabschluss hat drei Stufen."
+            },
+            {
+              "text": "6-faktorielle ANOVA",
+              "correct": false,
+              "explanation": "6 ist die Zahl der Zellen (2 · 3), nicht der Faktoren."
+            }
+          ]
+        },
+        {
+          "prompt": "<p>Wie viele F-Tests enthält eine zweifaktorielle ANOVA?</p>",
+          "options": [
+            {
+              "text": "drei: Haupteffekt UV₁, Haupteffekt UV₂ und Interaktion UV₁ × UV₂",
+              "correct": true,
+              "explanation": "Jeder Effekt wird mit einem eigenen F-Test geprüft."
+            },
+            {
+              "text": "einen Omnibustest für alle Zellen",
+              "correct": false,
+              "explanation": "Jeder Effekt hat einen eigenen Signifikanztest."
+            },
+            {
+              "text": "zwei, einen je Faktor",
+              "correct": false,
+              "explanation": "Hinzu kommt der F-Test der Interaktion."
+            },
+            {
+              "text": "so viele, wie es Zellen gibt",
+              "correct": false,
+              "explanation": "Die Zahl der Tests hängt von den Effekten ab, nicht von den Zellen."
+            }
+          ]
+        },
+        {
+          "prompt": "<p>Worin unterscheidet sich die mehrfaktorielle von der einfaktoriellen ANOVA?</p>",
+          "options": [
+            {
+              "text": "Sie prüft den Einfluss mehrerer UVs (mit je mindestens 2 Stufen) auf eine AV, einschließlich ihres Zusammenwirkens.",
+              "correct": true,
+              "explanation": "Von besonderem Interesse ist die Wechselwirkung (Interaktion) der Faktoren."
+            },
+            {
+              "text": "Sie prüft mehrere AVs gleichzeitig.",
+              "correct": false,
+              "explanation": "Auch die mehrfaktorielle ANOVA hat eine AV."
+            },
+            {
+              "text": "Sie benötigt keine F-Tests.",
+              "correct": false,
+              "explanation": "Jeder Effekt wird mit einem F-Test geprüft."
+            },
+            {
+              "text": "Sie ist nur für Messwiederholungen gedacht.",
+              "correct": false,
+              "explanation": "Hier geht es um Gruppenfaktoren; Messwiederholung folgt in Einheit 8."
+            }
+          ]
+        }
+      ]
+    },
+    {
       "id": "qm2.e05.interaktion_bauen",
       "type": "interactive",
       "module": "interaction",
@@ -104,6 +187,114 @@
       "contexts": []
     },
     {
+      "id": "qm2.e05.f_bruch",
+      "type": "single",
+      "topic": "F-Tests und Freiheitsgrade",
+      "competency": "anova",
+      "items": [
+        {
+          "prompt": "<p>Eine 2 × 2 ANOVA hat n = 4 Personen pro Zelle. Wie groß ist df_Res?</p>",
+          "options": [
+            {
+              "text": "12",
+              "correct": true,
+              "explanation": "df_Res = p · q · (n − 1) = 2 · 2 · 3 = 12."
+            },
+            {
+              "text": "15",
+              "correct": false,
+              "explanation": "15 = N − 1 wären die Freiheitsgrade der Gesamtvarianz."
+            },
+            {
+              "text": "3",
+              "correct": false,
+              "explanation": "3 = n − 1 gilt nur für eine einzelne Zelle."
+            },
+            {
+              "text": "1",
+              "correct": false,
+              "explanation": "1 ist df eines zweistufigen Faktors."
+            }
+          ]
+        },
+        {
+          "prompt": "<p>Was steht bei allen drei F-Tests einer zweifaktoriellen ANOVA im Nenner?</p>",
+          "options": [
+            {
+              "text": "die Residualvarianz (Varianz innerhalb der Zellen)",
+              "correct": true,
+              "explanation": "Jede Effektvarianz wird an der geschätzten Residualvarianz relativiert."
+            },
+            {
+              "text": "die Varianz des jeweils anderen Haupteffekts",
+              "correct": false,
+              "explanation": "Haupteffekte werden nicht aneinander geprüft."
+            },
+            {
+              "text": "die Gesamtvarianz",
+              "correct": false,
+              "explanation": "Im Nenner steht die Residualvarianz."
+            },
+            {
+              "text": "die Interaktionsvarianz",
+              "correct": false,
+              "explanation": "Die Interaktionsvarianz steht im Zähler ihres eigenen F-Tests."
+            }
+          ]
+        },
+        {
+          "prompt": "<p>Wie wird die Residualvarianz einer zweifaktoriellen ANOVA geschätzt?</p>",
+          "options": [
+            {
+              "text": "aus den Varianzen innerhalb aller Zellen, gemittelt über die p · q Zellen",
+              "correct": true,
+              "explanation": "Quadrierte Abweichungen der Personen von ihrem Zellmittelwert."
+            },
+            {
+              "text": "aus den Abweichungen der Zellmittelwerte vom Gesamtmittelwert",
+              "correct": false,
+              "explanation": "Diese Abweichungen gehören zu den systematischen Effekten."
+            },
+            {
+              "text": "aus der Varianz des Haupteffekts UV₁",
+              "correct": false,
+              "explanation": "Das ist eine systematische Varianzquelle."
+            },
+            {
+              "text": "aus der Differenz von erwarteten und beobachteten Zellmittelwerten",
+              "correct": false,
+              "explanation": "Daraus wird die Interaktionsvarianz berechnet."
+            }
+          ]
+        },
+        {
+          "prompt": "<p>Ein Haupteffekt hat F(1, 12) = 38.46, der kritische Wert für α = .05 beträgt 4.75. Was gilt?</p>",
+          "options": [
+            {
+              "text": "Der Haupteffekt ist signifikant.",
+              "correct": true,
+              "explanation": "F_emp > F_krit."
+            },
+            {
+              "text": "Der Haupteffekt ist nicht signifikant.",
+              "correct": false,
+              "explanation": "38.46 liegt deutlich über 4.75."
+            },
+            {
+              "text": "Die Interaktion ist damit ebenfalls signifikant.",
+              "correct": false,
+              "explanation": "Die Interaktion hat einen eigenen F-Test."
+            },
+            {
+              "text": "Der Test ist ungültig, weil F größer als 1 ist.",
+              "correct": false,
+              "explanation": "F > 1 spricht für einen systematischen Einfluss."
+            }
+          ]
+        }
+      ]
+    },
+    {
       "id": "qm2.e05.anova2_output",
       "type": "output",
       "topic": "Zweifaktorielle ANOVA",
@@ -118,6 +309,114 @@
       "competency": "anova",
       "generator": "anova2Gap",
       "pool": "qm2/pools/anova2.json"
+    },
+    {
+      "id": "qm2.e05.interaktion_logik",
+      "type": "single",
+      "topic": "Logik der Interaktion",
+      "competency": "interaktion",
+      "items": [
+        {
+          "prompt": "<p>Was prüft der Interaktionstest einer zweifaktoriellen ANOVA formal?</p>",
+          "options": [
+            {
+              "text": "ob die beobachteten Zellmittelwerte von den aufgrund der Haupteffekte erwarteten Zellmittelwerten abweichen",
+              "correct": true,
+              "explanation": "H₀: μᵢⱼ(beobachtet) = μᵢⱼ(erwartet)."
+            },
+            {
+              "text": "ob die beiden Haupteffekte gleich groß sind",
+              "correct": false,
+              "explanation": "Die Interaktion vergleicht nicht die Größe der Haupteffekte."
+            },
+            {
+              "text": "ob die Gruppen gleich groß sind",
+              "correct": false,
+              "explanation": "Die Zellgröße ist keine Hypothese."
+            },
+            {
+              "text": "ob alle Zellmittelwerte gleich dem Gesamtmittelwert sind",
+              "correct": false,
+              "explanation": "Erwartet werden die Zellmittelwerte aus den Haupteffekten, nicht der Gesamtmittelwert."
+            }
+          ]
+        },
+        {
+          "prompt": "<p>Gesamtmittelwert Ḡ = 22.25; Mittelwert Placebo = 16; Mittelwert niedrige Dosis = 18. Welcher Zellmittelwert wäre für „Placebo, niedrige Dosis“ allein aufgrund der Haupteffekte zu erwarten?</p>",
+          "options": [
+            {
+              "text": "11.75",
+              "correct": true,
+              "explanation": "Erwartet = Mittelwert UV₁ + Mittelwert UV₂ − Ḡ = 16 + 18 − 22.25 = 11.75."
+            },
+            {
+              "text": "17",
+              "correct": false,
+              "explanation": "Der Mittelwert aus 16 und 18 berücksichtigt den Gesamtmittelwert nicht."
+            },
+            {
+              "text": "34",
+              "correct": false,
+              "explanation": "16 + 18 – der Gesamtmittelwert muss noch abgezogen werden."
+            },
+            {
+              "text": "22.25",
+              "correct": false,
+              "explanation": "Das ist der Gesamtmittelwert."
+            }
+          ]
+        },
+        {
+          "prompt": "<p>Die Interaktion Medikament × Dosis ist signifikant. Wie lässt sie sich inhaltlich interpretieren?</p>",
+          "options": [
+            {
+              "text": "Die Wirksamkeit der Dosis fällt unterschiedlich aus – je nachdem, welches Medikament verabreicht wurde.",
+              "correct": true,
+              "explanation": "Die Interaktion beschreibt den gemeinsamen Einfluss beider Faktoren."
+            },
+            {
+              "text": "Verum wirkt besser als Placebo, unabhängig von der Dosis.",
+              "correct": false,
+              "explanation": "Das beschreibt einen Haupteffekt."
+            },
+            {
+              "text": "Hohe Dosen wirken besser als niedrige, unabhängig vom Medikament.",
+              "correct": false,
+              "explanation": "Das beschreibt einen Haupteffekt."
+            },
+            {
+              "text": "Es gibt keine Haupteffekte.",
+              "correct": false,
+              "explanation": "Eine Interaktion schließt Haupteffekte nicht aus."
+            }
+          ]
+        },
+        {
+          "prompt": "<p>Was beschreibt der Haupteffekt der Dosis in einer 2 × 2 ANOVA (Medikament × Dosis)?</p>",
+          "options": [
+            {
+              "text": "den Unterschied zwischen niedriger und hoher Dosis, gemittelt über die Stufen des Medikaments",
+              "correct": true,
+              "explanation": "Ein Haupteffekt beschreibt den Einfluss einer UV ungeachtet der anderen."
+            },
+            {
+              "text": "den Unterschied der Dosis nur in der Verum-Gruppe",
+              "correct": false,
+              "explanation": "Das wäre ein einfacher Effekt innerhalb einer Stufe."
+            },
+            {
+              "text": "den Unterschied des Dosiseffekts zwischen Verum und Placebo",
+              "correct": false,
+              "explanation": "Das ist die Interaktion."
+            },
+            {
+              "text": "den Unterschied zwischen Verum und Placebo",
+              "correct": false,
+              "explanation": "Das ist der Haupteffekt Medikament."
+            }
+          ]
+        }
+      ]
     },
     {
       "id": "qm2.e05.anova2_apa",

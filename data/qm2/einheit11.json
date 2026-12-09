@@ -77,6 +77,114 @@
       ]
     },
     {
+      "id": "qm2.e11.logistische_funktion",
+      "type": "single",
+      "topic": "Logistische Funktion",
+      "competency": "logistisch",
+      "items": [
+        {
+          "prompt": "<p>Was modelliert die logistische Regression?</p>",
+          "options": [
+            {
+              "text": "die bedingte Wahrscheinlichkeit P(Y = 1 | x), dass die AV den Wert 1 annimmt",
+              "correct": true,
+              "explanation": "Statt der Werte von Y selbst wird die Wahrscheinlichkeit gegeben die Prädiktoren modelliert."
+            },
+            {
+              "text": "den Mittelwert einer intervallskalierten AV",
+              "correct": false,
+              "explanation": "Das leistet die lineare Regression."
+            },
+            {
+              "text": "die Häufigkeit jeder Kategorie",
+              "correct": false,
+              "explanation": "Häufigkeiten analysiert der χ²-Test."
+            },
+            {
+              "text": "die Varianz der AV",
+              "correct": false,
+              "explanation": "Modelliert wird eine Wahrscheinlichkeit."
+            }
+          ]
+        },
+        {
+          "prompt": "<p>Welchen Wert hat P(Y = 1 | x) am Wendepunkt der logistischen Kurve?</p>",
+          "options": [
+            {
+              "text": "0.5",
+              "correct": true,
+              "explanation": "Dort sind Erfolg und Misserfolg gleich wahrscheinlich."
+            },
+            {
+              "text": "0",
+              "correct": false,
+              "explanation": "0 ist die untere Grenze, die nie ganz erreicht wird."
+            },
+            {
+              "text": "1",
+              "correct": false,
+              "explanation": "1 ist die obere Grenze, die nie ganz erreicht wird."
+            },
+            {
+              "text": "e",
+              "correct": false,
+              "explanation": "e ist die Eulersche Zahl, keine Wahrscheinlichkeit."
+            }
+          ]
+        },
+        {
+          "prompt": "<p>Warum enthält die Modellgleichung der logistischen Regression keinen Fehlerterm ε?</p>",
+          "options": [
+            {
+              "text": "weil nicht Y selbst, sondern die bedingte Wahrscheinlichkeit für Y = 1 modelliert wird",
+              "correct": true,
+              "explanation": "So begründet es die Vorlesung."
+            },
+            {
+              "text": "weil die logistische Regression immer perfekt vorhersagt",
+              "correct": false,
+              "explanation": "Auch die logistische Regression macht Vorhersagefehler."
+            },
+            {
+              "text": "weil die AV intervallskaliert ist",
+              "correct": false,
+              "explanation": "Die AV ist dichotom."
+            },
+            {
+              "text": "weil ε in den Odds enthalten ist",
+              "correct": false,
+              "explanation": "Die Odds enthalten keinen Fehlerterm."
+            }
+          ]
+        },
+        {
+          "prompt": "<p>In einer logistischen Regression ist β < 0. Was bedeutet das?</p>",
+          "options": [
+            {
+              "text": "Je höher der Wert auf der UV, desto niedriger die Wahrscheinlichkeit für Y = 1.",
+              "correct": true,
+              "explanation": "β > 0 hieße höhere, β = 0 unveränderte Wahrscheinlichkeit."
+            },
+            {
+              "text": "Die Wahrscheinlichkeit für Y = 1 ist negativ.",
+              "correct": false,
+              "explanation": "Wahrscheinlichkeiten liegen immer zwischen 0 und 1."
+            },
+            {
+              "text": "Es besteht kein Zusammenhang.",
+              "correct": false,
+              "explanation": "Kein Zusammenhang bestünde bei β = 0."
+            },
+            {
+              "text": "Je höher die UV, desto höher die Wahrscheinlichkeit für Y = 1.",
+              "correct": false,
+              "explanation": "Das gilt für β > 0."
+            }
+          ]
+        }
+      ]
+    },
+    {
       "id": "qm2.e11.wahrscheinlichkeit",
       "type": "numeric",
       "topic": "Logistische Funktion",
@@ -86,12 +194,228 @@
       "contexts": []
     },
     {
+      "id": "qm2.e11.odds_logodds",
+      "type": "single",
+      "topic": "Odds und Log-Odds",
+      "competency": "logistisch",
+      "items": [
+        {
+          "prompt": "<p>Im R-Output einer logistischen Regression steht unter „Estimate“ für Empathie β = 0.52. In welcher Einheit ist dieser Wert angegeben?</p>",
+          "options": [
+            {
+              "text": "in Log-Odds (Logits)",
+              "correct": true,
+              "explanation": "Unter Estimate stehen immer a und β in Log-Odds; für Odds muss man exponieren."
+            },
+            {
+              "text": "in Odds",
+              "correct": false,
+              "explanation": "Odds erhält man erst durch e^β."
+            },
+            {
+              "text": "in Wahrscheinlichkeiten",
+              "correct": false,
+              "explanation": "Wahrscheinlichkeiten ergeben sich erst über die logistische Funktion."
+            },
+            {
+              "text": "in Punkten der Empathie-Skala",
+              "correct": false,
+              "explanation": "β bezieht sich auf die Log-Odds der AV."
+            }
+          ]
+        },
+        {
+          "prompt": "<p>Für Empathie gilt e^β = 1.69. Wie ist das zu interpretieren?</p>",
+          "options": [
+            {
+              "text": "Steigt die Empathie um 1 Einheit, erhöhen sich die Odds für einen Behandlungserfolg um den Faktor 1.69.",
+              "correct": true,
+              "explanation": "e^β ist der Faktor, um den sich die Odds pro Einheit der UV verändern (Odds Ratio)."
+            },
+            {
+              "text": "Die Wahrscheinlichkeit für Erfolg steigt um 1.69 Prozentpunkte.",
+              "correct": false,
+              "explanation": "e^β wirkt multiplikativ auf die Odds, nicht additiv auf die Wahrscheinlichkeit."
+            },
+            {
+              "text": "Die Wahrscheinlichkeit für Erfolg beträgt 1.69.",
+              "correct": false,
+              "explanation": "Wahrscheinlichkeiten können nicht größer als 1 sein."
+            },
+            {
+              "text": "Empathie hat keinen Einfluss, weil e^β > 1.",
+              "correct": false,
+              "explanation": "Kein Einfluss bestünde bei e^β = 1."
+            }
+          ]
+        },
+        {
+          "prompt": "<p>Logistische Regression wird auch als „lineare Regression der Log-Odds“ beschrieben. Was ist damit gemeint?</p>",
+          "options": [
+            {
+              "text": "ln(Odds) = a + β·x – die Log-Odds hängen linear von der UV ab.",
+              "correct": true,
+              "explanation": "Pro Einheit der UV steigen die Log-Odds um β."
+            },
+            {
+              "text": "Die Wahrscheinlichkeit P(Y = 1) steigt linear mit x.",
+              "correct": false,
+              "explanation": "Die Wahrscheinlichkeit folgt der S-förmigen logistischen Funktion."
+            },
+            {
+              "text": "Die Odds steigen linear mit x.",
+              "correct": false,
+              "explanation": "Die Odds verändern sich multiplikativ um den Faktor e^β."
+            },
+            {
+              "text": "Man rechnet eine lineare Regression auf die Werte 0 und 1.",
+              "correct": false,
+              "explanation": "Das ist gerade das Problem, das die logistische Regression löst."
+            }
+          ]
+        },
+        {
+          "prompt": "<p>Was ist der Unterschied zwischen Odds und Wahrscheinlichkeit?</p>",
+          "options": [
+            {
+              "text": "Odds sind das Verhältnis der Wahrscheinlichkeit eines Ereignisses zu seiner Gegenwahrscheinlichkeit.",
+              "correct": true,
+              "explanation": "Odds = P(Y = 1) / P(Y = 0); bei P = .50 sind die Odds 1."
+            },
+            {
+              "text": "Odds und Wahrscheinlichkeit sind dasselbe.",
+              "correct": false,
+              "explanation": "Bei P = .80 sind die Odds 4, die Wahrscheinlichkeit .80."
+            },
+            {
+              "text": "Odds liegen immer zwischen 0 und 1.",
+              "correct": false,
+              "explanation": "Odds können Werte über 1 annehmen."
+            },
+            {
+              "text": "Odds sind der Logarithmus der Wahrscheinlichkeit.",
+              "correct": false,
+              "explanation": "Odds sind ein Verhältnis; der Logarithmus der Odds sind die Log-Odds."
+            }
+          ]
+        }
+      ]
+    },
+    {
       "id": "qm2.e11.glm_output",
       "type": "output",
       "topic": "Logistische Regression",
       "competency": "logistisch",
       "generator": "glmOutput",
       "pool": "qm2/pools/glm.json"
+    },
+    {
+      "id": "qm2.e11.inferenz",
+      "type": "single",
+      "topic": "Hypothesentests und Zentrierung",
+      "competency": "logistisch",
+      "items": [
+        {
+          "prompt": "<p>Mit welcher R-Funktion wird eine logistische Regression gerechnet?</p>",
+          "options": [
+            {
+              "text": "glm() (generalized linear model)",
+              "correct": true,
+              "explanation": "Statt lm() wird glm() verwendet."
+            },
+            {
+              "text": "lm()",
+              "correct": false,
+              "explanation": "lm() rechnet die lineare Regression."
+            },
+            {
+              "text": "aov()",
+              "correct": false,
+              "explanation": "aov() rechnet eine Varianzanalyse."
+            },
+            {
+              "text": "chisq.test()",
+              "correct": false,
+              "explanation": "chisq.test() rechnet einen χ²-Test."
+            }
+          ]
+        },
+        {
+          "prompt": "<p>Welche Verteilung hat die Teststatistik des Omnibustests in der logistischen Regression?</p>",
+          "options": [
+            {
+              "text": "die χ²-Verteilung",
+              "correct": true,
+              "explanation": "Der Omnibustest prüft, ob die Hinzunahme eines Prädiktors die Modellpassung signifikant verbessert."
+            },
+            {
+              "text": "die F-Verteilung",
+              "correct": false,
+              "explanation": "Der F-Test ist der Omnibustest der linearen Regression."
+            },
+            {
+              "text": "die t-Verteilung",
+              "correct": false,
+              "explanation": "Der Omnibustest prüft nicht einzelne Parameter."
+            },
+            {
+              "text": "die Binomialverteilung",
+              "correct": false,
+              "explanation": "Der Omnibustest der logistischen Regression ist χ²-verteilt."
+            }
+          ]
+        },
+        {
+          "prompt": "<p>Die Empathie wird vor der logistischen Regression zentriert. Was verändert sich?</p>",
+          "options": [
+            {
+              "text": "nur a: e^a gibt nun die Odds bei durchschnittlicher Empathie an; β bleibt gleich",
+              "correct": true,
+              "explanation": "Zentrieren verschiebt nur den Nullpunkt der UV."
+            },
+            {
+              "text": "nur β",
+              "correct": false,
+              "explanation": "Die Steigung bleibt beim Zentrieren unverändert."
+            },
+            {
+              "text": "a und β",
+              "correct": false,
+              "explanation": "β bleibt unverändert."
+            },
+            {
+              "text": "nichts",
+              "correct": false,
+              "explanation": "Der Achsenabschnitt bezieht sich nun auf den Mittelwert der UV."
+            }
+          ]
+        },
+        {
+          "prompt": "<p>Das 95 %-Konfidenzintervall für das Odds Ratio der Empathie lautet [1.11; 3.26]. Was folgt daraus?</p>",
+          "options": [
+            {
+              "text": "Der Zusammenhang ist signifikant, weil das Intervall die 1 nicht enthält.",
+              "correct": true,
+              "explanation": "Ein OR von 1 bedeutet keinen Einfluss auf die Odds."
+            },
+            {
+              "text": "Der Zusammenhang ist nicht signifikant, weil das Intervall die 0 nicht enthält.",
+              "correct": false,
+              "explanation": "Für Odds Ratios ist 1 der Wert für „kein Effekt“, nicht 0."
+            },
+            {
+              "text": "Die Wahrscheinlichkeit für Erfolg liegt zwischen 1.11 und 3.26.",
+              "correct": false,
+              "explanation": "Wahrscheinlichkeiten liegen zwischen 0 und 1; das KI betrifft das Odds Ratio."
+            },
+            {
+              "text": "Empathie senkt die Odds für Erfolg.",
+              "correct": false,
+              "explanation": "OR > 1 bedeutet steigende Odds."
+            }
+          ]
+        }
+      ]
     },
     {
       "id": "qm2.e11.wert_finden",
@@ -117,6 +441,89 @@
       "competency": "logistisch",
       "generator": "glmCiOutput",
       "pool": "qm2/pools/glm.json"
+    },
+    {
+      "id": "qm2.e11.multipel",
+      "type": "single",
+      "topic": "Multiple logistische Regression",
+      "competency": "logistisch",
+      "items": [
+        {
+          "prompt": "<p>Was gibt e^a in einer multiplen logistischen Regression an?</p>",
+          "options": [
+            {
+              "text": "die Odds für Y = 1 bei Personen, die auf allen UVs den Wert 0 haben",
+              "correct": true,
+              "explanation": "Bei zentrierten UVs entspricht das durchschnittlichen Werten."
+            },
+            {
+              "text": "die Wahrscheinlichkeit für Y = 1 bei durchschnittlichen UVs",
+              "correct": false,
+              "explanation": "e^a sind Odds, keine Wahrscheinlichkeit."
+            },
+            {
+              "text": "den Faktor, um den sich die Odds pro Einheit einer UV ändern",
+              "correct": false,
+              "explanation": "Das ist e^βⱼ."
+            },
+            {
+              "text": "die Log-Odds aller Personen",
+              "correct": false,
+              "explanation": "Die Log-Odds bei UV = 0 sind a, nicht e^a."
+            }
+          ]
+        },
+        {
+          "prompt": "<p>Welche Vorteile hat die logistische Regression laut Vorlesung gegenüber χ²-Tests?</p>",
+          "options": [
+            {
+              "text": "Vorhersage mittels Prädiktoren, Erweiterung auf mehrere Prädiktoren und Test von Interaktionen",
+              "correct": true,
+              "explanation": "Sie bringt die Logik und Vorteile anderer Regressionen mit sich."
+            },
+            {
+              "text": "Sie benötigt keine dichotome AV.",
+              "correct": false,
+              "explanation": "Die einfache logistische Regression sagt gerade eine dichotome AV vorher."
+            },
+            {
+              "text": "Sie liefert immer kleinere p-Werte.",
+              "correct": false,
+              "explanation": "Das ist kein inhaltlicher Vorteil."
+            },
+            {
+              "text": "Sie braucht keine Hypothesentests.",
+              "correct": false,
+              "explanation": "Auch hier wird über Einzeltests oder Omnibustests getestet."
+            }
+          ]
+        },
+        {
+          "prompt": "<p>In einer multiplen logistischen Regression sind die Haupteffekte von Empathie und Bindungsstil signifikant, die Interaktion nicht (χ²₁ = 1.68, p = .195). Was folgt?</p>",
+          "options": [
+            {
+              "text": "Beide Prädiktoren sagen den Behandlungserfolg vorher; Empathie scheint bei sicher und unsicher gebundenen Personen gleich wichtig zu sein.",
+              "correct": true,
+              "explanation": "So interpretiert die Vorlesung dieses Ergebnis."
+            },
+            {
+              "text": "Empathie wirkt nur bei sicher gebundenen Personen.",
+              "correct": false,
+              "explanation": "Das würde auf eine Interaktion hindeuten."
+            },
+            {
+              "text": "Keiner der Prädiktoren ist bedeutsam.",
+              "correct": false,
+              "explanation": "Beide Haupteffekte sind signifikant."
+            },
+            {
+              "text": "Der Bindungsstil moderiert den Effekt der Empathie.",
+              "correct": false,
+              "explanation": "Die Interaktion ist nicht signifikant."
+            }
+          ]
+        }
+      ]
     }
   ]
 }

@@ -124,3 +124,48 @@ D Regressionsgerade anpassen, E Interaktionsdiagramm bauen).
   logistische Funktion, U-Test, Wilcoxon-Test, Kruskal-Wallis-Test.
 - Sphärizität: gefragt werden nur Mauchly-Test und Korrektur, nicht die Definition (siehe Auffälligkeiten oben).
 - Daten werden bei Verbindungsabbruch automatisch erneut geladen (`assets/js/catalog.js`).
+
+## QM I – Aufgabenausbau (09.12.2026)
+
+- Einheit 12 („Übungsaufgaben Schritt für Schritt“) entfernt (`data/qm1/einheit12.json`, `catalog.json`): reine Wiederholung.
+- Ziel: mind. 10 Aufgaben je Einheit (E11 Effektstärke/Power bewusst kleiner), 3–5 Fassungen je Verständnisaufgabe.
+  Rechen- und Output-Aufgaben haben weiterhin Generatoren bzw. Pools mit vielen Varianten.
+- Stand: 118 Aufgaben (vorher 103 ohne E12); 15 neue Verständnisaufgaben; Fassungen von Verständnisaufgaben 122 → 212.
+  Jede Verständnisaufgabe hat jetzt mind. 3 Fassungen. Alle neuen Inhalte stammen aus den Vorlesungsfolien.
+- Neue Aufgaben: `qm1.e03.quantile`, `qm1.e03.schiefe`, `qm1.e03.stichprobenbeschreibung`, `qm1.e04.uni_bi_multivariat`,
+  `qm1.e04.whisker_regel`, `qm1.e05.binomial_eigenschaften`, `qm1.e06.schaetzfunktion`, `qm1.e06.standardfehler_konzept`,
+  `qm1.e06.t_verteilung`, `qm1.e07.testverteilung`, `qm1.e07.p_wert`, `qm1.e08.voraussetzungen_pruefen`,
+  `qm1.e08.abhaengig_prinzip`, `qm1.e09.zusammenhang_begriff`, `qm1.e09.korrelation_hypothesen`.
+- Bestehende Aufgaben mit nur einer Frage auf `items` umgestellt (IDs unverändert).
+
+**Auffälligkeiten in den QM-I-Folien (bitte prüfen, nicht in Aufgaben übernommen):**
+- Einheit 7: Der p-Wert wird als „Wahrscheinlichkeit für den Fehler 1. Art“ bezeichnet. Das ist α; p ist P(Ergebnis | H₀).
+- Einheit 8, „Bewertung des t-Werts“: „Wahrscheinlichkeit des t-Werts gibt Wahrscheinlichkeit an, ob Nullhypothese zutrifft“ –
+  widerspricht der Fehlinterpretation in Einheit 7.
+- Einheit 8 vs. 11: In E8 heißt die Formel mit gewichteter gepoolter SD „Cohen's d“, in E11 ist dieselbe Formel „Hedge's g“,
+  und Cohen's d nutzt dort √((s₁² + s₂²)/2).
+
+## QM II – Verständnisfragen ausgebaut (09.12.2026)
+
+- 49 neue Verständnisaufgaben aus den Vorlesungsfolien, je 3–5 Fassungen: 74 → 123 Aufgaben, jede Einheit hat jetzt 10–11.
+  Fassungen von Verständnisaufgaben: 37 → 217. Rechen-, Output- und interaktive Aufgaben unverändert.
+- Neue IDs je Einheit:
+  E1 `alpha_kumulierung`, `varianzzerlegung`, `f_interpretation`, `freiheitsgrade` ·
+  E2 `f_und_t`, `posthoc`, `voraussetzungen_anova` ·
+  E3 `korrelation_regression`, `kleinste_quadrate`, `einsatz_regression`, `bestimmtheitsmass` ·
+  E4 `dummy_kodierung`, `regressionsgewichte`, `steigung_signifikanz`, `modellannahmen` ·
+  E5 `nomenklatur`, `f_bruch`, `interaktion_logik` ·
+  E6 `regressionsebene`, `hypothesentests`, `modellvergleich_konzept`, `multikollinearitaet` ·
+  E7 `interaktionsarten`, `kovariate`, `referenzkategorie`, `zentrierung`, `koeffizienten_lesen` ·
+  E8 `varianzquellen`, `f_test_rm`, `voraussetzungen_rm`, `effekt_format` ·
+  E9 `design`, `effekte_hypothesen`, `pruefvarianz_konzept`, `sphaerizitaet_mixed`, `ergebnisse_lesen` ·
+  E10 `eindimensional`, `nominaldaten`, `kontingenz`, `effektstaerke_chi` ·
+  E11 `logistische_funktion`, `odds_logodds`, `inferenz`, `multipel` ·
+  E12 `nonparametrisch`, `rangbildung`, `u_test_logik`, `wilcoxon_vorgehen`, `kruskal_wallis` (jeweils mit Präfix `qm2.eNN.`).
+- Sphärizität weiterhin nur über Mauchly-Test und Korrektur abgefragt (siehe Auffälligkeiten 04.12.2026).
+
+**Weitere Auffälligkeiten in den QM-II-Folien (bitte prüfen, nicht in Aufgaben übernommen):**
+- Einheit 6, Vorhersagewerte: „Modellfehler 60.43 − 53 = 7.43“. Nach der Definition aus Einheit 3 (ε = y − ŷ) ist das Residuum −7.43.
+- Einheit 7, stetig × stetig: Die Folie nennt „UV: IQ, Moderator: Erfahrung“; die Frage ist aber, ob Intelligenz den Effekt der
+  Konfrontationsbereitschaft moderiert (UV Konfrontation, Moderator IQ).
+- Einheit 12, Wilcoxon-Test: W = |min(ΣR₊ · ΣR₋)| – gemeint ist das Minimum der beiden Rangsummen (Komma statt Malpunkt).

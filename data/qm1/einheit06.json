@@ -58,6 +58,31 @@
               "explanation": "Nicht alle Personen der Population haben die gleiche Ziehungswahrscheinlichkeit."
             }
           ]
+        },
+        {
+          "prompt": "<p>Für eine Studie zum Wohlbefinden von Schüler:innen wird zuerst zufällig eine Schule gezogen und anschließend werden zufällig Schüler:innen dieser Schule befragt. Welche Aussagen treffen zu?</p>",
+          "options": [
+            {
+              "text": "Es handelt sich um eine geschachtelte Stichprobe.",
+              "correct": true,
+              "explanation": "Zuerst wird eine Schule, dann werden Personen aus dieser Schule gezogen – das ist eine geschachtelte Stichprobe."
+            },
+            {
+              "text": "Die Ziehungen der Personen sind nicht unabhängig voneinander.",
+              "correct": true,
+              "explanation": "Schüler:innen derselben Schule ähneln sich; die Zufallsvariablen sind nicht unabhängig."
+            },
+            {
+              "text": "Ist die Art der Abhängigkeit bekannt, kann sie mit statistischen Methoden (hierarchische Modellierung) ausgeglichen werden.",
+              "correct": true,
+              "explanation": "Das ist der in der Vorlesung genannte Ausweg."
+            },
+            {
+              "text": "Es handelt sich um eine einfache Zufallsstichprobe, weil zweimal zufällig gezogen wurde.",
+              "correct": false,
+              "explanation": "Eine einfache Zufallsstichprobe verlangt unabhängige Ziehungen mit gleicher Wahrscheinlichkeit für jede Person der Population."
+            }
+          ]
         }
       ]
     },
@@ -139,6 +164,89 @@
               "text": "ein Konfidenzintervall",
               "correct": false,
               "explanation": "Ein Konfidenzintervall ist eine Intervallschätzung."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "qm1.e06.schaetzfunktion",
+      "type": "single",
+      "topic": "Schätzfunktionen",
+      "competency": "schaetzen",
+      "items": [
+        {
+          "prompt": "<p>Was ist der Unterschied zwischen einem Schätzwert und einer Schätzfunktion?</p>",
+          "options": [
+            {
+              "text": "Der Schätzwert ist eine konkrete Zahl; er ist die Realisation der Schätzfunktion, einer Zufallsvariable.",
+              "correct": true,
+              "explanation": "Schätzfunktionen (z. B. X̄) sind Funktionen der Zufallsvariablen Xᵢ; der Schätzwert (z. B. x̄) wird aus den Messwerten einer konkreten Stichprobe berechnet."
+            },
+            {
+              "text": "Es gibt keinen Unterschied, beide Begriffe meinen dasselbe.",
+              "correct": false,
+              "explanation": "Die Schätzfunktion ist eine Zufallsvariable, der Schätzwert eine ihrer Realisationen."
+            },
+            {
+              "text": "Die Schätzfunktion ist der wahre Wert des Parameters in der Population.",
+              "correct": false,
+              "explanation": "Der wahre Parameterwert ist unbekannt; die Schätzfunktion dient dazu, ihn zu schätzen."
+            },
+            {
+              "text": "Der Schätzwert ist immer gleich dem wahren Parameterwert.",
+              "correct": false,
+              "explanation": "Ein Schätzwert entspricht in den seltensten Fällen genau dem wahren Parameterwert."
+            }
+          ]
+        },
+        {
+          "prompt": "<p>Zieht man wiederholt einfache Zufallsstichproben derselben Größe aus einer Population und berechnet jeweils den Mittelwert, so …</p>",
+          "options": [
+            {
+              "text": "… ergeben sich jedes Mal andere Schätzwerte (Zufallsschwankungen).",
+              "correct": true,
+              "explanation": "Jedes Mal gelangen andere Personen in die Stichprobe, daher schwanken die Schätzwerte zufällig."
+            },
+            {
+              "text": "… ergibt sich immer derselbe Schätzwert.",
+              "correct": false,
+              "explanation": "Durch die zufällige Ziehung entstehen unterschiedliche Stichproben und damit unterschiedliche Schätzwerte."
+            },
+            {
+              "text": "… ist jeder Schätzwert genau gleich μ.",
+              "correct": false,
+              "explanation": "Nur im Mittel über unendlich viele Stichproben entspricht eine erwartungstreue Schätzung dem wahren Wert."
+            },
+            {
+              "text": "… lässt sich für eine einzelne Stichprobe genau sagen, wie weit der Schätzwert von μ entfernt ist.",
+              "correct": false,
+              "explanation": "Dazu müsste man den wahren Parameterwert schon kennen."
+            }
+          ]
+        },
+        {
+          "prompt": "<p>Welcher Ausdruck ist eine Schätzfunktion für μ?</p>",
+          "options": [
+            {
+              "text": "X̄ = (X₁ + X₂ + … + Xₙ) / n",
+              "correct": true,
+              "explanation": "Die Schätzfunktion ist eine Funktion der Zufallsvariablen Xᵢ selbst."
+            },
+            {
+              "text": "x̄ = 98,10",
+              "correct": false,
+              "explanation": "Das ist ein konkreter Schätzwert, also eine Realisation der Schätzfunktion."
+            },
+            {
+              "text": "μ = 100",
+              "correct": false,
+              "explanation": "Das ist ein (hier angenommener) Parameterwert, keine Schätzfunktion."
+            },
+            {
+              "text": "σ = 15",
+              "correct": false,
+              "explanation": "Das ist ein Parameter der Verteilung, keine Schätzfunktion für μ."
             }
           ]
         }
@@ -237,6 +345,89 @@
       "contexts": []
     },
     {
+      "id": "qm1.e06.standardfehler_konzept",
+      "type": "multiple",
+      "topic": "Standardfehler",
+      "competency": "schaetzen",
+      "items": [
+        {
+          "prompt": "<p>Welche Aussagen zum Standardfehler treffen zu?</p>",
+          "options": [
+            {
+              "text": "Der Standardfehler ist die Standardabweichung der Schätzfunktion.",
+              "correct": true,
+              "explanation": "SE(θ̂) = SD(θ̂)."
+            },
+            {
+              "text": "Je geringer der Standardfehler, desto genauer ist eine erwartungstreue Schätzfunktion.",
+              "correct": true,
+              "explanation": "Die Schätzwerte streuen dann weniger um den wahren Parameterwert."
+            },
+            {
+              "text": "Der Standardfehler des Mittelwerts ist σ / √n.",
+              "correct": true,
+              "explanation": "X̄ ~ N(μ, σ²/n); die Wurzel aus der Varianz ergibt SE = σ/√n."
+            },
+            {
+              "text": "Der Standardfehler beschreibt die Streuung der Messwerte einzelner Personen.",
+              "correct": false,
+              "explanation": "Er beschreibt die Streuung der Schätzwerte über viele Stichproben, nicht die der Einzelwerte."
+            }
+          ]
+        },
+        {
+          "prompt": "<p>Die Variable X sei normalverteilt mit Erwartungswert μ und Varianz σ². Welche Aussagen zur Verteilung des Stichprobenmittelwerts X̄ treffen zu?</p>",
+          "options": [
+            {
+              "text": "X̄ ist wieder normalverteilt.",
+              "correct": true,
+              "explanation": "Die Normalverteilung ist eine reproduzierende Verteilung."
+            },
+            {
+              "text": "X̄ hat denselben Erwartungswert μ.",
+              "correct": true,
+              "explanation": "X̄ ~ N(μ, σ²/n)."
+            },
+            {
+              "text": "X̄ hat eine kleinere Varianz als X, nämlich σ²/n.",
+              "correct": true,
+              "explanation": "Die Varianz wird durch n geteilt."
+            },
+            {
+              "text": "Die Varianz von X̄ wächst mit dem Stichprobenumfang n.",
+              "correct": false,
+              "explanation": "Sie sinkt mit wachsendem n (σ²/n)."
+            }
+          ]
+        },
+        {
+          "prompt": "<p>Zwei erwartungstreue Schätzfunktionen für denselben Parameter (wahrer Wert θ = 10) liefern in drei Stichproben folgende Schätzwerte: A: 10,3 / 9,8 / 10,1 und B: 52,3 / −31,8 / 25,1. Welche Aussagen treffen zu?</p>",
+          "options": [
+            {
+              "text": "Schätzfunktion A hat einen geringeren Standardfehler.",
+              "correct": true,
+              "explanation": "Die Schätzwerte von A streuen kaum um den wahren Wert."
+            },
+            {
+              "text": "Schätzfunktion A ist genauer.",
+              "correct": true,
+              "explanation": "Geringe Streuung der Schätzwerte = hohe Genauigkeit."
+            },
+            {
+              "text": "Weil B erwartungstreu ist, ist jeder einzelne Schätzwert von B nahe an 10.",
+              "correct": false,
+              "explanation": "Erwartungstreue gilt nur im Mittel über unendlich viele Stichproben; einzelne Schätzwerte können weit entfernt liegen."
+            },
+            {
+              "text": "In der Realität hat man meist nur eine Stichprobe, daher ist ein kleiner Standardfehler wichtig.",
+              "correct": true,
+              "explanation": "Mit nur einem Schätzwert hilft die Erwartungstreue allein wenig – der Schätzwert sollte auch nahe am wahren Wert liegen."
+            }
+          ]
+        }
+      ]
+    },
+    {
       "id": "qm1.e06.ki_breite",
       "type": "multiple",
       "topic": "Konfidenzintervall",
@@ -291,6 +482,31 @@
               "explanation": "Das KI für μ setzt metrische, normalverteilte Daten voraus."
             }
           ]
+        },
+        {
+          "prompt": "<p>Ein 95-%-Konfidenzintervall für den mittleren IQ von 14-Jährigen lautet [96,18; 100,02]. Welche Aussagen treffen zu?</p>",
+          "options": [
+            {
+              "text": "Mit einer Vertrauenswahrscheinlichkeit von 0,95 liegt μ in diesem Intervall.",
+              "correct": true,
+              "explanation": "So wird das Konfidenzintervall in der Vorlesung interpretiert."
+            },
+            {
+              "text": "Mit einer größeren Stichprobe wäre das Intervall (bei sonst gleichen Bedingungen) schmaler.",
+              "correct": true,
+              "explanation": "Je größer n, desto kleiner der Standardfehler σ/√n und desto enger das KI."
+            },
+            {
+              "text": "Ein 99-%-Konfidenzintervall wäre schmaler.",
+              "correct": false,
+              "explanation": "Ein 99-%-KI entspricht α = 0,01; je kleiner α, desto breiter das KI."
+            },
+            {
+              "text": "Ein schmales Konfidenzintervall weist auf eine ungenaue Schätzung hin.",
+              "correct": false,
+              "explanation": "Umgekehrt: Ein schmales KI weist auf eine genaue Schätzung hin."
+            }
+          ]
         }
       ]
     },
@@ -303,6 +519,89 @@
       "check": 0,
       "contexts": [
         "In einer Stichprobe wurde ein normierter Konzentrationstest eingesetzt (Variable X)."
+      ]
+    },
+    {
+      "id": "qm1.e06.t_verteilung",
+      "type": "multiple",
+      "topic": "Konfidenzintervall",
+      "competency": "schaetzen",
+      "items": [
+        {
+          "prompt": "<p>Welche Aussagen zur t-Verteilung treffen zu?</p>",
+          "options": [
+            {
+              "text": "Sie ist wie die Normalverteilung eingipfelig und symmetrisch.",
+              "correct": true,
+              "explanation": "t-Verteilung und Normalverteilung sehen sich sehr ähnlich."
+            },
+            {
+              "text": "Ihre Form hängt von den Freiheitsgraden ab.",
+              "correct": true,
+              "explanation": "Die Form ist mitbestimmt durch die Freiheitsgrade df."
+            },
+            {
+              "text": "Mit wachsender Zahl der Freiheitsgrade nähert sie sich der Standardnormalverteilung.",
+              "correct": true,
+              "explanation": "Die t-Verteilung approximiert die N(0,1) bei großem n."
+            },
+            {
+              "text": "Sie wird verwendet, wenn die Populationsvarianz σ² bekannt ist.",
+              "correct": false,
+              "explanation": "Bei bekannter Varianz wird die Standardnormalverteilung verwendet; die t-Verteilung, wenn σ² aus den Daten geschätzt wird."
+            }
+          ]
+        },
+        {
+          "prompt": "<p>Für ein Konfidenzintervall für μ bei unbekannter Varianz liegt eine Stichprobe von n = 25 vor. Welche Aussagen treffen zu?</p>",
+          "options": [
+            {
+              "text": "Die Freiheitsgrade betragen df = 24.",
+              "correct": true,
+              "explanation": "df = n − 1 = 25 − 1 = 24."
+            },
+            {
+              "text": "Die Varianz wird mit s² (Nenner n − 1) geschätzt.",
+              "correct": true,
+              "explanation": "σ̂² = s² = Σ(xᵢ − x̄)² / (n − 1)."
+            },
+            {
+              "text": "Der kritische Wert wird aus der t-Tabelle abgelesen.",
+              "correct": true,
+              "explanation": "Die Quantile der t-Verteilung werden bei gegebenem α und df aus der t-Tabelle abgelesen."
+            },
+            {
+              "text": "Der kritische Wert für ein 95-%-KI ist immer 1,96.",
+              "correct": false,
+              "explanation": "1,96 gilt für die Standardnormalverteilung; der t-Wert ist bei kleinem df größer."
+            }
+          ]
+        },
+        {
+          "prompt": "<p>In der t-Tabelle gibt es keine Zeile für df = 86. Was wird in der Vorlesung gemacht?</p>",
+          "options": [
+            {
+              "text": "Man verwendet den nächstgelegenen tabellierten Wert (dort df = 60).",
+              "correct": true,
+              "explanation": "Im Folienbeispiel wird der nächstgelegene Wert (df = 60, t₀,₉₇₅ = 2,00) verwendet."
+            },
+            {
+              "text": "Man verwendet stattdessen df = 1.",
+              "correct": false,
+              "explanation": "df = 1 läge weit von 86 entfernt und ergäbe einen viel zu großen kritischen Wert."
+            },
+            {
+              "text": "Man kann dann kein Konfidenzintervall berechnen.",
+              "correct": false,
+              "explanation": "Man rechnet mit dem nächstgelegenen tabellierten Wert."
+            },
+            {
+              "text": "Man nimmt dann immer die Varianz σ² = 1 an.",
+              "correct": false,
+              "explanation": "Die Varianz wird aus der Stichprobe geschätzt; es geht nur um den kritischen t-Wert."
+            }
+          ]
+        }
       ]
     },
     {

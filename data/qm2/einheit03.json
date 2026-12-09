@@ -87,6 +87,197 @@
       ]
     },
     {
+      "id": "qm2.e03.korrelation_regression",
+      "type": "single",
+      "topic": "Korrelation vs. Regression",
+      "competency": "regression",
+      "items": [
+        {
+          "prompt": "<p>Worin unterscheidet sich die lineare Regression von der Korrelation?</p>",
+          "options": [
+            {
+              "text": "Die Regression unterstellt einen gerichteten Zusammenhang X → Y; die Korrelation ist ungerichtet.",
+              "correct": true,
+              "explanation": "Bei der Regression ist X die UV und Y die AV; X sagt Y vorher."
+            },
+            {
+              "text": "Die Regression ist ungerichtet, die Korrelation gerichtet.",
+              "correct": false,
+              "explanation": "Umgekehrt."
+            },
+            {
+              "text": "Die Regression kann nur nominalskalierte Variablen verarbeiten.",
+              "correct": false,
+              "explanation": "Die einfache lineare Regression arbeitet mit metrischen Variablen."
+            },
+            {
+              "text": "Die Regression beweist die Wirkrichtung.",
+              "correct": false,
+              "explanation": "Die Richtung wird unterstellt, nicht bewiesen."
+            }
+          ]
+        },
+        {
+          "prompt": "<p>Woher kommt bei einer Regression die unterstellte Wirkrichtung X → Y?</p>",
+          "options": [
+            {
+              "text": "aus der Theorie oder aus Plausibilitätsüberlegungen",
+              "correct": true,
+              "explanation": "Die Richtung muss man typischerweise inhaltlich herleiten."
+            },
+            {
+              "text": "aus dem Vorzeichen der Steigung b",
+              "correct": false,
+              "explanation": "Das Vorzeichen zeigt die Richtung des Zusammenhangs (positiv/negativ), nicht die Wirkrichtung."
+            },
+            {
+              "text": "aus der Höhe von R²",
+              "correct": false,
+              "explanation": "R² beschreibt die Modellpassung."
+            },
+            {
+              "text": "aus dem Signifikanztest der Steigung",
+              "correct": false,
+              "explanation": "Ein signifikanter Test belegt keine Wirkrichtung."
+            }
+          ]
+        },
+        {
+          "prompt": "<p>Puls und Intensität des Sports werden gemessen. Welche Zuordnung ist für eine Regression plausibel?</p>",
+          "options": [
+            {
+              "text": "Intensität des Sports = X (UV), Puls = Y (AV)",
+              "correct": true,
+              "explanation": "Die Intensität wirkt auf den Puls, nicht umgekehrt."
+            },
+            {
+              "text": "Puls = X (UV), Intensität des Sports = Y (AV)",
+              "correct": false,
+              "explanation": "Der Puls verursacht nicht die Intensität."
+            },
+            {
+              "text": "Beide Variablen sind UV.",
+              "correct": false,
+              "explanation": "In der einfachen Regression gibt es eine UV und eine AV."
+            },
+            {
+              "text": "Die Zuordnung ist beliebig, das Ergebnis ist immer gleich.",
+              "correct": false,
+              "explanation": "Bei der Regression ist die Zuordnung nicht beliebig; vertauscht man X und Y, ändern sich Gerade und Interpretation."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "qm2.e03.kleinste_quadrate",
+      "type": "single",
+      "topic": "Methode der kleinsten Quadrate",
+      "competency": "regression",
+      "items": [
+        {
+          "prompt": "<p>Nach welchem Kriterium wird die Regressionsgerade bestimmt?</p>",
+          "options": [
+            {
+              "text": "Die Summe der quadrierten Residuen wird minimiert.",
+              "correct": true,
+              "explanation": "Methode der kleinsten Quadrate: Σεᵢ² → min."
+            },
+            {
+              "text": "Die Summe der Residuen wird maximiert.",
+              "correct": false,
+              "explanation": "Ziel ist, die Abweichungen möglichst klein zu halten."
+            },
+            {
+              "text": "Die Gerade muss durch möglichst viele Datenpunkte gehen.",
+              "correct": false,
+              "explanation": "Entscheidend ist die Summe der quadrierten Abstände, nicht die Zahl getroffener Punkte."
+            },
+            {
+              "text": "Die Steigung wird so gewählt, dass R² = 0 ist.",
+              "correct": false,
+              "explanation": "Eine gute Gerade hat ein möglichst hohes R²."
+            }
+          ]
+        },
+        {
+          "prompt": "<p>Warum werden die Residuen bei der Methode der kleinsten Quadrate quadriert?</p>",
+          "options": [
+            {
+              "text": "damit sich negative und positive Residuen nicht ausgleichen",
+              "correct": true,
+              "explanation": "Ohne Quadrierung könnte die Summe trotz großer Abweichungen 0 sein."
+            },
+            {
+              "text": "damit die Steigung immer positiv wird",
+              "correct": false,
+              "explanation": "Die Steigung kann auch negativ sein."
+            },
+            {
+              "text": "damit der Y-Achsenabschnitt 0 wird",
+              "correct": false,
+              "explanation": "Der Achsenabschnitt hängt von den Daten ab."
+            },
+            {
+              "text": "weil die AV nominalskaliert ist",
+              "correct": false,
+              "explanation": "Die Quadrierung hat mit dem Skalenniveau nichts zu tun."
+            }
+          ]
+        },
+        {
+          "prompt": "<p>Eine Person mit 10 Lernstunden erzielt 70 Punkte; das Modell sagt für 10 Stunden 64 Punkte vorher. Wie groß ist das Residuum?</p>",
+          "options": [
+            {
+              "text": "+6",
+              "correct": true,
+              "explanation": "εᵢ = yᵢ − ŷᵢ = 70 − 64 = 6."
+            },
+            {
+              "text": "−6",
+              "correct": false,
+              "explanation": "Das Residuum ist beobachteter minus vorhergesagter Wert: 70 − 64."
+            },
+            {
+              "text": "36",
+              "correct": false,
+              "explanation": "36 ist das quadrierte Residuum."
+            },
+            {
+              "text": "64",
+              "correct": false,
+              "explanation": "64 ist der vorhergesagte Wert ŷ."
+            }
+          ]
+        },
+        {
+          "prompt": "<p>Wie werden die Regressionskoeffizienten der einfachen linearen Regression berechnet?</p>",
+          "options": [
+            {
+              "text": "b = Kovarianz(X, Y) / Varianz(X); a = ȳ − b · x̄",
+              "correct": true,
+              "explanation": "Das ist die analytische Lösung der Methode der kleinsten Quadrate."
+            },
+            {
+              "text": "b = Varianz(X) / Kovarianz(X, Y); a = x̄ − b · ȳ",
+              "correct": false,
+              "explanation": "Zähler und Nenner sowie x̄ und ȳ sind vertauscht."
+            },
+            {
+              "text": "b = r²; a = ȳ",
+              "correct": false,
+              "explanation": "r² ist das Bestimmtheitsmaß, nicht die Steigung."
+            },
+            {
+              "text": "b = ȳ / x̄; a = 0",
+              "correct": false,
+              "explanation": "So wird die Steigung nicht bestimmt."
+            }
+          ]
+        }
+      ]
+    },
+    {
       "id": "qm2.e03.gerade_anpassen",
       "type": "interactive",
       "module": "regline",
@@ -115,6 +306,89 @@
       "pool": "qm2/pools/regression.json"
     },
     {
+      "id": "qm2.e03.einsatz_regression",
+      "type": "single",
+      "topic": "Einsatz der Regression",
+      "competency": "regression",
+      "items": [
+        {
+          "prompt": "<p>Eine Klinik passt mit vorhandenen Daten ein Regressionsmodell an und schätzt damit für neue Patient:innen die zu erwartende Symptomverbesserung. Wofür wird die Regression hier genutzt?</p>",
+          "options": [
+            {
+              "text": "als Vorhersagemodell (Prädiktion)",
+              "correct": true,
+              "explanation": "X ist für neue Personen bekannt, Y wird mit dem Modell vorhergesagt."
+            },
+            {
+              "text": "als Hypothesentest (Inferenz)",
+              "correct": false,
+              "explanation": "Bei der Inferenz wird geprüft, ob eine Assoziation auch außerhalb der Stichprobe vorliegt."
+            },
+            {
+              "text": "als Varianzanalyse",
+              "correct": false,
+              "explanation": "Die ANOVA vergleicht Gruppenmittelwerte."
+            },
+            {
+              "text": "als Voraussetzungsprüfung",
+              "correct": false,
+              "explanation": "Hier geht es um die Vorhersage neuer Werte."
+            }
+          ]
+        },
+        {
+          "prompt": "<p>Welcher Test wird im R-Output für jeden Regressionskoeffizienten gerechnet?</p>",
+          "options": [
+            {
+              "text": "ein t-Test (Wald-Test) mit H₀: Koeffizient = 0",
+              "correct": true,
+              "explanation": "Für a und b wird jeweils geprüft, ob sie sich von 0 unterscheiden."
+            },
+            {
+              "text": "ein χ²-Test",
+              "correct": false,
+              "explanation": "Der χ²-Test vergleicht Häufigkeiten."
+            },
+            {
+              "text": "ein Levene-Test",
+              "correct": false,
+              "explanation": "Der Levene-Test prüft die Varianzhomogenität."
+            },
+            {
+              "text": "ein Tukey-HSD-Test",
+              "correct": false,
+              "explanation": "Tukey HSD ist ein Post-hoc-Test der ANOVA."
+            }
+          ]
+        },
+        {
+          "prompt": "<p>In welcher Spalte des R-Outputs von lm() stehen die Regressionskoeffizienten a und b?</p>",
+          "options": [
+            {
+              "text": "Estimate",
+              "correct": true,
+              "explanation": "Dort stehen Y-Achsenabschnitt (Intercept) und Steigung."
+            },
+            {
+              "text": "Std. Error",
+              "correct": false,
+              "explanation": "Dort steht der Standardfehler der Koeffizienten."
+            },
+            {
+              "text": "t value",
+              "correct": false,
+              "explanation": "Dort steht die Teststatistik des Wald-Tests."
+            },
+            {
+              "text": "Pr(>|t|)",
+              "correct": false,
+              "explanation": "Dort steht der p-Wert."
+            }
+          ]
+        }
+      ]
+    },
+    {
       "id": "qm2.e03.wert_finden",
       "type": "interactive",
       "module": "value",
@@ -122,6 +396,89 @@
       "competency": "regression",
       "prompt": "",
       "pool": "qm2/pools/regression.json"
+    },
+    {
+      "id": "qm2.e03.bestimmtheitsmass",
+      "type": "single",
+      "topic": "Bestimmtheitsmaß",
+      "competency": "regression",
+      "items": [
+        {
+          "prompt": "<p>Wie ist das Bestimmtheitsmaß R² definiert?</p>",
+          "options": [
+            {
+              "text": "als Verhältnis der durch die Gerade erklärten Streuung zur gesamten Streuung von Y",
+              "correct": true,
+              "explanation": "R² = Σ(ŷᵢ − ȳ)² / Σ(yᵢ − ȳ)²."
+            },
+            {
+              "text": "als Summe der quadrierten Residuen",
+              "correct": false,
+              "explanation": "Diese Summe wird bei der Schätzung minimiert; R² ist ein Verhältnis."
+            },
+            {
+              "text": "als Steigung der Regressionsgeraden",
+              "correct": false,
+              "explanation": "Die Steigung ist b."
+            },
+            {
+              "text": "als Anteil richtig vorhergesagter Personen",
+              "correct": false,
+              "explanation": "R² bezieht sich auf Varianz, nicht auf Personen."
+            }
+          ]
+        },
+        {
+          "prompt": "<p>Welchen Wertebereich hat R²?</p>",
+          "options": [
+            {
+              "text": "0 ≤ R² ≤ 1",
+              "correct": true,
+              "explanation": "Je näher R² an 1 liegt, desto besser passt sich das Modell an die Beobachtungspunkte an."
+            },
+            {
+              "text": "−1 ≤ R² ≤ 1",
+              "correct": false,
+              "explanation": "Das ist der Wertebereich der Korrelation r; R² ist ein Quadrat."
+            },
+            {
+              "text": "0 bis ∞",
+              "correct": false,
+              "explanation": "R² ist ein Anteil und höchstens 1."
+            },
+            {
+              "text": "−∞ bis +∞",
+              "correct": false,
+              "explanation": "Dieser Wertebereich gilt z. B. für Cohen's d."
+            }
+          ]
+        },
+        {
+          "prompt": "<p>Lernaufwand und Klausurerfolg korrelieren mit r = .50. Wie viel Prozent der Streuung des Klausurerfolgs erklärt eine einfache Regression auf den Lernaufwand?</p>",
+          "options": [
+            {
+              "text": "25 %",
+              "correct": true,
+              "explanation": "In der einfachen Regression gilt R² = r² = .50² = .25."
+            },
+            {
+              "text": "50 %",
+              "correct": false,
+              "explanation": "r = .50 muss quadriert werden."
+            },
+            {
+              "text": "5 %",
+              "correct": false,
+              "explanation": "R² = .25, also 25 %."
+            },
+            {
+              "text": "75 %",
+              "correct": false,
+              "explanation": "75 % wären der nicht erklärte Anteil."
+            }
+          ]
+        }
+      ]
     },
     {
       "id": "qm2.e03.regression_vorhersage",

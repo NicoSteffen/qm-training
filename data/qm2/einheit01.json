@@ -87,6 +87,330 @@
       ]
     },
     {
+      "id": "qm2.e01.alpha_kumulierung",
+      "type": "single",
+      "topic": "α-Fehlerkumulierung",
+      "competency": "anova",
+      "items": [
+        {
+          "prompt": "<p>Drei Gruppen werden mit drei t-Tests (je α = .05) an denselben Daten paarweise verglichen. Wie groß ist das Gesamt-α ungefähr?</p>",
+          "options": [
+            {
+              "text": ".14",
+              "correct": true,
+              "explanation": "α_gesamt = 1 − (1 − .05)³ = .14 – ein Fehler 1. Art ist nicht mehr zu 5 %, sondern zu 14 % wahrscheinlich."
+            },
+            {
+              "text": ".05",
+              "correct": false,
+              "explanation": "Jeder Einzeltest hält .05 ein, beim Rechnen mehrerer Tests kumuliert sich der α-Fehler aber."
+            },
+            {
+              "text": ".15",
+              "correct": false,
+              "explanation": "3 · .05 = .15 ist nur eine Näherung; die Formel lautet 1 − (1 − α)^m."
+            },
+            {
+              "text": ".017",
+              "correct": false,
+              "explanation": "Das wäre ein adjustiertes α je Einzeltest, nicht das Gesamt-α."
+            }
+          ]
+        },
+        {
+          "prompt": "<p>Wann tritt laut Vorlesung eine α-Fehlerkumulierung auf?</p>",
+          "options": [
+            {
+              "text": "wenn zur Prüfung einer Hypothese mehrere Tests an denselben Daten gerechnet werden",
+              "correct": true,
+              "explanation": "Genau dann kumuliert sich der α-Fehler."
+            },
+            {
+              "text": "wenn für jeden Einzelvergleich eine neue Stichprobe gezogen wird",
+              "correct": false,
+              "explanation": "Mit neuen Stichproben für jeden Einzelvergleich wären mehrere Tests zulässig."
+            },
+            {
+              "text": "nur bei t-Tests, nicht bei ANOVAs",
+              "correct": false,
+              "explanation": "Sie gilt für alle Arten statistischer Tests – auch mehrere ANOVAs am selben Datensatz."
+            },
+            {
+              "text": "nur bei gerichteten Hypothesen",
+              "correct": false,
+              "explanation": "Die Richtung der Hypothese spielt dafür keine Rolle."
+            }
+          ]
+        },
+        {
+          "prompt": "<p>Eine Forscherin rechnet an einem Datensatz fünf getrennte ANOVAs für dieselbe Fragestellung. Was gilt?</p>",
+          "options": [
+            {
+              "text": "Auch hier kommt es zu einer α-Fehlerkumulierung.",
+              "correct": true,
+              "explanation": "Die ANOVA befreit nur beim einmaligen Vergleich mehrerer Mittelwerte vom Problem; mehrere ANOVAs am selben Datensatz kumulieren α ebenfalls."
+            },
+            {
+              "text": "Es gibt keine α-Fehlerkumulierung, weil ANOVAs Omnibustests sind.",
+              "correct": false,
+              "explanation": "Der Omnibus-Vorteil gilt nur für eine einzelne ANOVA."
+            },
+            {
+              "text": "Das Gesamt-α sinkt mit jeder weiteren ANOVA.",
+              "correct": false,
+              "explanation": "Mit jedem weiteren Test steigt das Gesamt-α."
+            },
+            {
+              "text": "Die Teststärke jeder ANOVA ist automatisch geringer.",
+              "correct": false,
+              "explanation": "Das Problem ist hier die α-Fehlerkumulierung, nicht die Teststärke."
+            }
+          ]
+        },
+        {
+          "prompt": "<p>Warum hat eine ANOVA mit drei Gruppen eine höhere Teststärke als drei einzelne t-Tests?</p>",
+          "options": [
+            {
+              "text": "Bei den t-Tests geht jeweils nur ein Teil der Gesamtstichprobe (z. B. ⅔) in die Analyse ein.",
+              "correct": true,
+              "explanation": "Bei gleichem Populationseffekt hängt die Teststärke λ direkt von N ab; die ANOVA nutzt alle Gruppen gleichzeitig."
+            },
+            {
+              "text": "Die ANOVA rechnet mit einem größeren α.",
+              "correct": false,
+              "explanation": "Auch die ANOVA testet z. B. mit α = .05."
+            },
+            {
+              "text": "Die ANOVA prüft gerichtete Hypothesen.",
+              "correct": false,
+              "explanation": "Die Alternativhypothese der ANOVA ist immer ungerichtet."
+            },
+            {
+              "text": "t-Tests haben grundsätzlich keine Teststärke.",
+              "correct": false,
+              "explanation": "Jeder Test hat eine Teststärke; sie ist hier wegen des kleineren n geringer."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "qm2.e01.varianzzerlegung",
+      "type": "single",
+      "topic": "Varianzzerlegung",
+      "competency": "anova",
+      "items": [
+        {
+          "prompt": "<p>Welche Abweichungen gehen in die Varianz innerhalb (Residualvarianz) ein?</p>",
+          "options": [
+            {
+              "text": "die Abweichungen jedes Messwerts von seinem Gruppenmittelwert",
+              "correct": true,
+              "explanation": "Jeder Messwert wird mit dem eigenen Gruppenmittelwert verglichen; Unterschiede zwischen den Gruppen spielen keine Rolle."
+            },
+            {
+              "text": "die Abweichungen der Gruppenmittelwerte vom Gesamtmittelwert",
+              "correct": false,
+              "explanation": "Das ist die Varianz zwischen."
+            },
+            {
+              "text": "die Abweichungen jedes Messwerts vom Gesamtmittelwert",
+              "correct": false,
+              "explanation": "Das ist die Gesamtvarianz."
+            },
+            {
+              "text": "die Abweichungen der Gruppenmittelwerte voneinander",
+              "correct": false,
+              "explanation": "Unterschiede zwischen Gruppenmittelwerten gehen in die Varianz zwischen ein."
+            }
+          ]
+        },
+        {
+          "prompt": "<p>Welche Abweichungen gehen in die Varianz zwischen ein?</p>",
+          "options": [
+            {
+              "text": "die Abweichungen der Gruppenmittelwerte vom Gesamtmittelwert (multipliziert mit n)",
+              "correct": true,
+              "explanation": "σ̂²_zwischen = n · Σ(Āᵢ − Ḡ)² / (p − 1)."
+            },
+            {
+              "text": "die Abweichungen jedes Messwerts von seinem Gruppenmittelwert",
+              "correct": false,
+              "explanation": "Das ist die Varianz innerhalb."
+            },
+            {
+              "text": "die Abweichungen jedes Messwerts vom Gesamtmittelwert",
+              "correct": false,
+              "explanation": "Das ist die Gesamtvarianz."
+            },
+            {
+              "text": "die Abweichungen der Gruppenvarianzen voneinander",
+              "correct": false,
+              "explanation": "Unterschiede der Gruppenvarianzen betreffen die Varianzhomogenität."
+            }
+          ]
+        },
+        {
+          "prompt": "<p>Welche Abweichungen gehen in die Gesamtvarianz ein?</p>",
+          "options": [
+            {
+              "text": "die Abweichungen aller Messwerte vom Gesamtmittelwert, ohne Unterteilung in Gruppen",
+              "correct": true,
+              "explanation": "Die Gesamtvarianz gibt an, wie stark sich Personen ungeachtet ihrer Gruppenzugehörigkeit unterscheiden; df = N − 1."
+            },
+            {
+              "text": "die Abweichungen der Gruppenmittelwerte vom Gesamtmittelwert",
+              "correct": false,
+              "explanation": "Das ist die Varianz zwischen."
+            },
+            {
+              "text": "die Abweichungen jedes Messwerts von seinem Gruppenmittelwert",
+              "correct": false,
+              "explanation": "Das ist die Varianz innerhalb."
+            },
+            {
+              "text": "nur die Abweichungen in der größten Gruppe",
+              "correct": false,
+              "explanation": "In die Gesamtvarianz gehen alle Messwerte ein."
+            }
+          ]
+        },
+        {
+          "prompt": "<p>In einer Therapiestudie unterscheiden sich die Patient:innen auch in Motivation und Tagesstimmung. Wozu zählen diese Einflüsse?</p>",
+          "options": [
+            {
+              "text": "zu den unsystematischen Einflüssen; sie werden als Residualvarianz erfasst",
+              "correct": true,
+              "explanation": "Sie wirken auf die Messwerte, sind aber nicht von der Studie intendiert."
+            },
+            {
+              "text": "zu den systematischen Einflüssen (Effektvarianz)",
+              "correct": false,
+              "explanation": "Systematische Einflüsse gehen auf die Manipulation oder Gruppenzugehörigkeit zurück."
+            },
+            {
+              "text": "zur Varianz zwischen, aber nicht zur Gesamtvarianz",
+              "correct": false,
+              "explanation": "Unsystematische Einflüsse sind Teil der Gesamtvarianz."
+            },
+            {
+              "text": "Sie spielen für die ANOVA keine Rolle.",
+              "correct": false,
+              "explanation": "Sie bilden die Residualvarianz, mit der die Varianz zwischen verglichen wird."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "qm2.e01.f_interpretation",
+      "type": "single",
+      "topic": "F-Wert und Hypothesen",
+      "competency": "anova",
+      "items": [
+        {
+          "prompt": "<p>Eine einfaktorielle ANOVA ergibt F = 1. Wie ist das zu interpretieren?</p>",
+          "options": [
+            {
+              "text": "Die systematische Varianz entspricht der unsystematischen; die Mittelwerte unterscheiden sich höchstens durch unsystematische Einflüsse.",
+              "correct": true,
+              "explanation": "Bei F = 1 wird lediglich die Residualvarianz durch sich selbst geteilt."
+            },
+            {
+              "text": "Alle Gruppenmittelwerte sind exakt gleich.",
+              "correct": false,
+              "explanation": "Das gilt bei F = 0."
+            },
+            {
+              "text": "Es gibt einen starken systematischen Einfluss.",
+              "correct": false,
+              "explanation": "Ein systematischer Einfluss zeigt sich in F > 1."
+            },
+            {
+              "text": "Das Ergebnis ist signifikant.",
+              "correct": false,
+              "explanation": "F = 1 entspricht dem Erwartungswert unter der H₀."
+            }
+          ]
+        },
+        {
+          "prompt": "<p>Eine einfaktorielle ANOVA mit vier Gruppen ist signifikant. Was darf man daraus schließen?</p>",
+          "options": [
+            {
+              "text": "Mindestens ein Gruppenmittelwert unterscheidet sich signifikant von den anderen.",
+              "correct": true,
+              "explanation": "Zwischen welchen Gruppen der Unterschied besteht, lässt sich noch nicht sehen."
+            },
+            {
+              "text": "Alle vier Gruppenmittelwerte unterscheiden sich voneinander.",
+              "correct": false,
+              "explanation": "Die ANOVA zeigt nur, dass mindestens ein Mittelwert abweicht."
+            },
+            {
+              "text": "Gruppe 1 hat den höchsten Mittelwert.",
+              "correct": false,
+              "explanation": "Die Alternativhypothese der ANOVA ist ungerichtet."
+            },
+            {
+              "text": "Der Effekt ist klinisch relevant.",
+              "correct": false,
+              "explanation": "Für die inhaltliche Relevanz müssen Effektstärken berücksichtigt werden."
+            }
+          ]
+        },
+        {
+          "prompt": "<p>Wie lautet die Nullhypothese einer einfaktoriellen ANOVA mit drei Gruppen?</p>",
+          "options": [
+            {
+              "text": "μ₁ = μ₂ = μ₃",
+              "correct": true,
+              "explanation": "Die ANOVA vergleicht alle Mittelwerte auf einmal (Omnibustest)."
+            },
+            {
+              "text": "μ₁ < μ₂ < μ₃",
+              "correct": false,
+              "explanation": "Eine Rangfolge wäre eine gerichtete Hypothese; die ANOVA allein kann keine gerichteten Hypothesen prüfen."
+            },
+            {
+              "text": "μ₁ ≠ μ₂ ≠ μ₃",
+              "correct": false,
+              "explanation": "Das ist keine Nullhypothese; die H₁ besagt, dass sich mindestens ein Mittelwert unterscheidet."
+            },
+            {
+              "text": "σ₁² = σ₂² = σ₃²",
+              "correct": false,
+              "explanation": "Gleiche Varianzen sind eine Voraussetzung, nicht die Hypothese der ANOVA."
+            }
+          ]
+        },
+        {
+          "prompt": "<p>Wann ist eine ANOVA laut Entscheidungsregel signifikant?</p>",
+          "options": [
+            {
+              "text": "wenn F_emp > F_krit",
+              "correct": true,
+              "explanation": "F_krit wird für α = .05 mit Zähler- und Nennerfreiheitsgraden aus der F-Tabelle abgelesen."
+            },
+            {
+              "text": "wenn F_emp < 1",
+              "correct": false,
+              "explanation": "Kleine F-Werte sprechen für die H₀."
+            },
+            {
+              "text": "wenn F_emp < F_krit",
+              "correct": false,
+              "explanation": "Dann wird die H₀ beibehalten."
+            },
+            {
+              "text": "wenn F_emp negativ ist",
+              "correct": false,
+              "explanation": "F-Werte können nicht negativ sein."
+            }
+          ]
+        }
+      ]
+    },
+    {
       "id": "qm2.e01.f_wert_einstellen",
       "type": "interactive",
       "module": "fvalue",
@@ -104,6 +428,89 @@
       "contexts": [
         "Drei Therapiegruppen werden hinsichtlich ihrer Symptomverbesserung verglichen.",
         "Drei Lernstrategien werden hinsichtlich der Gedächtnisleistung verglichen."
+      ]
+    },
+    {
+      "id": "qm2.e01.freiheitsgrade",
+      "type": "single",
+      "topic": "Freiheitsgrade",
+      "competency": "anova",
+      "items": [
+        {
+          "prompt": "<p>Eine einfaktorielle ANOVA vergleicht p = 3 Gruppen mit je n = 50 Personen. Welche Freiheitsgrade hat der F-Wert?</p>",
+          "options": [
+            {
+              "text": "F(2, 147)",
+              "correct": true,
+              "explanation": "df_zwischen = p − 1 = 2; df_innerhalb = p · (n − 1) = 3 · 49 = 147."
+            },
+            {
+              "text": "F(3, 150)",
+              "correct": false,
+              "explanation": "df_zwischen = p − 1 und df_innerhalb = p · (n − 1)."
+            },
+            {
+              "text": "F(2, 149)",
+              "correct": false,
+              "explanation": "149 = N − 1 wären die Freiheitsgrade der Gesamtvarianz."
+            },
+            {
+              "text": "F(147, 2)",
+              "correct": false,
+              "explanation": "Zähler- und Nennerfreiheitsgrade sind vertauscht."
+            }
+          ]
+        },
+        {
+          "prompt": "<p>Eine einfaktorielle ANOVA vergleicht p = 4 Gruppen mit je n = 10 Personen. Wie groß ist df_innerhalb?</p>",
+          "options": [
+            {
+              "text": "36",
+              "correct": true,
+              "explanation": "df_innerhalb = p · (n − 1) = 4 · 9 = 36."
+            },
+            {
+              "text": "3",
+              "correct": false,
+              "explanation": "3 = p − 1 ist df_zwischen."
+            },
+            {
+              "text": "39",
+              "correct": false,
+              "explanation": "39 = N − 1 ist df_gesamt."
+            },
+            {
+              "text": "40",
+              "correct": false,
+              "explanation": "40 ist N; für df_innerhalb wird je Gruppe 1 abgezogen."
+            }
+          ]
+        },
+        {
+          "prompt": "<p>Welche Varianz steht im Zähler des F-Quotienten der einfaktoriellen ANOVA?</p>",
+          "options": [
+            {
+              "text": "die Varianz zwischen",
+              "correct": true,
+              "explanation": "F = σ̂²_zwischen / σ̂²_innerhalb; nur die Varianz zwischen enthält zusätzlich die Effektvarianz."
+            },
+            {
+              "text": "die Varianz innerhalb",
+              "correct": false,
+              "explanation": "Die Varianz innerhalb steht im Nenner."
+            },
+            {
+              "text": "die Gesamtvarianz",
+              "correct": false,
+              "explanation": "Die Gesamtvarianz geht nicht direkt in den F-Quotienten ein."
+            },
+            {
+              "text": "die größere der beiden Gruppenvarianzen",
+              "correct": false,
+              "explanation": "So wird der F-Test auf Varianzhomogenität (QM I) gebildet, nicht der F-Quotient der ANOVA."
+            }
+          ]
+        }
       ]
     },
     {

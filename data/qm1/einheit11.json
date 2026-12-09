@@ -83,6 +83,31 @@
               "explanation": "Das gilt z. B. für aufgeklärte Varianz."
             }
           ]
+        },
+        {
+          "prompt": "<p>Was bedeutet ein Cohen's d von 0,50?</p>",
+          "options": [
+            {
+              "text": "Die Mittelwerte liegen eine halbe Standardabweichung auseinander.",
+              "correct": true,
+              "explanation": "Indizes der d-Familie geben die Größe des Effekts bezogen auf die Standardabweichung an."
+            },
+            {
+              "text": "50 % der Varianz sind aufgeklärt.",
+              "correct": false,
+              "explanation": "Aufgeklärte Varianz wird z. B. über r² angegeben, nicht über d."
+            },
+            {
+              "text": "Die Mittelwerte unterscheiden sich um 0,5 Punkte.",
+              "correct": false,
+              "explanation": "d ist standardisiert, nicht in der Einheit der Variable."
+            },
+            {
+              "text": "Der Unterschied ist mit 50 % Wahrscheinlichkeit signifikant.",
+              "correct": false,
+              "explanation": "d ist eine Effektgröße und keine Wahrscheinlichkeit."
+            }
+          ]
         }
       ]
     },
@@ -166,6 +191,31 @@
               "explanation": "Faustregel: klein ab 0,2, mittel ab 0,5, groß ab 0,8 (Betrag)."
             }
           ]
+        },
+        {
+          "prompt": "<p>Eine Studie berichtet d = −0,6. Welche Aussage trifft zu?</p>",
+          "options": [
+            {
+              "text": "Es liegt ein mittlerer Effekt vor; das Vorzeichen zeigt nur die Richtung.",
+              "correct": true,
+              "explanation": "Ab 0,5 spricht man von einem mittleren Effekt; für die Stärke spielt das Vorzeichen keine Rolle."
+            },
+            {
+              "text": "Negative Werte von d sind nicht möglich, es muss ein Rechenfehler vorliegen.",
+              "correct": false,
+              "explanation": "Cohen's d ist von −∞ bis +∞ definiert."
+            },
+            {
+              "text": "Es liegt kein Effekt vor, weil d negativ ist.",
+              "correct": false,
+              "explanation": "Ein negatives d bedeutet einen Effekt in die umgekehrte Richtung."
+            },
+            {
+              "text": "Es liegt ein großer Effekt vor.",
+              "correct": false,
+              "explanation": "Ein großer Effekt beginnt ab 0,8."
+            }
+          ]
         }
       ]
     },
@@ -227,6 +277,31 @@
               "text": "Die Poweranalyse sollte nach der Datenerhebung erfolgen.",
               "correct": false,
               "explanation": "Sie sollte vor der Studie durchgeführt werden."
+            }
+          ]
+        },
+        {
+          "prompt": "<p>Eine Forschungsgruppe plant eine Studie und führt eine Poweranalyse durch. Welche Aussagen treffen zu?</p>",
+          "options": [
+            {
+              "text": "Die Poweranalyse sollte vor der Durchführung der Studie erfolgen.",
+              "correct": true,
+              "explanation": "Sie dient dazu, eine angemessene Stichprobengröße zu bestimmen."
+            },
+            {
+              "text": "Sie bestimmt, wie groß die Stichprobe sein muss, um bei angenommener Effektstärke signifikante Ergebnisse zu erzielen.",
+              "correct": true,
+              "explanation": "So wird das Risiko eines Fehlers 2. Art minimiert."
+            },
+            {
+              "text": "Für gängige Tests wird sie oft mit G*Power oder dem R-Paket „pwr“ berechnet.",
+              "correct": true,
+              "explanation": "Komplexere Verfahren erfordern Simulationen."
+            },
+            {
+              "text": "Liegt keine Effektstärke aus Vorstudien vor, kann keine Poweranalyse durchgeführt werden.",
+              "correct": false,
+              "explanation": "Die Effektstärke muss dann geschätzt werden."
             }
           ]
         }

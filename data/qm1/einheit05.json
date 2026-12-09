@@ -58,6 +58,56 @@
               "explanation": "Wir wissen im Voraus nicht, welche Person gezogen wird."
             }
           ]
+        },
+        {
+          "prompt": "<p>Welche Aussagen zum Ereignisraum Ω treffen zu?</p>",
+          "options": [
+            {
+              "text": "Ω ist die Menge aller möglichen Ergebnisse eines Zufallsexperiments.",
+              "correct": true,
+              "explanation": "So ist der Ereignisraum definiert."
+            },
+            {
+              "text": "Ω heißt diskret, wenn er aus abzählbar vielen Elementarereignissen besteht.",
+              "correct": true,
+              "explanation": "Abzählbar viele Elementarereignisse (z. B. Augenzahlen) = diskreter Ereignisraum."
+            },
+            {
+              "text": "Ω heißt stetig, wenn er aus überabzählbar vielen Elementarereignissen besteht.",
+              "correct": true,
+              "explanation": "Überabzählbar viele Elementarereignisse (z. B. Körpergröße) = stetiger Ereignisraum."
+            },
+            {
+              "text": "Ein Ereignis A ist immer genau ein Elementarereignis.",
+              "correct": false,
+              "explanation": "Ein Ereignis A ist eine Teilmenge von Ω und kann mehrere Elementarereignisse umfassen (z. B. „gerade Augenzahl“)."
+            }
+          ]
+        },
+        {
+          "prompt": "<p>Aus einer Population von N = 500 Patient:innen wird zufällig eine Person gezogen; jede Person hat dieselbe Chance. Welche Aussagen treffen zu?</p>",
+          "options": [
+            {
+              "text": "Die Ziehung ist ein Zufallsexperiment.",
+              "correct": true,
+              "explanation": "Man weiß im Voraus nicht, welche Person gezogen wird."
+            },
+            {
+              "text": "Jede Person wird mit der Wahrscheinlichkeit 1/500 gezogen.",
+              "correct": true,
+              "explanation": "Bei gleicher Ziehungswahrscheinlichkeit gilt P({Personᵢ}) = 1/N."
+            },
+            {
+              "text": "Die Wahrscheinlichkeit, eine Person mit Angststörung zu ziehen, entspricht der relativen Häufigkeit der Angststörung in der Population.",
+              "correct": true,
+              "explanation": "P(A) ist die Summe der Einzelwahrscheinlichkeiten aller Betroffenen = N_A / N = h_A."
+            },
+            {
+              "text": "Die Ergebnismenge Ω besteht aus den Zahlen 0 und 1.",
+              "correct": false,
+              "explanation": "Ω ist die Menge aller Personen der Population; erst die Zufallsvariable X ordnet z. B. 1 (Angststörung) und 0 (keine) zu."
+            }
+          ]
         }
       ]
     },
@@ -116,6 +166,56 @@
               "explanation": "Ohne Zurücklegen ändern sich die Anteile – die Ziehungen sind abhängig."
             }
           ]
+        },
+        {
+          "prompt": "<p>Die Wahrscheinlichkeit, dass eine zufällig gezogene Person an einer Depression erkrankt ist, sei P(A) = 0,2. Welche Aussagen treffen zu?</p>",
+          "options": [
+            {
+              "text": "Die Wahrscheinlichkeit, eine Person ohne Depression zu ziehen, ist 0,8.",
+              "correct": true,
+              "explanation": "Komplementärereignis: P(Ā) = 1 − P(A) = 1 − 0,2 = 0,8."
+            },
+            {
+              "text": "Bei unendlich vielen Ziehungen (mit Zurücklegen) stabilisiert sich die relative Häufigkeit bei 0,2.",
+              "correct": true,
+              "explanation": "Die statistische Wahrscheinlichkeit ist der Wert, bei dem sich die relative Häufigkeit für n → ∞ stabilisiert."
+            },
+            {
+              "text": "Bei 5 Ziehungen ist genau eine Person depressiv.",
+              "correct": false,
+              "explanation": "Die Wahrscheinlichkeit sagt nichts darüber aus, wie oft das Ereignis bei wenigen Versuchen (z. B. n = 5) auftritt."
+            },
+            {
+              "text": "Beim Ziehen ohne Zurücklegen bleibt die Wahrscheinlichkeit bei jeder Ziehung exakt gleich.",
+              "correct": false,
+              "explanation": "Ohne Zurücklegen ändern sich die Anteile mit jeder Ziehung; die Ziehungen sind stochastisch abhängig."
+            }
+          ]
+        },
+        {
+          "prompt": "<p>Welche Aussagen zur Laplace-Wahrscheinlichkeit treffen zu?</p>",
+          "options": [
+            {
+              "text": "Sie gilt für Zufallsexperimente mit endlich vielen, gleichwahrscheinlichen Ergebnissen.",
+              "correct": true,
+              "explanation": "Das ist die Voraussetzung für die Laplace-Wahrscheinlichkeit."
+            },
+            {
+              "text": "P(A) = Anzahl der günstigen Ergebnisse / Anzahl der möglichen Ergebnisse.",
+              "correct": true,
+              "explanation": "So berechnet man die Laplace-Wahrscheinlichkeit, z. B. P(gerade Augenzahl) = 3/6."
+            },
+            {
+              "text": "Die Wahrscheinlichkeit für eine 6 beim fairen Würfel beträgt 1/6.",
+              "correct": true,
+              "explanation": "Ein günstiges von sechs gleichwahrscheinlichen Ergebnissen."
+            },
+            {
+              "text": "Sie kann Werte größer als 1 annehmen, wenn es viele günstige Ergebnisse gibt.",
+              "correct": false,
+              "explanation": "Für jede Wahrscheinlichkeit gilt 0 ≤ P(A) ≤ 1; günstige Ergebnisse sind eine Teilmenge der möglichen."
+            }
+          ]
         }
       ]
     },
@@ -148,6 +248,89 @@
       "check": 0,
       "contexts": [
         "In einer Studie wird gezählt, wie viele Personen auf ein Antidepressivum ansprechen."
+      ]
+    },
+    {
+      "id": "qm1.e05.binomial_eigenschaften",
+      "type": "multiple",
+      "topic": "Binomialverteilung",
+      "competency": "verteilungen",
+      "items": [
+        {
+          "prompt": "<p>Welche Aussagen zur Binomialverteilung B(n, p) treffen zu?</p>",
+          "options": [
+            {
+              "text": "Sie beschreibt die Anzahl der Erfolge bei n unabhängigen Durchführungen eines Experiments mit zwei Ausgängen.",
+              "correct": true,
+              "explanation": "X zählt die Erfolge; zwischen den Durchführungen wird Unabhängigkeit angenommen („Ziehen mit Zurücklegen“)."
+            },
+            {
+              "text": "Eine binomialverteilte Zufallsvariable nimmt Werte zwischen 0 und n an.",
+              "correct": true,
+              "explanation": "Es kann keinen bis n Erfolge geben."
+            },
+            {
+              "text": "Für p = 0,5 ist die Binomialverteilung symmetrisch.",
+              "correct": true,
+              "explanation": "Erfolg und Misserfolg sind dann gleich wahrscheinlich."
+            },
+            {
+              "text": "Sie ist eine stetige Verteilung.",
+              "correct": false,
+              "explanation": "Die Binomialverteilung ist eine diskrete Verteilung (Anzahl der Erfolge)."
+            }
+          ]
+        },
+        {
+          "prompt": "<p>Ein Glücksrad hat 20 Felder, davon 5 Gewinnfelder. Es wird dreimal gedreht; X ist die Anzahl der Gewinne. Welche Aussagen treffen zu?</p>",
+          "options": [
+            {
+              "text": "X ist binomialverteilt mit n = 3 und p = 0,25.",
+              "correct": true,
+              "explanation": "Drei unabhängige Drehungen, Erfolgswahrscheinlichkeit 5/20 = 0,25."
+            },
+            {
+              "text": "Der Erwartungswert ist E[X] = 0,75.",
+              "correct": true,
+              "explanation": "E[X] = n · p = 3 · 0,25 = 0,75."
+            },
+            {
+              "text": "Die Varianz ist σ² = n · p · (1 − p) = 0,5625.",
+              "correct": true,
+              "explanation": "3 · 0,25 · 0,75 = 0,5625."
+            },
+            {
+              "text": "X kann den Wert 4 annehmen.",
+              "correct": false,
+              "explanation": "Bei n = 3 Drehungen sind höchstens 3 Gewinne möglich."
+            }
+          ]
+        },
+        {
+          "prompt": "<p>Welche Aussagen zu Bernoulli- und Binomialverteilung treffen zu?</p>",
+          "options": [
+            {
+              "text": "Eine Bernoulli-Variable nimmt nur die Werte 0 und 1 an.",
+              "correct": true,
+              "explanation": "Z. B. 1 = Person hat eine Angststörung, 0 = keine."
+            },
+            {
+              "text": "B(1, p) ist eine Bernoulli-Verteilung mit Erwartungswert p.",
+              "correct": true,
+              "explanation": "Für n = 1 ergibt sich die Bernoulli-Verteilung mit E[X] = p und Varianz p(1 − p)."
+            },
+            {
+              "text": "Eine binomialverteilte Variable ist die Summe mehrerer Bernoulli-Variablen.",
+              "correct": true,
+              "explanation": "Die Anzahl der Erfolge ist die Summe der einzelnen 0/1-Ergebnisse."
+            },
+            {
+              "text": "Je kleiner p, desto linksschiefer ist die Binomialverteilung.",
+              "correct": false,
+              "explanation": "Je kleiner p, desto rechtsschiefer; je größer p, desto linksschiefer."
+            }
+          ]
+        }
       ]
     },
     {
@@ -313,6 +496,31 @@
               "text": "Der Wert ist ungültig, weil z nicht negativ sein kann.",
               "correct": false,
               "explanation": "Werte unter dem Mittelwert haben negative z-Werte."
+            }
+          ]
+        },
+        {
+          "prompt": "<p>Bei einem Leistungstest erzielt eine Frau 7 m im Kugelstoßen (z = 0,53 bezogen auf die Frauen), ein Mann 9 m (z = −0,26 bezogen auf die Männer). Welche Aussage trifft zu?</p>",
+          "options": [
+            {
+              "text": "Relativ zu ihrer Bezugsgruppe ist die Leistung der Frau besser.",
+              "correct": true,
+              "explanation": "Der z-Wert drückt die Abweichung vom Gruppenmittelwert in Standardeinheiten aus: 0,53 > −0,26."
+            },
+            {
+              "text": "Der Mann ist relativ besser, weil er absolut weiter gestoßen hat.",
+              "correct": false,
+              "explanation": "Absolute Werte aus verschiedenen Bezugsgruppen sind nicht direkt vergleichbar; genau dafür standardisiert man."
+            },
+            {
+              "text": "Beide Leistungen sind gleich gut, weil beide z-Werte nahe 0 liegen.",
+              "correct": false,
+              "explanation": "Die Frau liegt über, der Mann unter dem Mittelwert seiner Gruppe."
+            },
+            {
+              "text": "Die z-Werte lassen sich nicht vergleichen, weil sie aus verschiedenen Gruppen stammen.",
+              "correct": false,
+              "explanation": "Gerade durch die Standardisierung werden Werte aus verschiedenen Bezugsgruppen vergleichbar."
             }
           ]
         }

@@ -362,6 +362,56 @@
               "explanation": "Er ist robust gegenüber Ausreißern und schiefen Verteilungen."
             }
           ]
+        },
+        {
+          "prompt": "<p>Welche Aussagen zu den Voraussetzungen von Median und Mittelwert treffen zu?</p>",
+          "options": [
+            {
+              "text": "Der Median erfordert mindestens Ordinalskalenniveau.",
+              "correct": true,
+              "explanation": "Der Median bildet nur Größer-kleiner-Relationen ab und erfordert daher lediglich Ordinalskalenniveau."
+            },
+            {
+              "text": "Der Mittelwert ist nur für metrische Variablen sinnvoll (mindestens Intervallskalenniveau).",
+              "correct": true,
+              "explanation": "Für den Mittelwert werden Werte addiert – das setzt gleich große Abstände voraus, also mindestens Intervallskalenniveau."
+            },
+            {
+              "text": "Der Median kann auch bei rangskalierten Merkmalen verwendet werden.",
+              "correct": true,
+              "explanation": "Das ist ein Vorteil des Medians gegenüber dem Mittelwert."
+            },
+            {
+              "text": "Für ein nominalskaliertes Merkmal wie die Lieblingsfarbe kann man einen Median berechnen.",
+              "correct": false,
+              "explanation": "Nominale Ausprägungen haben keine Reihenfolge; deshalb gibt es keinen Median, nur einen Modalwert."
+            }
+          ]
+        },
+        {
+          "prompt": "<p>In einer Studie wird die Dauer bis zum Einschlafen in Minuten erhoben (N = 9). Die meisten Personen schlafen nach 10–20 Minuten ein, eine Person erst nach 180 Minuten. Welche Aussagen treffen zu?</p>",
+          "options": [
+            {
+              "text": "Der Wert von 180 Minuten ist ein Ausreißer.",
+              "correct": true,
+              "explanation": "Der Wert liegt weit von allen übrigen Werten entfernt – das ist ein Ausreißer."
+            },
+            {
+              "text": "Der Mittelwert liegt durch diesen Wert deutlich höher als der Median.",
+              "correct": true,
+              "explanation": "Der Mittelwert bezieht jeden Wert mit seiner Größe ein und wird nach oben gezogen; der Median nicht."
+            },
+            {
+              "text": "Der Median ist der 5. Wert der geordneten Werte.",
+              "correct": true,
+              "explanation": "Bei ungerader Anzahl (n = 9) ist der Median der mittlere Wert: x₍₍ₙ₊₁₎/₂₎ = x₍₅₎."
+            },
+            {
+              "text": "Der Median ändert sich stark, wenn man den Wert 180 durch 25 ersetzt.",
+              "correct": false,
+              "explanation": "Solange der Wert der größte bleibt, bleibt der mittlere Wert gleich – der Median ist robust gegenüber Ausreißern."
+            }
+          ]
         }
       ]
     },
@@ -393,6 +443,81 @@
               "text": "Der Modalwert erfordert mindestens Ordinalskalenniveau.",
               "correct": false,
               "explanation": "Für den Modalwert reicht Nominalskalenniveau."
+            }
+          ]
+        },
+        {
+          "prompt": "<p>In einer Klinik wird die Hauptdiagnose von 50 Patient:innen erfasst (Depression, Angststörung, Zwangsstörung, PTBS). Welche Aussagen treffen zu?</p>",
+          "options": [
+            {
+              "text": "Für die Variable „Hauptdiagnose“ kann der Modalwert bestimmt werden.",
+              "correct": true,
+              "explanation": "Der Modalwert erfordert lediglich Nominalskalenniveau – Diagnosen sind nominal."
+            },
+            {
+              "text": "Der Modalwert ist die Diagnose mit der höchsten absoluten Häufigkeit.",
+              "correct": true,
+              "explanation": "Der Modalwert ist der Wert mit der höchsten absoluten Häufigkeit (fⱼ)."
+            },
+            {
+              "text": "Für die Variable „Hauptdiagnose“ kann ein Mittelwert berechnet werden, wenn man die Diagnosen mit 1–4 codiert.",
+              "correct": false,
+              "explanation": "Die Codierung macht aus einer nominalen Variable keine metrische; ein Mittelwert der Codes wäre bedeutungslos."
+            },
+            {
+              "text": "Für die Variable „Hauptdiagnose“ kann ein Median berechnet werden.",
+              "correct": false,
+              "explanation": "Der Median braucht eine Rangfolge (mindestens Ordinalskalenniveau); Diagnosen lassen sich nicht sinnvoll ordnen."
+            }
+          ]
+        },
+        {
+          "prompt": "<p>Welche Aussagen zur Form von Verteilungen treffen zu?</p>",
+          "options": [
+            {
+              "text": "Eine Verteilung mit nur einem Modus heißt unimodal (eingipfelig).",
+              "correct": true,
+              "explanation": "So wird eine eingipfelige Verteilung bezeichnet."
+            },
+            {
+              "text": "Eine Verteilung mit zwei Modi heißt bimodal.",
+              "correct": true,
+              "explanation": "Zwei Gipfel bzw. zwei Modi = bimodale Verteilung."
+            },
+            {
+              "text": "Liegen mehrere Maximalwerte nebeneinander, spricht man von einer breitgipfeligen Verteilung.",
+              "correct": true,
+              "explanation": "Mehrere gleich häufige Werte direkt nebeneinander bilden einen breiten Gipfel."
+            },
+            {
+              "text": "Jede Verteilung hat genau einen Modalwert.",
+              "correct": false,
+              "explanation": "Es kann mehrere Modi geben (z. B. bei einer bimodalen Verteilung)."
+            }
+          ]
+        },
+        {
+          "prompt": "<p>Die Anzahl der Therapiesitzungen bis zur Besserung lautet in einer Stichprobe: 4, 6, 6, 7, 8, 8, 8, 9, 12. Welche Aussagen treffen zu?</p>",
+          "options": [
+            {
+              "text": "Der Modalwert ist 8.",
+              "correct": true,
+              "explanation": "Der Wert 8 kommt dreimal vor und damit am häufigsten."
+            },
+            {
+              "text": "Der Median ist 8.",
+              "correct": true,
+              "explanation": "n = 9 ist ungerade; der 5. Wert der geordneten Reihe ist 8."
+            },
+            {
+              "text": "Die Verteilung ist bimodal.",
+              "correct": false,
+              "explanation": "Nur der Wert 8 hat die höchste Häufigkeit (3); der Wert 6 kommt nur zweimal vor – die Verteilung ist unimodal."
+            },
+            {
+              "text": "Der Modalwert ist 6, weil dieser Wert zuerst doppelt auftritt.",
+              "correct": false,
+              "explanation": "Entscheidend ist die höchste absolute Häufigkeit, nicht die Reihenfolge."
             }
           ]
         }
@@ -451,6 +576,31 @@
               "text": "Es zeigt den Zusammenhang zweier numerischer Variablen.",
               "correct": false,
               "explanation": "Dafür verwendet man ein Streudiagramm."
+            }
+          ]
+        },
+        {
+          "prompt": "<p>Für welche Variablen ist ein Balkendiagramm (statt eines Histogramms) die passende Darstellung?</p>",
+          "options": [
+            {
+              "text": "Lieblingsfarbe",
+              "correct": true,
+              "explanation": "Die Lieblingsfarbe ist kategorial – kategoriale Variablen werden im Balkendiagramm dargestellt."
+            },
+            {
+              "text": "Hauptdiagnose (z. B. Depression, Angststörung)",
+              "correct": true,
+              "explanation": "Diagnosen sind Kategorien (Wörter) – dafür eignet sich das Balkendiagramm."
+            },
+            {
+              "text": "Reaktionszeit in Millisekunden",
+              "correct": false,
+              "explanation": "Die Reaktionszeit ist numerisch – dafür wird ein Histogramm verwendet."
+            },
+            {
+              "text": "Anzahl korrekt gelöster Aufgaben in einem Test",
+              "correct": false,
+              "explanation": "Die Anzahl gelöster Aufgaben ist numerisch – dafür wird ein Histogramm verwendet."
             }
           ]
         }

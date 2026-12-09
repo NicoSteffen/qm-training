@@ -229,6 +229,56 @@
               "explanation": "Möglich, aber er nutzt bei metrischen Daten ohne Ausreißer weniger Information."
             }
           ]
+        },
+        {
+          "prompt": "<p>Für eine metrische Variable mit einem extremen Ausreißer soll die Streuung beschrieben werden. Welches Streuungsmaß ist am besten geeignet?</p>",
+          "options": [
+            {
+              "text": "Quartilabstand",
+              "correct": true,
+              "explanation": "Der Quartilabstand ist – wie der Median – robust gegenüber Ausreißern."
+            },
+            {
+              "text": "Spannweite",
+              "correct": false,
+              "explanation": "Die Spannweite ist die Differenz aus größtem und kleinstem Wert und wird von Ausreißern stark beeinflusst."
+            },
+            {
+              "text": "Varianz",
+              "correct": false,
+              "explanation": "Ausreißer beeinflussen die Varianz stark, weil die Abweichungen vom Mittelwert quadriert werden."
+            },
+            {
+              "text": "Standardabweichung",
+              "correct": false,
+              "explanation": "Die Standardabweichung bezieht sich auf den Mittelwert und wird von Ausreißern stark beeinflusst."
+            }
+          ]
+        },
+        {
+          "prompt": "<p>In einem Fragebogen wird die Zustimmung zu einer Aussage auf einer Likertskala (1 = stimme nicht zu bis 5 = stimme voll zu) erfasst. Die Streuung der Antworten auf dieses Einzelitem soll beschrieben werden. Was wählen Sie?</p>",
+          "options": [
+            {
+              "text": "Quartilabstand",
+              "correct": true,
+              "explanation": "Einzelwerte auf einer Likertskala gelten in der Regel als ordinalskaliert; der Quartilabstand ist für mindestens rangskalierte Variablen sinnvoll."
+            },
+            {
+              "text": "Standardabweichung",
+              "correct": false,
+              "explanation": "Die Standardabweichung ist nur für metrische Variablen sinnvoll; ein Einzelitem ist in der Regel ordinal."
+            },
+            {
+              "text": "Varianz",
+              "correct": false,
+              "explanation": "Die Varianz setzt metrische Daten voraus."
+            },
+            {
+              "text": "Modalwert",
+              "correct": false,
+              "explanation": "Der Modalwert ist ein Maß der zentralen Tendenz, kein Streuungsmaß."
+            }
+          ]
         }
       ]
     },
@@ -287,6 +337,31 @@
               "explanation": "Sie ist nur für metrische Variablen sinnvoll."
             }
           ]
+        },
+        {
+          "prompt": "<p>Warum ist die Standardabweichung oft praktischer als die Varianz?</p>",
+          "options": [
+            {
+              "text": "Sie gibt die Streuung in der Einheit der Variable an.",
+              "correct": true,
+              "explanation": "Durch das Quadrieren geht bei der Varianz die ursprüngliche Einheit verloren; die Wurzel daraus (Standardabweichung) hat wieder die Einheit der Variable."
+            },
+            {
+              "text": "Sie ist robust gegenüber Ausreißern.",
+              "correct": false,
+              "explanation": "Die Standardabweichung bezieht sich auf den Mittelwert und wird von Ausreißern stark beeinflusst."
+            },
+            {
+              "text": "Sie kann auch für ordinale Variablen berechnet werden.",
+              "correct": false,
+              "explanation": "Wie Varianz und Mittelwert ist sie nur für metrische Variablen sinnvoll."
+            },
+            {
+              "text": "Sie quadriert die Abweichungen nicht.",
+              "correct": false,
+              "explanation": "Sie ist die Wurzel aus der Varianz, für die die Abweichungen quadriert werden."
+            }
+          ]
         }
       ]
     },
@@ -340,6 +415,305 @@
         "In einer Gedächtnisaufgabe wurde die Anzahl erinnerter Items erfasst (Variable X).",
         "Studierende gaben an, wie viele Stunden pro Woche sie ihr Smartphone nutzen (Variable X).",
         "In einer Studie zur Prüfungsangst wurde ein Angstwert pro Person erhoben (Variable X)."
+      ]
+    },
+    {
+      "id": "qm1.e03.quantile",
+      "type": "single",
+      "topic": "Quartilabstand",
+      "competency": "kennwerte",
+      "items": [
+        {
+          "prompt": "<p>Welches Quantil entspricht dem Median?</p>",
+          "options": [
+            {
+              "text": "Das 50-%-Quantil (α = 0,50)",
+              "correct": true,
+              "explanation": "Der Median ist das Quantil mit α = 0,50: Bis zu ihm liegen 50 % aller Werte."
+            },
+            {
+              "text": "Das 25-%-Quantil (α = 0,25)",
+              "correct": false,
+              "explanation": "Das Quantil mit α = 0,25 ist das untere Quartil."
+            },
+            {
+              "text": "Das 75-%-Quantil (α = 0,75)",
+              "correct": false,
+              "explanation": "Das Quantil mit α = 0,75 ist das obere Quartil."
+            },
+            {
+              "text": "Das 100-%-Quantil (α = 1)",
+              "correct": false,
+              "explanation": "Bis zum größten Wert liegen alle Werte; das ist nicht der Median."
+            }
+          ]
+        },
+        {
+          "prompt": "<p>Was gibt der Quartilabstand an?</p>",
+          "options": [
+            {
+              "text": "Die Breite des Bereichs, in dem die mittleren 50 % aller Werte liegen",
+              "correct": true,
+              "explanation": "q_A = x̃₀,₇₅ − x̃₀,₂₅; zwischen unterem und oberem Quartil liegen 50 % aller Werte."
+            },
+            {
+              "text": "Die Differenz aus größtem und kleinstem Wert",
+              "correct": false,
+              "explanation": "Das ist die Spannweite R."
+            },
+            {
+              "text": "Die mittlere quadrierte Abweichung vom Mittelwert",
+              "correct": false,
+              "explanation": "Das beschreibt die Varianz."
+            },
+            {
+              "text": "Den Abstand zwischen Median und Mittelwert",
+              "correct": false,
+              "explanation": "Der Quartilabstand ist die Differenz aus oberem und unterem Quartil."
+            }
+          ]
+        },
+        {
+          "prompt": "<p>Für n = 15 sortierte Werte soll das untere Quartil bestimmt werden. Es gilt n · α = 15 · 0,25 = 3,75. Welcher Wert ist das untere Quartil?</p>",
+          "options": [
+            {
+              "text": "der 4. Wert der sortierten Reihe",
+              "correct": true,
+              "explanation": "n · α ist keine ganze Zahl; man rundet auf: I₀,₂₅ = 4, also x̃₀,₂₅ = x₍₄₎ (wie im Folienbeispiel)."
+            },
+            {
+              "text": "der 3. Wert der sortierten Reihe",
+              "correct": false,
+              "explanation": "Bei nicht ganzzahligem n · α wird auf die nächste ganze Zahl aufgerundet: Index 4, nicht 3."
+            },
+            {
+              "text": "der Mittelwert aus 3. und 4. Wert",
+              "correct": false,
+              "explanation": "Den Mittelwert zweier Werte bildet man nur, wenn n · α eine ganze Zahl ist."
+            },
+            {
+              "text": "der 12. Wert der sortierten Reihe",
+              "correct": false,
+              "explanation": "Der 12. Wert ist das obere Quartil (15 · 0,75 = 11,25 → 12)."
+            }
+          ]
+        },
+        {
+          "prompt": "<p>Für n = 20 sortierte Werte gilt beim unteren Quartil n · α = 20 · 0,25 = 5. Wie wird das untere Quartil bestimmt?</p>",
+          "options": [
+            {
+              "text": "als Mittelwert aus dem 5. und 6. Wert",
+              "correct": true,
+              "explanation": "Ist n · α eine ganze Zahl, ist das Quantil der Mittelwert aus x₍ᵢ₎ und x₍ᵢ₊₁₎ – hier (x₍₅₎ + x₍₆₎) / 2."
+            },
+            {
+              "text": "als 5. Wert",
+              "correct": false,
+              "explanation": "Bei ganzzahligem n · α wird der Mittelwert aus diesem und dem nächsten Wert gebildet."
+            },
+            {
+              "text": "als 6. Wert",
+              "correct": false,
+              "explanation": "Der 6. Wert allein wäre richtig, wenn n · α zwischen 5 und 6 läge (aufrunden)."
+            },
+            {
+              "text": "als Mittelwert aller Werte bis zum 5. Wert",
+              "correct": false,
+              "explanation": "Quantile sind Positionswerte in der sortierten Reihe, keine Mittelwerte von Teilmengen."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "qm1.e03.schiefe",
+      "type": "single",
+      "topic": "Schiefe",
+      "competency": "kennwerte",
+      "items": [
+        {
+          "prompt": "<p>Die Schiefe einer Verteilung beträgt g₁ = 0. Was bedeutet das?</p>",
+          "options": [
+            {
+              "text": "Die Verteilung ist symmetrisch.",
+              "correct": true,
+              "explanation": "Ist g₁ = 0, so ist die Verteilung symmetrisch."
+            },
+            {
+              "text": "Die Verteilung hat keine Streuung.",
+              "correct": false,
+              "explanation": "Keine Streuung bedeutet s = 0; die Schiefe beschreibt die Richtung der Asymmetrie."
+            },
+            {
+              "text": "Die Verteilung ist stark rechtsschief.",
+              "correct": false,
+              "explanation": "Rechtsschief wäre die Verteilung bei positivem g₁."
+            },
+            {
+              "text": "Die Verteilung ist bimodal.",
+              "correct": false,
+              "explanation": "Die Schiefe sagt nichts über die Zahl der Gipfel; sie ist ohnehin für eingipfelige Verteilungen gedacht."
+            }
+          ]
+        },
+        {
+          "prompt": "<p>Für die Verteilung der Reaktionszeiten in einem Experiment ergibt sich eine Schiefe von g₁ = 1,4. Wie ist die Verteilung?</p>",
+          "options": [
+            {
+              "text": "rechtsschief",
+              "correct": true,
+              "explanation": "Je stärker positiv g₁ ist, desto rechtsschiefer ist die Verteilung."
+            },
+            {
+              "text": "linksschief",
+              "correct": false,
+              "explanation": "Linksschief wäre die Verteilung bei negativem g₁."
+            },
+            {
+              "text": "symmetrisch",
+              "correct": false,
+              "explanation": "Symmetrisch wäre sie bei g₁ = 0."
+            },
+            {
+              "text": "mehrgipfelig",
+              "correct": false,
+              "explanation": "Die Schiefe gibt die Richtung der Asymmetrie an, nicht die Zahl der Gipfel."
+            }
+          ]
+        },
+        {
+          "prompt": "<p>Für die Punktzahlen in einer leichten Klausur ergibt sich eine Schiefe von g₁ = −0,9. Wie ist die Verteilung?</p>",
+          "options": [
+            {
+              "text": "linksschief",
+              "correct": true,
+              "explanation": "Je stärker negativ g₁ ist, desto linksschiefer ist die Verteilung."
+            },
+            {
+              "text": "rechtsschief",
+              "correct": false,
+              "explanation": "Rechtsschief wäre die Verteilung bei positivem g₁."
+            },
+            {
+              "text": "symmetrisch",
+              "correct": false,
+              "explanation": "Symmetrisch wäre sie bei g₁ = 0."
+            },
+            {
+              "text": "Die Schiefe ist negativ, also ist ein Rechenfehler passiert.",
+              "correct": false,
+              "explanation": "Negative Werte sind möglich und zeigen eine linksschiefe Verteilung an."
+            }
+          ]
+        },
+        {
+          "prompt": "<p>Für welche Verteilungen ist die Schiefe g₁ als Kennwert sinnvoll?</p>",
+          "options": [
+            {
+              "text": "für eingipfelige Verteilungen",
+              "correct": true,
+              "explanation": "Die Schiefe ist sinnvoll für eingipfelige (unimodale) Verteilungen."
+            },
+            {
+              "text": "für mehrgipfelige Verteilungen",
+              "correct": false,
+              "explanation": "Bei mehreren Gipfeln lässt sich eine Richtung der Schiefe nicht sinnvoll angeben."
+            },
+            {
+              "text": "nur für nominalskalierte Variablen",
+              "correct": false,
+              "explanation": "Für nominale Variablen gibt es keine Rangfolge und damit keine Schiefe."
+            },
+            {
+              "text": "nur für exakt normalverteilte Daten",
+              "correct": false,
+              "explanation": "Exakt normalverteilte Daten sind symmetrisch (g₁ = 0); die Schiefe ist gerade bei asymmetrischen eingipfeligen Verteilungen informativ."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "qm1.e03.stichprobenbeschreibung",
+      "type": "multiple",
+      "topic": "Stichprobenbeschreibung",
+      "competency": "kennwerte",
+      "items": [
+        {
+          "prompt": "<p>Sie erstellen die erste Tabelle eines Papers (Stichprobenbeschreibung) für eine Depressionsstudie. Welche Angaben sind passend?</p>",
+          "options": [
+            {
+              "text": "Geschlecht als absolute und relative Häufigkeit, z. B. 34 (56,7 %)",
+              "correct": true,
+              "explanation": "Für kategoriale Variablen enthält die Stichprobenbeschreibung absolute und relative Häufigkeiten, oft im Format N (%)."
+            },
+            {
+              "text": "Alter als Mittelwert und Standardabweichung",
+              "correct": true,
+              "explanation": "Für numerische Variablen werden Lagemaße und Streuungsmaße berichtet."
+            },
+            {
+              "text": "BDI-Summenwert als Mittelwert und Standardabweichung",
+              "correct": true,
+              "explanation": "Der Gesamtfragebogenwert wird als metrisch behandelt – Mittelwert und Standardabweichung passen."
+            },
+            {
+              "text": "Familienstand als Mittelwert der Codes",
+              "correct": false,
+              "explanation": "Der Familienstand ist kategorial; ein Mittelwert der Codes ist nicht sinnvoll – berichtet werden Häufigkeiten."
+            }
+          ]
+        },
+        {
+          "prompt": "<p>Welche Aussagen zur Stichprobenbeschreibungstabelle treffen zu?</p>",
+          "options": [
+            {
+              "text": "Sie ist in der Regel die erste Tabelle eines Papers.",
+              "correct": true,
+              "explanation": "Die erste Tabelle eines Papers ist in der Regel eine Stichprobenbeschreibung („Tabelle 1“)."
+            },
+            {
+              "text": "Sie fasst die Daten der Datenmatrix zusammen.",
+              "correct": true,
+              "explanation": "Aus den Einzelwerten der Datenmatrix werden Kennwerte und Häufigkeiten gebildet."
+            },
+            {
+              "text": "Für kategoriale Variablen werden Lage- und Streuungsmaße berichtet.",
+              "correct": false,
+              "explanation": "Kategoriale Variablen werden mit absoluten und relativen Häufigkeiten beschrieben."
+            },
+            {
+              "text": "Sie enthält alle Einzelwerte jeder Person.",
+              "correct": false,
+              "explanation": "Die Einzelwerte stehen in der Datenmatrix; die Tabelle enthält zusammengefasste Daten."
+            }
+          ]
+        },
+        {
+          "prompt": "<p>Eine Stichprobe von Schmerzpatient:innen soll beschrieben werden. Die Schmerzdauer in Monaten ist metrisch, aber durch einige sehr lange Verläufe stark verzerrt. Welche Angaben sind für die Schmerzdauer sinnvoll?</p>",
+          "options": [
+            {
+              "text": "Median",
+              "correct": true,
+              "explanation": "Bei Ausreißern bildet der Median die zentrale Tendenz besser ab als der Mittelwert."
+            },
+            {
+              "text": "Quartilabstand",
+              "correct": true,
+              "explanation": "Bei Ausreißern ist der Quartilabstand das robuste Streuungsmaß."
+            },
+            {
+              "text": "Modalwert als einziges Lagemaß",
+              "correct": false,
+              "explanation": "Für eine metrische Variable ist der Median hier aussagekräftiger; der Modalwert allein beschreibt die Verteilung kaum."
+            },
+            {
+              "text": "Spannweite als einziges Streuungsmaß",
+              "correct": false,
+              "explanation": "Die Spannweite wird von Ausreißern stark beeinflusst."
+            }
+          ]
+        }
       ]
     }
   ]

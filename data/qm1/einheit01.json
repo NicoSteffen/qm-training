@@ -108,27 +108,81 @@
       "type": "multiple",
       "topic": "Deskriptiv- und Inferenzstatistik",
       "competency": "deskriptiv_inferenz",
-      "prompt": "<p>Was sind Vorteile der digitalen Datenanalyse mit Statistiksoftware (z. B. R) gegenüber dem Rechnen per Hand?</p>",
-      "options": [
+      "items": [
         {
-          "text": "Es können sehr große Datensätze verarbeitet werden.",
-          "correct": true,
-          "explanation": "Bei großen Datensätzen (Big Data) wäre Rechnen per Hand nicht praktikabel."
+          "prompt": "<p>Was sind Vorteile der digitalen Datenanalyse mit Statistiksoftware (z. B. R) gegenüber dem Rechnen per Hand?</p>",
+          "options": [
+            {
+              "text": "Es können sehr große Datensätze verarbeitet werden.",
+              "correct": true,
+              "explanation": "Bei großen Datensätzen (Big Data) wäre Rechnen per Hand nicht praktikabel."
+            },
+            {
+              "text": "Man kommt automatisch zu besseren Ergebnissen.",
+              "correct": false,
+              "explanation": "Software rechnet schneller und fehlerfreier – ein ungeeignetes Verfahren oder schlechte Daten führen aber auch digital zu falschen Schlüssen."
+            },
+            {
+              "text": "Es werden weniger Übertragungs- und Rechenfehler gemacht.",
+              "correct": true,
+              "explanation": "Digitale Verarbeitung ist fehlerfreier als händisches Übertragen und Rechnen."
+            },
+            {
+              "text": "Verfahren, die auf Iteration beruhen (z. B. Monte-Carlo-Simulationen), werden möglich.",
+              "correct": true,
+              "explanation": "Solche Verfahren werden teils 10.000-mal wiederholt – per Hand würde das Jahre dauern."
+            }
+          ]
         },
         {
-          "text": "Man kommt automatisch zu besseren Ergebnissen.",
-          "correct": false,
-          "explanation": "Software rechnet schneller und fehlerfreier – ein ungeeignetes Verfahren oder schlechte Daten führen aber auch digital zu falschen Schlüssen."
+          "prompt": "<p>Welche Aussagen zur Anwendung von Statistik treffen laut Vorlesung zu?</p>",
+          "options": [
+            {
+              "text": "In der Praxis wird beinahe nur noch digital mit Statistiksoftware gearbeitet.",
+              "correct": true,
+              "explanation": "In der Praxis wird beinahe nur noch digital gearbeitet: schneller, fehlerfreier, auch für komplexe Verfahren und große Datensätze."
+            },
+            {
+              "text": "In der Vorlesung wird per Hand gerechnet, um die Verfahren mathematisch zu verstehen.",
+              "correct": true,
+              "explanation": "Das Rechnen per Hand ist notwendig für das mathematische Verständnis der Verfahren."
+            },
+            {
+              "text": "An der CFH wird die Statistiksoftware R genutzt.",
+              "correct": true,
+              "explanation": "R wird an der CFH genutzt; weitere bekannte Programme sind SPSS, JASP und Python."
+            },
+            {
+              "text": "Wer Statistiksoftware nutzt, muss die Verfahren nicht mehr verstehen.",
+              "correct": false,
+              "explanation": "Die Software rechnet, aber Auswahl und Interpretation des Verfahrens bleiben Aufgabe der Forschenden – deshalb wird das Verständnis per Hand geübt."
+            }
+          ]
         },
         {
-          "text": "Es werden weniger Übertragungs- und Rechenfehler gemacht.",
-          "correct": true,
-          "explanation": "Digitale Verarbeitung ist fehlerfreier als händisches Übertragen und Rechnen."
-        },
-        {
-          "text": "Verfahren, die auf Iteration beruhen (z. B. Monte-Carlo-Simulationen), werden möglich.",
-          "correct": true,
-          "explanation": "Solche Verfahren werden teils 10.000-mal wiederholt – per Hand würde das Jahre dauern."
+          "prompt": "<p>Eine Forschungsgruppe möchte ein Verfahren nutzen, bei dem eine Simulation 10.000-mal wiederholt wird (Monte-Carlo-Simulation). Welche Aussagen treffen zu?</p>",
+          "options": [
+            {
+              "text": "Das Verfahren beruht auf Iteration.",
+              "correct": true,
+              "explanation": "Die vielfache Wiederholung derselben Berechnung nennt man Iteration."
+            },
+            {
+              "text": "Per Hand würde die Berechnung Jahre dauern.",
+              "correct": true,
+              "explanation": "Iterative Verfahren mit tausenden Wiederholungen sind per Hand praktisch nicht durchführbar."
+            },
+            {
+              "text": "Solche Verfahren sind ein Grund, Statistiksoftware zu nutzen.",
+              "correct": true,
+              "explanation": "Iterative Verfahren werden erst durch digitale Datenanalyse möglich."
+            },
+            {
+              "text": "Mit Statistiksoftware ist das Ergebnis automatisch inhaltlich richtig interpretiert.",
+              "correct": false,
+              "explanation": "Software rechnet schneller und fehlerfreier – ob das Verfahren passt und was das Ergebnis bedeutet, muss trotzdem beurteilt werden."
+            }
+          ]
         }
       ]
     },
@@ -282,6 +336,61 @@
               "explanation": "Eine Anzahl kann direkt gezählt werden und ist damit manifest."
             }
           ]
+        },
+        {
+          "prompt": "<p>Welche der folgenden Variablen sind latent?</p>",
+          "options": [
+            {
+              "text": "Intelligenz",
+              "correct": true,
+              "explanation": "Intelligenz ist ein hypothetisches Konstrukt und nicht unmittelbar beobachtbar – also latent."
+            },
+            {
+              "text": "Gewissenhaftigkeit",
+              "correct": true,
+              "explanation": "Gewissenhaftigkeit ist ein Persönlichkeitsmerkmal, das nur indirekt (z. B. über Fragebögen) erschlossen werden kann – also latent."
+            },
+            {
+              "text": "Körpergröße in cm",
+              "correct": false,
+              "explanation": "Die Körpergröße kann direkt gemessen werden – sie ist manifest."
+            },
+            {
+              "text": "Lebenszufriedenheit",
+              "correct": true,
+              "explanation": "Lebenszufriedenheit ist ein hypothetisches Konstrukt – also latent."
+            },
+            {
+              "text": "Anzahl gerauchter Zigaretten pro Tag",
+              "correct": false,
+              "explanation": "Die Anzahl der Zigaretten ist direkt beobachtbar (zählbar) – sie ist manifest."
+            }
+          ]
+        },
+        {
+          "prompt": "<p>In einer Studie wird die Depressivität von Patient:innen mit einem Fragebogen erfasst. Zusätzlich wird notiert, ob die Person raucht. Welche Aussagen treffen zu?</p>",
+          "options": [
+            {
+              "text": "Depressivität ist eine latente Variable.",
+              "correct": true,
+              "explanation": "Depressivität ist nicht unmittelbar beobachtbar, sondern ein hypothetisches Konstrukt – also latent."
+            },
+            {
+              "text": "Latente Variablen sind hypothetische Konstrukte, die nicht unmittelbar beobachtbar sind.",
+              "correct": true,
+              "explanation": "So sind latente Variablen in der Vorlesung definiert (Beispiel: Intelligenz)."
+            },
+            {
+              "text": "„Raucher:in sein“ ist eine manifeste Variable.",
+              "correct": true,
+              "explanation": "Ob jemand raucht, ist direkt beobachtbar – die Variable ist manifest."
+            },
+            {
+              "text": "Depressivität ist genauso direkt beobachtbar wie das Alter.",
+              "correct": false,
+              "explanation": "Das Alter ist manifest; Depressivität muss erschlossen werden und ist latent."
+            }
+          ]
         }
       ]
     },
@@ -426,6 +535,36 @@
               "explanation": "Der Ruhepuls ist die AV: Seine Veränderung soll durch die Entspannungsübung erklärt werden."
             }
           ]
+        },
+        {
+          "prompt": "<p>Eine Studie prüft, ob ein Online-Lernprogramm (UV) die Klausurleistung (AV) verbessert. Die Vorkenntnisse der Studierenden werden nicht erhoben. Welche Aussagen treffen zu?</p>",
+          "options": [
+            {
+              "text": "Die Vorkenntnisse sind eine potenzielle Störvariable.",
+              "correct": true,
+              "explanation": "Vorkenntnisse beeinflussen vermutlich die Klausurleistung (AV), werden aber nicht erfasst – damit sind sie eine Störvariable."
+            },
+            {
+              "text": "Würden die Vorkenntnisse vorab gemessen, wären sie eine Kontrollvariable.",
+              "correct": true,
+              "explanation": "Eine Kontrollvariable ist eine Störvariable, deren Ausprägungen erhoben wurden."
+            },
+            {
+              "text": "Der Einfluss einer Kontrollvariable kann z. B. mit statistischen Methoden kontrolliert werden.",
+              "correct": true,
+              "explanation": "Genau dafür werden Kontrollvariablen erhoben."
+            },
+            {
+              "text": "Die Klausurleistung ist in dieser Studie die unabhängige Variable.",
+              "correct": false,
+              "explanation": "Die Klausurleistung soll durch das Lernprogramm erklärt werden – sie ist die AV."
+            },
+            {
+              "text": "Störvariablen wirken nur auf die UV, nicht auf die AV.",
+              "correct": false,
+              "explanation": "Störvariablen sind gerade Einflussgrößen auf die AV, die nicht erfasst werden."
+            }
+          ]
         }
       ]
     },
@@ -493,6 +632,36 @@
               "text": "Wie die Stichprobe ausgewählt wird, hat keinen Einfluss auf die Ergebnisse.",
               "correct": false,
               "explanation": "Die Auswahl hat massive Konsequenzen auf die Ergebnisse (z. B. Verzerrungseffekte). Idealerweise wird per Zufall gezogen."
+            }
+          ]
+        },
+        {
+          "prompt": "<p>Eine Studie zur Prüfungsangst rekrutiert ausschließlich Studierende einer einzigen Hochschule über einen Aushang. Ziel sind Aussagen über alle Studierenden in Deutschland. Welche Aussagen treffen zu?</p>",
+          "options": [
+            {
+              "text": "Die Stichprobe ist vermutlich nicht repräsentativ für die Population.",
+              "correct": true,
+              "explanation": "Studierende einer Hochschule, die sich auf einen Aushang melden, ähneln der Population aller Studierenden vermutlich nicht in allen entscheidenden Charakteristika."
+            },
+            {
+              "text": "Die Art der Auswahl kann zu Verzerrungseffekten führen.",
+              "correct": true,
+              "explanation": "Die Auswahl der Stichprobe hat massive Konsequenzen auf die Ergebnisse (z. B. Verzerrungseffekte)."
+            },
+            {
+              "text": "Idealerweise wird eine Stichprobe nach dem Zufallsprinzip gezogen.",
+              "correct": true,
+              "explanation": "Stichproben werden nach verschiedenen Prinzipien gezogen – idealerweise zufällig."
+            },
+            {
+              "text": "Eine Stichprobe ist repräsentativ, sobald sie groß genug ist – egal, wie sie ausgewählt wurde.",
+              "correct": false,
+              "explanation": "Repräsentativität heißt, dass die Stichprobe der Population in entscheidenden Charakteristika ähnelt; das hängt von der Auswahl ab, nicht nur von der Größe."
+            },
+            {
+              "text": "Alle Studierenden in Deutschland bilden hier die Stichprobe.",
+              "correct": false,
+              "explanation": "Alle Studierenden in Deutschland sind die Population (Grundgesamtheit); die befragten Studierenden sind die Stichprobe."
             }
           ]
         }
@@ -574,6 +743,61 @@
               "explanation": "Der Mittelwert ist ein Maß der zentralen Tendenz: die durchschnittliche Ausprägung."
             }
           ]
+        },
+        {
+          "prompt": "<p>Welche Definitionen treffen zu?</p>",
+          "options": [
+            {
+              "text": "Der Modalwert ist die Merkmalsausprägung, die die meisten Elemente enthält.",
+              "correct": true,
+              "explanation": "So ist der Modalwert definiert: die am häufigsten vorkommende Ausprägung."
+            },
+            {
+              "text": "Der Median ist der Wert, bis zu dem 50 % aller Werte liegen.",
+              "correct": true,
+              "explanation": "Der Median teilt die geordneten Werte in zwei gleich große Hälften."
+            },
+            {
+              "text": "Der Mittelwert ist der Wert, der am häufigsten vorkommt.",
+              "correct": false,
+              "explanation": "Das ist der Modalwert. Der Mittelwert (arithmetisches Mittel) ist die Summe aller Werte geteilt durch ihre Anzahl."
+            },
+            {
+              "text": "Die Varianz ist ein Maß der zentralen Tendenz.",
+              "correct": false,
+              "explanation": "Die Varianz ist ein Streuungsmaß – sie beschreibt, wie stark die Werte schwanken."
+            }
+          ]
+        },
+        {
+          "prompt": "<p>Welche Aussagen zur deskriptiven Statistik treffen zu?</p>",
+          "options": [
+            {
+              "text": "Sie fasst Einzelwerte zu statistischen Kennwerten zusammen.",
+              "correct": true,
+              "explanation": "Deskriptive Statistik bereitet Informationen auf und fasst Einzelwerte zu Kennwerten zusammen."
+            },
+            {
+              "text": "Sie bezieht sich auf die konkret untersuchte Stichprobe.",
+              "correct": true,
+              "explanation": "Deskriptive Statistik beschreibt die vorliegenden Daten der Stichprobe."
+            },
+            {
+              "text": "Neben Kennwerten nutzt sie Grafiken, Tabellen und Diagramme.",
+              "correct": true,
+              "explanation": "Ziel ist die Beschreibung der Daten mittels Kennwerten, Grafiken, Tabellen und Diagrammen."
+            },
+            {
+              "text": "Sie verallgemeinert Ergebnisse unter Wahrscheinlichkeitsannahmen auf die Population.",
+              "correct": false,
+              "explanation": "Das ist Aufgabe der Inferenzstatistik."
+            },
+            {
+              "text": "Ihre zentrale Methode ist die statistische Hypothesenprüfung.",
+              "correct": false,
+              "explanation": "Die Hypothesenprüfung (Signifikanztestung) ist die Methode der Inferenzstatistik."
+            }
+          ]
         }
       ]
     },
@@ -631,6 +855,56 @@
               "text": "Sie muss einen Signifikanztest rechnen, weil sie mehr als 20 Personen untersucht hat.",
               "correct": false,
               "explanation": "Die Zahl der Personen entscheidet nicht. Entscheidend ist, ob auf eine größere, nicht vollständig gemessene Population verallgemeinert werden soll."
+            }
+          ]
+        },
+        {
+          "prompt": "<p>Welcher Begriff wird synonym zu „Inferenzstatistik“ verwendet?</p>",
+          "options": [
+            {
+              "text": "Schließende Statistik",
+              "correct": true,
+              "explanation": "Inferenzstatistik heißt auch schließende oder induktive Statistik: Von der Stichprobe wird auf die Population geschlossen."
+            },
+            {
+              "text": "Beschreibende Statistik",
+              "correct": false,
+              "explanation": "Beschreibende Statistik ist ein anderer Name für die deskriptive Statistik."
+            },
+            {
+              "text": "Deskriptive Statistik",
+              "correct": false,
+              "explanation": "Die deskriptive Statistik fasst die Stichprobendaten zusammen, schließt aber nicht auf die Population."
+            },
+            {
+              "text": "Häufigkeitsstatistik",
+              "correct": false,
+              "explanation": "Diesen Begriff gibt es in der Vorlesung nicht; Häufigkeiten gehören zur deskriptiven Statistik."
+            }
+          ]
+        },
+        {
+          "prompt": "<p>Eine Forscherin berichtet: „Die Teilnehmenden merken sich nach dem Training im Mittel 2,5 Paare mehr, und dieser Wert liegt mit 95 % Sicherheit zwischen 1,5 und 3,5.“ Welche Angabe ist ein Ergebnis der Inferenzstatistik?</p>",
+          "options": [
+            {
+              "text": "Das Intervall von 1,5 bis 3,5 (Konfidenzintervall)",
+              "correct": true,
+              "explanation": "Das Konfidenzintervall verallgemeinert den Stichprobenwert unter Wahrscheinlichkeitsannahmen auf die Population – das ist Inferenzstatistik."
+            },
+            {
+              "text": "Der Mittelwert von 2,5 Paaren in der Stichprobe",
+              "correct": false,
+              "explanation": "Der Stichprobenmittelwert fasst die beobachteten Daten zusammen – das ist deskriptive Statistik."
+            },
+            {
+              "text": "Die Anzahl der untersuchten Personen",
+              "correct": false,
+              "explanation": "Der Stichprobenumfang beschreibt die Stichprobe, er ist kein Schluss auf die Population."
+            },
+            {
+              "text": "Die Tabelle mit allen Einzelwerten",
+              "correct": false,
+              "explanation": "Eine Urliste oder Datenmatrix enthält die Rohdaten, aber keinen Schluss auf die Population."
             }
           ]
         }

@@ -87,12 +87,228 @@
       ]
     },
     {
+      "id": "qm2.e06.regressionsebene",
+      "type": "single",
+      "topic": "Modell und Parameter",
+      "competency": "regression",
+      "items": [
+        {
+          "prompt": "<p>Wie wird das Modell einer multiplen Regression mit zwei stetigen Prädiktoren grafisch dargestellt?</p>",
+          "options": [
+            {
+              "text": "als Regressionsebene in einem 3D-Streudiagramm",
+              "correct": true,
+              "explanation": "Die Ebene ist durch einen Y-Achsenabschnitt und zwei Steigungsparameter definiert."
+            },
+            {
+              "text": "als Regressionsgerade in einem 2D-Streudiagramm",
+              "correct": false,
+              "explanation": "Das gilt für die einfache Regression mit einem Prädiktor."
+            },
+            {
+              "text": "als Balkendiagramm der Gruppenmittelwerte",
+              "correct": false,
+              "explanation": "Bei stetigen Prädiktoren gibt es keine Gruppen."
+            },
+            {
+              "text": "als zwei parallele Geraden",
+              "correct": false,
+              "explanation": "Parallele Geraden ergeben sich z. B. bei einem stetigen und einem dichotomen Prädiktor ohne Interaktion."
+            }
+          ]
+        },
+        {
+          "prompt": "<p>Was gibt der Y-Achsenabschnitt a in einer multiplen Regression mit zwei Prädiktoren an?</p>",
+          "options": [
+            {
+              "text": "den Wert der AV, wenn beide Prädiktoren gleich 0 sind",
+              "correct": true,
+              "explanation": "Ob a sinnvoll interpretierbar ist, hängt davon ab, ob UV₁ = 0 und UV₂ = 0 inhaltlich sinnvoll sind."
+            },
+            {
+              "text": "den Mittelwert der AV",
+              "correct": false,
+              "explanation": "a ist der vorhergesagte Wert bei X₁ = X₂ = 0."
+            },
+            {
+              "text": "die Steigung der Ebene",
+              "correct": false,
+              "explanation": "Die Steigungen sind b₁ und b₂."
+            },
+            {
+              "text": "die Fehlervarianz σ²",
+              "correct": false,
+              "explanation": "σ² ist ein eigener Modellparameter."
+            }
+          ]
+        },
+        {
+          "prompt": "<p>Wie werden a, b₁ und b₂ einer multiplen Regression geschätzt?</p>",
+          "options": [
+            {
+              "text": "mit der Methode der kleinsten Quadrate, so dass die Summe der quadrierten Residuen minimal ist",
+              "correct": true,
+              "explanation": "Wie bei der einfachen Regression – die Formeln sind aufwendiger, daher rechnet man in R."
+            },
+            {
+              "text": "als Mittelwerte der Prädiktoren",
+              "correct": false,
+              "explanation": "Die Koeffizienten sind keine Mittelwerte."
+            },
+            {
+              "text": "mit einem χ²-Test",
+              "correct": false,
+              "explanation": "Der χ²-Test schätzt keine Regressionskoeffizienten."
+            },
+            {
+              "text": "durch Ablesen aus der Korrelationsmatrix",
+              "correct": false,
+              "explanation": "Die Korrelationsmatrix dient z. B. zur Prüfung der Multikollinearität."
+            }
+          ]
+        },
+        {
+          "prompt": "<p>Ein Modell enthält die Prädiktoren TV-Konsum und Emotionsregulation. b₂ (Emotionsregulation) = −0.53. Wie wird b₂ interpretiert?</p>",
+          "options": [
+            {
+              "text": "Mit jedem zusätzlichen Punkt Emotionsregulation sinkt die vorhergesagte Aggression um 0.53 Punkte – bei konstantem TV-Konsum.",
+              "correct": true,
+              "explanation": "In der multiplen Regression gilt jede Steigung bei Konstanthaltung der übrigen Prädiktoren."
+            },
+            {
+              "text": "Emotionsregulation erklärt 53 % der Varianz.",
+              "correct": false,
+              "explanation": "Die Varianzaufklärung gibt R² an."
+            },
+            {
+              "text": "Kinder mit hoher Emotionsregulation sehen weniger fern.",
+              "correct": false,
+              "explanation": "b₂ beschreibt den Zusammenhang mit der AV, nicht mit dem anderen Prädiktor."
+            },
+            {
+              "text": "Emotionsregulation hat keinen Einfluss, weil b₂ negativ ist.",
+              "correct": false,
+              "explanation": "Das Vorzeichen zeigt die Richtung, nicht das Fehlen eines Zusammenhangs."
+            }
+          ]
+        }
+      ]
+    },
+    {
       "id": "qm2.e06.multreg_output",
       "type": "output",
       "topic": "Multiple Regression",
       "competency": "regression",
       "generator": "multregOutput",
       "pool": "qm2/pools/multreg.json"
+    },
+    {
+      "id": "qm2.e06.hypothesentests",
+      "type": "single",
+      "topic": "Einzeltests und Omnibustest",
+      "competency": "regression",
+      "items": [
+        {
+          "prompt": "<p>In einer multiplen Regression mit zwei Prädiktoren (N = 50) wird b₁ mit einem t-Test geprüft. Wie viele Freiheitsgrade hat der Test?</p>",
+          "options": [
+            {
+              "text": "47",
+              "correct": true,
+              "explanation": "Bei zwei Prädiktoren gilt df = n − 3 = 50 − 3."
+            },
+            {
+              "text": "48",
+              "correct": false,
+              "explanation": "n − 2 gilt für die einfache Regression mit einem Prädiktor."
+            },
+            {
+              "text": "49",
+              "correct": false,
+              "explanation": "n − 1 ist hier nicht richtig; geschätzt werden a, b₁ und b₂."
+            },
+            {
+              "text": "2",
+              "correct": false,
+              "explanation": "2 sind die Zählerfreiheitsgrade des Omnibus-F-Tests."
+            }
+          ]
+        },
+        {
+          "prompt": "<p>Welche Nullhypothese prüft der Omnibustest einer multiplen Regression mit zwei Prädiktoren?</p>",
+          "options": [
+            {
+              "text": "H₀: b₁ = b₂ = 0",
+              "correct": true,
+              "explanation": "Geprüft wird, ob bei mindestens einer UV der lineare Zusammenhang mit der AV ungleich 0 ist."
+            },
+            {
+              "text": "H₀: a = 0",
+              "correct": false,
+              "explanation": "Das ist der Einzeltest des Y-Achsenabschnitts."
+            },
+            {
+              "text": "H₀: b₁ = b₂",
+              "correct": false,
+              "explanation": "Die Steigungen werden nicht miteinander verglichen."
+            },
+            {
+              "text": "H₀: R² = 1",
+              "correct": false,
+              "explanation": "R² = 1 hieße perfekte Vorhersage."
+            }
+          ]
+        },
+        {
+          "prompt": "<p>Welche Teststatistik nutzt der Omnibustest der multiplen Regression?</p>",
+          "options": [
+            {
+              "text": "den F-Wert, weil Varianzaufklärungen verglichen werden",
+              "correct": true,
+              "explanation": "Wie bei der ANOVA; der kritische Bereich liegt rechts."
+            },
+            {
+              "text": "den t-Wert",
+              "correct": false,
+              "explanation": "t-Tests werden für die einzelnen Koeffizienten gerechnet."
+            },
+            {
+              "text": "den χ²-Wert",
+              "correct": false,
+              "explanation": "χ² gehört zu Häufigkeiten."
+            },
+            {
+              "text": "den q-Wert",
+              "correct": false,
+              "explanation": "q gehört zum Tukey-HSD-Test."
+            }
+          ]
+        },
+        {
+          "prompt": "<p>Im Output ist das Gesamtmodell signifikant (F(2, 47) = 14.73, p < .001); die Steigung für TV ist nicht signifikant (p = .87), die für Emotionsregulation schon. Was folgt?</p>",
+          "options": [
+            {
+              "text": "Das Modell erklärt signifikant mehr Varianz als ohne Prädiktoren; bei konstanter Emotionsregulation hängt TV aber nicht signifikant mit Aggression zusammen.",
+              "correct": true,
+              "explanation": "Der Omnibustest verlangt nur, dass mindestens eine Steigung ungleich 0 ist."
+            },
+            {
+              "text": "Beide Prädiktoren sind signifikant, weil das Gesamtmodell signifikant ist.",
+              "correct": false,
+              "explanation": "Der Omnibustest prüft nicht jeden Prädiktor einzeln."
+            },
+            {
+              "text": "Das Gesamtmodell ist ungültig, weil TV nicht signifikant ist.",
+              "correct": false,
+              "explanation": "Ein nicht signifikanter Einzelprädiktor macht das Modell nicht ungültig."
+            },
+            {
+              "text": "TV hat ganz sicher keinen Einfluss auf Aggression.",
+              "correct": false,
+              "explanation": "Ein nicht signifikantes Ergebnis beweist die H₀ nicht."
+            }
+          ]
+        }
+      ]
     },
     {
       "id": "qm2.e06.wert_finden",
@@ -120,12 +336,203 @@
       "pool": "qm2/pools/modellvergleich.json"
     },
     {
+      "id": "qm2.e06.modellvergleich_konzept",
+      "type": "single",
+      "topic": "Modellvergleich und R²",
+      "competency": "regression",
+      "items": [
+        {
+          "prompt": "<p>Welche Voraussetzung muss für einen Modellvergleich mit dem Omnibustest erfüllt sein?</p>",
+          "options": [
+            {
+              "text": "Die Modelle müssen geschachtelt sein: Das komplexe Modell enthält das einfache.",
+              "correct": true,
+              "explanation": "Z. B. wenn zu einem bestehenden Modell ein Prädiktor hinzugenommen wird („nested models“)."
+            },
+            {
+              "text": "Beide Modelle müssen gleich viele Prädiktoren haben.",
+              "correct": false,
+              "explanation": "Dann wären sie nicht geschachtelt."
+            },
+            {
+              "text": "Beide Modelle müssen ein R² von über .50 haben.",
+              "correct": false,
+              "explanation": "Eine Mindestvarianzaufklärung ist keine Voraussetzung."
+            },
+            {
+              "text": "Die Modelle müssen an verschiedenen Stichproben geschätzt werden.",
+              "correct": false,
+              "explanation": "Verglichen werden Modelle an denselben Daten."
+            }
+          ]
+        },
+        {
+          "prompt": "<p>Das Modell mit TV und Emotionsregulation hat R² = .39; nach Hinzunahme von Ausgrenzungserfahrung ist R² = .50. Was gilt?</p>",
+          "options": [
+            {
+              "text": "Ausgrenzungserfahrung erklärt zusätzlich 11 % der Varianz der Aggression.",
+              "correct": true,
+              "explanation": ".50 − .39 = .11."
+            },
+            {
+              "text": "Ausgrenzungserfahrung allein erklärt 50 % der Varianz.",
+              "correct": false,
+              "explanation": ".50 ist die Varianzaufklärung aller drei Prädiktoren zusammen."
+            },
+            {
+              "text": "Das komplexe Modell passt schlechter.",
+              "correct": false,
+              "explanation": "Höheres R² bedeutet bessere Modellpassung."
+            },
+            {
+              "text": "Durch den neuen Prädiktor ändert sich der Y-Achsenabschnitt nicht.",
+              "correct": false,
+              "explanation": "a ist nun der Wert der AV, wenn alle drei Prädiktoren 0 sind, und wird neu geschätzt."
+            }
+          ]
+        },
+        {
+          "prompt": "<p>Der Modellvergleich (mit vs. ohne Ausgrenzungserfahrung) ergibt p = .002. Wie ist das zu interpretieren?</p>",
+          "options": [
+            {
+              "text": "Das komplexe Modell sagt die AV signifikant besser vorher als das einfache.",
+              "correct": true,
+              "explanation": "Das entspricht Szenario 2 der Vorlesung."
+            },
+            {
+              "text": "Das einfache Modell erklärt die Daten mindestens gleich gut.",
+              "correct": false,
+              "explanation": "Das wäre bei einem nicht signifikanten Vergleich anzunehmen."
+            },
+            {
+              "text": "Alle Prädiktoren im komplexen Modell sind signifikant.",
+              "correct": false,
+              "explanation": "Der Vergleich prüft nur den Zugewinn durch den hinzugenommenen Prädiktor."
+            },
+            {
+              "text": "Die Voraussetzung der Multikollinearität ist verletzt.",
+              "correct": false,
+              "explanation": "Der Modellvergleich prüft keine Voraussetzungen."
+            }
+          ]
+        }
+      ]
+    },
+    {
       "id": "qm2.e06.vif",
       "type": "output",
       "topic": "Multikollinearität",
       "competency": "voraussetzungen",
       "generator": "vifOutput",
       "pool": "qm2/pools/vif.json"
+    },
+    {
+      "id": "qm2.e06.multikollinearitaet",
+      "type": "single",
+      "topic": "Multikollinearität",
+      "competency": "voraussetzungen",
+      "items": [
+        {
+          "prompt": "<p>Was bedeutet Multikollinearität?</p>",
+          "options": [
+            {
+              "text": "Die Prädiktoren korrelieren zu stark miteinander.",
+              "correct": true,
+              "explanation": "Diese Voraussetzung gibt es nur bei der multiplen Regression."
+            },
+            {
+              "text": "Die Residuen sind nicht normalverteilt.",
+              "correct": false,
+              "explanation": "Das betrifft die Normalverteilung der Residuen."
+            },
+            {
+              "text": "Die Streuung der Residuen ist nicht homogen.",
+              "correct": false,
+              "explanation": "Das betrifft die Homoskedastizität."
+            },
+            {
+              "text": "Die AV korreliert stark mit einem Prädiktor.",
+              "correct": false,
+              "explanation": "Das ist erwünscht – es geht um Korrelationen zwischen den Prädiktoren."
+            }
+          ]
+        },
+        {
+          "prompt": "<p>Ab welchem Wert deutet die Toleranz laut Vorlesung auf ein ernstes Multikollinearitätsproblem hin?</p>",
+          "options": [
+            {
+              "text": "Toleranz < 0.1",
+              "correct": true,
+              "explanation": "Toleranz < 0.2 gilt als potentielles, < 0.1 als ernstes Problem."
+            },
+            {
+              "text": "Toleranz > 10",
+              "correct": false,
+              "explanation": "> 10 ist das Kriterium für den VIF, nicht für die Toleranz."
+            },
+            {
+              "text": "Toleranz < 0.9",
+              "correct": false,
+              "explanation": ".9 ist das Kriterium für Korrelationen zwischen Prädiktoren."
+            },
+            {
+              "text": "Toleranz = 1",
+              "correct": false,
+              "explanation": "Toleranz = 1 bedeutet keine Überlappung mit den übrigen Prädiktoren."
+            }
+          ]
+        },
+        {
+          "prompt": "<p>Wie hängen VIF und Toleranz zusammen?</p>",
+          "options": [
+            {
+              "text": "Toleranz = 1 / VIF",
+              "correct": true,
+              "explanation": "Ein hoher VIF entspricht also einer niedrigen Toleranz."
+            },
+            {
+              "text": "Toleranz = VIF²",
+              "correct": false,
+              "explanation": "Die Toleranz ist der Kehrwert des VIF."
+            },
+            {
+              "text": "Toleranz = 1 − VIF",
+              "correct": false,
+              "explanation": "Die Toleranz ist der Kehrwert, nicht die Differenz."
+            },
+            {
+              "text": "Beide Maße sind unabhängig voneinander.",
+              "correct": false,
+              "explanation": "Die Toleranz ist der Kehrwert des VIF."
+            }
+          ]
+        },
+        {
+          "prompt": "<p>Zwei Prädiktoren korrelieren mit r = .95. Was folgt laut Vorlesung?</p>",
+          "options": [
+            {
+              "text": "Das kann Probleme bereiten (Multikollinearität), weil r > .9.",
+              "correct": true,
+              "explanation": "Korrelationen mit r > .9 gelten als potentiell problematisch."
+            },
+            {
+              "text": "Das ist ideal, weil beide Prädiktoren dasselbe messen.",
+              "correct": false,
+              "explanation": "Stark überlappende Prädiktoren erschweren die Schätzung der einzelnen Steigungen."
+            },
+            {
+              "text": "Das zeigt eine Verletzung der Homoskedastizität.",
+              "correct": false,
+              "explanation": "Homoskedastizität betrifft die Streuung der Residuen."
+            },
+            {
+              "text": "Das spielt nur bei der einfachen Regression eine Rolle.",
+              "correct": false,
+              "explanation": "Multikollinearität ist eine Voraussetzung nur der multiplen Regression."
+            }
+          ]
+        }
+      ]
     }
   ]
 }

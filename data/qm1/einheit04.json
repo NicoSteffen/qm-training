@@ -112,6 +112,114 @@
       ]
     },
     {
+      "id": "qm1.e04.uni_bi_multivariat",
+      "type": "single",
+      "topic": "Graphen",
+      "competency": "visualisierung",
+      "items": [
+        {
+          "prompt": "<p>Ein Balkendiagramm zeigt die mittlere Grübelneigung in drei Diagnosegruppen. Wie wird diese Darstellung eingeordnet?</p>",
+          "options": [
+            {
+              "text": "bivariat",
+              "correct": true,
+              "explanation": "Es werden zwei Variablen dargestellt: Grübelneigung und Gruppe. Dass die Gruppe drei Stufen hat, macht die Darstellung nicht multivariat."
+            },
+            {
+              "text": "univariat",
+              "correct": false,
+              "explanation": "Univariat wäre die Darstellung einer einzigen Variable, z. B. die Grübelneigung ohne Gruppen."
+            },
+            {
+              "text": "multivariat",
+              "correct": false,
+              "explanation": "Multivariat sind Darstellungen mit mehr als zwei Variablen; die drei Stufen gehören zu einer Variable."
+            },
+            {
+              "text": "trivariat, weil es drei Balken gibt",
+              "correct": false,
+              "explanation": "Die Zahl der Balken entspricht den Stufen der Gruppenvariable, nicht der Zahl der Variablen."
+            }
+          ]
+        },
+        {
+          "prompt": "<p>Ein Histogramm zeigt die Verteilung der Reaktionszeiten aller Versuchspersonen. Wie wird diese Darstellung eingeordnet?</p>",
+          "options": [
+            {
+              "text": "univariat",
+              "correct": true,
+              "explanation": "Dargestellt wird die Verteilung einer einzigen Variable."
+            },
+            {
+              "text": "bivariat",
+              "correct": false,
+              "explanation": "Häufigkeiten auf der Y-Achse sind keine zweite Variable des Datensatzes."
+            },
+            {
+              "text": "multivariat",
+              "correct": false,
+              "explanation": "Multivariat wären mehr als zwei Variablen."
+            },
+            {
+              "text": "bivariat, weil es zwei Achsen gibt",
+              "correct": false,
+              "explanation": "Zwei Achsen bedeuten nicht zwei Variablen; auf der Y-Achse stehen die Häufigkeiten."
+            }
+          ]
+        },
+        {
+          "prompt": "<p>Ein Streudiagramm zeigt Angst (Y) gegen Verschmutzungsintensität (X); die Punkte sind nach Diagnose (Zwangsstörung ja/nein) eingefärbt. Wie wird diese Darstellung eingeordnet?</p>",
+          "options": [
+            {
+              "text": "multivariat",
+              "correct": true,
+              "explanation": "Es werden drei Variablen dargestellt; die dritte wird über eine Aesthetic (Farbe) codiert."
+            },
+            {
+              "text": "bivariat",
+              "correct": false,
+              "explanation": "Zwei Achsen plus Farbe zeigen drei Variablen – das ist mehr als bivariat."
+            },
+            {
+              "text": "univariat",
+              "correct": false,
+              "explanation": "Univariat wäre nur eine Variable."
+            },
+            {
+              "text": "bivariat, weil Farben nicht als Variable zählen",
+              "correct": false,
+              "explanation": "Die Farbe steht hier für die Variable Diagnose und zählt mit."
+            }
+          ]
+        },
+        {
+          "prompt": "<p>Ein Balkendiagramm zeigt für zwei Entzugsgruppen (A/B) jeweils die Anzahl der Personen mit und ohne Tremor (Farben). Wie wird diese Darstellung eingeordnet?</p>",
+          "options": [
+            {
+              "text": "bivariat",
+              "correct": true,
+              "explanation": "Dargestellt sind zwei kategoriale Variablen: Entzugsstatus und Tremor."
+            },
+            {
+              "text": "univariat",
+              "correct": false,
+              "explanation": "Es werden zwei Variablen kombiniert, nicht nur eine."
+            },
+            {
+              "text": "multivariat",
+              "correct": false,
+              "explanation": "Multivariat wären mehr als zwei Variablen; die Häufigkeit auf der Y-Achse ist keine weitere Variable."
+            },
+            {
+              "text": "Das ist kein zulässiger Graph für kategoriale Variablen.",
+              "correct": false,
+              "explanation": "Für zwei kategoriale Variablen funktioniert das Balkendiagramm mit Farben für die zweite Variable."
+            }
+          ]
+        }
+      ]
+    },
+    {
       "id": "qm1.e04.boxplot",
       "type": "multiple",
       "topic": "Boxplot",
@@ -171,6 +279,31 @@
               "explanation": "Der Boxplot zeigt den Median, nicht den Mittelwert."
             }
           ]
+        },
+        {
+          "prompt": "<p>Welche Vorteile hat ein Boxplot laut Vorlesung?</p>",
+          "options": [
+            {
+              "text": "Median und Quartilabstand sind auch für ordinale Variablen angemessen.",
+              "correct": true,
+              "explanation": "Der Boxplot zeigt Median und IQR – beides erfordert nur Ordinalskalenniveau."
+            },
+            {
+              "text": "Ausreißer werden sichtbar gemacht.",
+              "correct": true,
+              "explanation": "Werte außerhalb der Whisker werden als Punkte bzw. Sternchen eingezeichnet."
+            },
+            {
+              "text": "Er eignet sich zur Darstellung von Gruppenunterschieden.",
+              "correct": true,
+              "explanation": "Mehrere Boxen nebeneinander (X-Achse = Gruppe) zeigen Unterschiede zwischen Gruppen."
+            },
+            {
+              "text": "Er zeigt den Zusammenhang zweier numerischer Variablen.",
+              "correct": false,
+              "explanation": "Dafür eignet sich das Streudiagramm."
+            }
+          ]
         }
       ]
     },
@@ -181,6 +314,89 @@
       "topic": "Boxplot",
       "competency": "visualisierung",
       "prompt": ""
+    },
+    {
+      "id": "qm1.e04.whisker_regel",
+      "type": "single",
+      "topic": "Boxplot",
+      "competency": "visualisierung",
+      "items": [
+        {
+          "prompt": "<p>Wie weit werden die Whisker eines Boxplots eingezeichnet?</p>",
+          "options": [
+            {
+              "text": "bis zum letzten Wert, der noch innerhalb von 1,5 · IQR vom Boxrand liegt",
+              "correct": true,
+              "explanation": "1,5 · IQR ist nur die potenzielle maximale Länge; gezeichnet wird bis zum letzten tatsächlich vorhandenen Wert innerhalb dieser Grenze."
+            },
+            {
+              "text": "immer genau 1,5 · IQR weit",
+              "correct": false,
+              "explanation": "Die Whisker enden am letzten vorhandenen Wert innerhalb der Grenze und sind daher oft kürzer."
+            },
+            {
+              "text": "bis zum kleinsten und größten Wert des Datensatzes",
+              "correct": false,
+              "explanation": "Werte jenseits von 1,5 · IQR werden als Ausreißer eingezeichnet, nicht vom Whisker erfasst."
+            },
+            {
+              "text": "bis zum Mittelwert ± eine Standardabweichung",
+              "correct": false,
+              "explanation": "Der Boxplot verwendet Median und Quartile, nicht Mittelwert und Standardabweichung."
+            }
+          ]
+        },
+        {
+          "prompt": "<p>Für einen Boxplot gilt: unteres Quartil = 10, oberes Quartil = 16. Welcher der folgenden Werte wird als Ausreißer eingezeichnet?</p>",
+          "options": [
+            {
+              "text": "27",
+              "correct": true,
+              "explanation": "IQR = 16 − 10 = 6; 1,5 · IQR = 9. Ausreißer sind Werte unter 10 − 9 = 1 oder über 16 + 9 = 25 – also 27."
+            },
+            {
+              "text": "24",
+              "correct": false,
+              "explanation": "24 liegt unter der Grenze 16 + 9 = 25 und gehört noch in den Bereich des Whiskers."
+            },
+            {
+              "text": "2",
+              "correct": false,
+              "explanation": "2 liegt über der unteren Grenze 10 − 9 = 1."
+            },
+            {
+              "text": "17",
+              "correct": false,
+              "explanation": "17 liegt knapp über dem oberen Quartil, aber weit innerhalb von 1,5 · IQR."
+            }
+          ]
+        },
+        {
+          "prompt": "<p>Für einen Boxplot gilt: unteres Quartil = 4, oberes Quartil = 8. Die Werte liegen zwischen 1 und 9. Bis wohin reicht der obere Whisker?</p>",
+          "options": [
+            {
+              "text": "bis 9",
+              "correct": true,
+              "explanation": "IQR = 4; 1,5 · IQR = 6; die Grenze liegt bei 8 + 6 = 14. Gezeichnet wird nur bis zum größten vorhandenen Wert innerhalb der Grenze, also 9."
+            },
+            {
+              "text": "bis 14",
+              "correct": false,
+              "explanation": "14 ist nur die potenzielle maximale Länge; es gibt keinen Wert über 9."
+            },
+            {
+              "text": "bis 12",
+              "correct": false,
+              "explanation": "Der Whisker endet an einem tatsächlich vorhandenen Wert, hier 9."
+            },
+            {
+              "text": "bis 8",
+              "correct": false,
+              "explanation": "8 ist das obere Quartil, also der Rand der Box."
+            }
+          ]
+        }
+      ]
     },
     {
       "id": "qm1.e04.balkendiagramm_bivariat",
@@ -235,6 +451,31 @@
               "text": "Ein Histogramm ist am besten geeignet.",
               "correct": false,
               "explanation": "Histogramme sind für eine numerische Variable."
+            }
+          ]
+        },
+        {
+          "prompt": "<p>Die Grübelneigung (numerisch) von Personen mit und ohne Depression soll verglichen werden. Welche Aussagen zu den möglichen Darstellungen treffen zu?</p>",
+          "options": [
+            {
+              "text": "Beide Gruppen lassen sich auch in einem Histogramm darstellen, z. B. mit Farben für die Gruppen.",
+              "correct": true,
+              "explanation": "Zwei Gruppen sind im Histogramm darstellbar, die zentrale Tendenz ist dann aber nur abschätzbar."
+            },
+            {
+              "text": "Ein Balkendiagramm mit dem Mittelwert als Balkenhöhe ist übersichtlicher als das Histogramm.",
+              "correct": true,
+              "explanation": "Das ist der genannte Vorteil des Balkendiagramms gegenüber dem Histogramm."
+            },
+            {
+              "text": "Ein Boxplot ist eine Alternative zum Balkendiagramm.",
+              "correct": true,
+              "explanation": "Der Boxplot zeigt statt des Mittelwerts Median und IQR je Gruppe."
+            },
+            {
+              "text": "Im Balkendiagramm steht die Gruppe auf der Y-Achse.",
+              "correct": false,
+              "explanation": "Die kategoriale Variable (Gruppe, oft UV) steht auf der X-Achse, die numerische (oft AV) auf der Y-Achse."
             }
           ]
         }
@@ -293,6 +534,31 @@
               "text": "Die Diagnose muss weggelassen werden, weil sie kategorial ist.",
               "correct": false,
               "explanation": "Kategoriale Variablen lassen sich gut über Farben oder Facetten darstellen."
+            }
+          ]
+        },
+        {
+          "prompt": "<p>Sie möchten den Zusammenhang zwischen Lerndauer in Stunden (UV) und Prüfungsleistung in Punkten (AV) darstellen. Welche Aussagen treffen zu?</p>",
+          "options": [
+            {
+              "text": "Ein Streudiagramm ist geeignet.",
+              "correct": true,
+              "explanation": "Für zwei numerische Variablen eignet sich das Streudiagramm."
+            },
+            {
+              "text": "Die Lerndauer steht auf der X-Achse.",
+              "correct": true,
+              "explanation": "Wird eine Wirkrichtung angenommen, steht die UV auf der X-Achse."
+            },
+            {
+              "text": "Ein Balkendiagramm mit einem Balken pro Lerndauer wäre übersichtlicher.",
+              "correct": false,
+              "explanation": "Bei zwei numerischen Variablen bräuchte man so viele Balken wie Ausprägungen auf der X-Achse – unübersichtlich."
+            },
+            {
+              "text": "Hohe Werte auf X, die mit hohen Werten auf Y einhergehen, sprechen für einen positiven Zusammenhang.",
+              "correct": true,
+              "explanation": "So beschreibt die Vorlesung einen positiven Zusammenhang im Streudiagramm."
             }
           ]
         }

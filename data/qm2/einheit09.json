@@ -82,6 +82,197 @@
       ]
     },
     {
+      "id": "qm2.e09.design",
+      "type": "single",
+      "topic": "Within- und Between-Faktoren",
+      "competency": "anova",
+      "items": [
+        {
+          "prompt": "<p>In einem RCT werden Patient:innen zufällig einer Therapie- oder Kontrollgruppe zugeteilt und vor sowie nach der Behandlung gemessen. Welcher Faktor ist ein Within-Person-Faktor?</p>",
+          "options": [
+            {
+              "text": "die Zeit (prä vs. post)",
+              "correct": true,
+              "explanation": "Jede Person wird zu mehreren Zeitpunkten erfasst – die Messungen sind abhängig."
+            },
+            {
+              "text": "die Gruppe (Therapie vs. Kontrolle)",
+              "correct": false,
+              "explanation": "Die Gruppe ist ein Between-Person-Faktor; jede Person gehört nur einer Gruppe an."
+            },
+            {
+              "text": "beide Faktoren",
+              "correct": false,
+              "explanation": "Nur die Zeit wird innerhalb der Personen variiert."
+            },
+            {
+              "text": "keiner der beiden",
+              "correct": false,
+              "explanation": "Die Zeit ist ein Messwiederholungsfaktor (within)."
+            }
+          ]
+        },
+        {
+          "prompt": "<p>Was gilt im Mixed Design für die Abhängigkeit der Daten?</p>",
+          "options": [
+            {
+              "text": "Messwiederholte Daten sind abhängig, Gruppenvergleiche sind unabhängig.",
+              "correct": true,
+              "explanation": "Mixed = Mischung aus Messwiederholung und Gruppenvergleich."
+            },
+            {
+              "text": "Alle Daten sind unabhängig.",
+              "correct": false,
+              "explanation": "Die Messungen derselben Person sind abhängig."
+            },
+            {
+              "text": "Alle Daten sind abhängig.",
+              "correct": false,
+              "explanation": "Die Gruppen bestehen aus verschiedenen Personen und sind unabhängig."
+            },
+            {
+              "text": "Gruppenvergleiche sind abhängig, Messwiederholungen unabhängig.",
+              "correct": false,
+              "explanation": "Umgekehrt."
+            }
+          ]
+        },
+        {
+          "prompt": "<p>Worin unterscheiden sich Mixed ANOVA und Linear Mixed Model (Multilevel-Modell) laut Vorlesung?</p>",
+          "options": [
+            {
+              "text": "Die Mixed ANOVA vergleicht Mittelwerte zu jedem Zeitpunkt; das Linear Mixed Model modelliert Veränderung als Steigung (Regression).",
+              "correct": true,
+              "explanation": "Im LMM können die Zeitpunkte als Wachstumskurve in eine lineare Reihenfolge gebracht werden."
+            },
+            {
+              "text": "Die Mixed ANOVA basiert auf der Regression, das LMM auf der ANOVA.",
+              "correct": false,
+              "explanation": "Umgekehrt."
+            },
+            {
+              "text": "Nur das LMM kann Gruppen vergleichen.",
+              "correct": false,
+              "explanation": "Beide Modelle können Gruppen und Zeit kombinieren."
+            },
+            {
+              "text": "Es gibt keinen Unterschied.",
+              "correct": false,
+              "explanation": "Sie beruhen auf unterschiedlichen statistischen Konzepten."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "qm2.e09.effekte_hypothesen",
+      "type": "single",
+      "topic": "Effekte und Hypothesen",
+      "competency": "interaktion",
+      "items": [
+        {
+          "prompt": "<p>Was prüft der Haupteffekt Zeit in einer Mixed ANOVA?</p>",
+          "options": [
+            {
+              "text": "ob sich die Messzeitpunkte unterscheiden, ungeachtet der Gruppenzugehörigkeit",
+              "correct": true,
+              "explanation": "H₁: Unterschied zwischen den Zeitpunkten über beide Gruppen gemittelt."
+            },
+            {
+              "text": "ob sich die Gruppen im Verlauf unterscheiden",
+              "correct": false,
+              "explanation": "Das prüft die Interaktion Zeit × Gruppe."
+            },
+            {
+              "text": "ob sich die Gruppen unterscheiden, ungeachtet des Zeitpunkts",
+              "correct": false,
+              "explanation": "Das ist der Haupteffekt Gruppe."
+            },
+            {
+              "text": "ob die Sphärizität erfüllt ist",
+              "correct": false,
+              "explanation": "Das prüft der Mauchly-Test."
+            }
+          ]
+        },
+        {
+          "prompt": "<p>Welche H₁ gehört zur Interaktion Zeit × Gruppe?</p>",
+          "options": [
+            {
+              "text": "Die Gruppen unterscheiden sich im zeitlichen Verlauf.",
+              "correct": true,
+              "explanation": "Die Interaktion beschreibt einen „Unterschied in den Unterschieden“."
+            },
+            {
+              "text": "Die Gruppen unterscheiden sich über alle Zeitpunkte gemittelt.",
+              "correct": false,
+              "explanation": "Das ist die H₁ des Haupteffekts Gruppe."
+            },
+            {
+              "text": "Zwischen den Zeitpunkten gibt es einen Unterschied.",
+              "correct": false,
+              "explanation": "Das ist die H₁ des Haupteffekts Zeit."
+            },
+            {
+              "text": "Die Personen unterscheiden sich voneinander.",
+              "correct": false,
+              "explanation": "Personenunterschiede werden als Prüfvarianz genutzt, nicht als Hypothese getestet."
+            }
+          ]
+        },
+        {
+          "prompt": "<p>In einem RCT starten Therapie- und Wartelistengruppe gleich; nur die Therapiegruppe verbessert sich. Welcher Effekt beantwortet am direktesten, ob die Therapie wirkt?</p>",
+          "options": [
+            {
+              "text": "die Interaktion Zeit × Gruppe",
+              "correct": true,
+              "explanation": "Sie zeigt, ob sich die Gruppen in ihrer Veränderung unterscheiden."
+            },
+            {
+              "text": "der Haupteffekt Gruppe",
+              "correct": false,
+              "explanation": "Er mittelt über alle Zeitpunkte – inklusive des Ausgangswerts vor der Behandlung."
+            },
+            {
+              "text": "der Haupteffekt Zeit",
+              "correct": false,
+              "explanation": "Er mittelt über beide Gruppen."
+            },
+            {
+              "text": "der Mauchly-Test",
+              "correct": false,
+              "explanation": "Der Mauchly-Test prüft eine Voraussetzung."
+            }
+          ]
+        },
+        {
+          "prompt": "<p>Im gruppenspezifischen Liniendiagramm (Zeit auf der X-Achse, eine Linie pro Gruppe) verlaufen die Linien parallel. Was bedeutet das?</p>",
+          "options": [
+            {
+              "text": "Die Gruppen verändern sich über die Zeit gleich – es gibt keine Interaktion.",
+              "correct": true,
+              "explanation": "Nicht parallele Linien würden auf unterschiedliche Veränderung hinweisen."
+            },
+            {
+              "text": "Die Gruppen verändern sich unterschiedlich.",
+              "correct": false,
+              "explanation": "Das zeigen nicht parallele Linien."
+            },
+            {
+              "text": "Es gibt keinen Haupteffekt Zeit.",
+              "correct": false,
+              "explanation": "Parallele Linien können trotzdem ansteigen oder abfallen."
+            },
+            {
+              "text": "Die Gruppen haben identische Mittelwerte.",
+              "correct": false,
+              "explanation": "Parallele Linien können auf unterschiedlicher Höhe liegen."
+            }
+          ]
+        }
+      ]
+    },
+    {
       "id": "qm2.e09.freiheitsgrade",
       "type": "numeric",
       "topic": "Freiheitsgrade",
@@ -89,6 +280,114 @@
       "calc": "mixed_df",
       "check": 0,
       "contexts": []
+    },
+    {
+      "id": "qm2.e09.pruefvarianz_konzept",
+      "type": "single",
+      "topic": "Prüfvarianzen",
+      "competency": "anova",
+      "items": [
+        {
+          "prompt": "<p>Warum braucht die Mixed ANOVA unterschiedliche Prüfvarianzen im Nenner der F-Brüche?</p>",
+          "options": [
+            {
+              "text": "Die Erwartungswerte der Faktoren ohne Messwiederholung enthalten σ²_Vpn, die der Faktoren mit Messwiederholung σ²_Zeit×Vpn.",
+              "correct": true,
+              "explanation": "Zähler und Nenner sollen sich nur durch den interessierenden Effekt unterscheiden."
+            },
+            {
+              "text": "Weil die Gruppen unterschiedlich groß sein müssen.",
+              "correct": false,
+              "explanation": "Die Gruppengröße ist nicht der Grund."
+            },
+            {
+              "text": "Weil die Residualvarianz im Mixed Design 0 ist.",
+              "correct": false,
+              "explanation": "Auch im Mixed Design gibt es Residualvarianz."
+            },
+            {
+              "text": "Weil jeder Effekt mit einem anderen α getestet wird.",
+              "correct": false,
+              "explanation": "Alle Effekte werden z. B. mit α = .05 getestet."
+            }
+          ]
+        },
+        {
+          "prompt": "<p>Woran wird der Haupteffekt Gruppe in der Mixed ANOVA geprüft?</p>",
+          "options": [
+            {
+              "text": "an der Variabilität zwischen den Personen (σ̂²_Vpn) mit df = p · (n − 1)",
+              "correct": true,
+              "explanation": "Für jede Person wird über alle Zeitpunkte gemittelt und mit dem Gruppenmittelwert verglichen."
+            },
+            {
+              "text": "an σ̂²_Zeit×Vpn",
+              "correct": false,
+              "explanation": "Diese Prüfvarianz gilt für Zeit und Zeit × Gruppe."
+            },
+            {
+              "text": "an der Varianz des Haupteffekts Zeit",
+              "correct": false,
+              "explanation": "Effekte werden nicht aneinander geprüft."
+            },
+            {
+              "text": "an der Gesamtvarianz",
+              "correct": false,
+              "explanation": "Im Nenner steht eine Prüfvarianz, nicht die Gesamtvarianz."
+            }
+          ]
+        },
+        {
+          "prompt": "<p>Welche Effekte einer Mixed ANOVA teilen sich dieselbe Prüfvarianz (σ̂²_Zeit×Vpn)?</p>",
+          "options": [
+            {
+              "text": "der Haupteffekt Zeit und die Interaktion Zeit × Gruppe",
+              "correct": true,
+              "explanation": "Beide enthalten einen Messwiederholungsfaktor."
+            },
+            {
+              "text": "der Haupteffekt Gruppe und die Interaktion Zeit × Gruppe",
+              "correct": false,
+              "explanation": "Der Gruppeneffekt wird an σ̂²_Vpn geprüft."
+            },
+            {
+              "text": "alle drei Effekte",
+              "correct": false,
+              "explanation": "Der Gruppeneffekt hat eine eigene Prüfvarianz."
+            },
+            {
+              "text": "keine – jeder Effekt hat eine eigene",
+              "correct": false,
+              "explanation": "Zeit und Zeit × Gruppe teilen sich die Prüfvarianz."
+            }
+          ]
+        },
+        {
+          "prompt": "<p>Im R-Output einer Mixed ANOVA: In welcher Spalte stehen die Nennerfreiheitsgrade?</p>",
+          "options": [
+            {
+              "text": "den Df",
+              "correct": true,
+              "explanation": "„num Df“ sind die Zähler-, „den Df“ die Nennerfreiheitsgrade."
+            },
+            {
+              "text": "num Df",
+              "correct": false,
+              "explanation": "Das sind die Zählerfreiheitsgrade."
+            },
+            {
+              "text": "Error SS",
+              "correct": false,
+              "explanation": "Das ist die Quadratsumme der Prüfvarianz."
+            },
+            {
+              "text": "Sum Sq",
+              "correct": false,
+              "explanation": "Das ist die Quadratsumme der systematischen Varianz."
+            }
+          ]
+        }
+      ]
     },
     {
       "id": "qm2.e09.mixed_output",
@@ -99,12 +398,178 @@
       "pool": "qm2/pools/mixed.json"
     },
     {
+      "id": "qm2.e09.sphaerizitaet_mixed",
+      "type": "single",
+      "topic": "Sphärizität im Mixed Design",
+      "competency": "anova",
+      "items": [
+        {
+          "prompt": "<p>In einem Mixed Design mit 2 Gruppen und 2 Messzeitpunkten (prä, post): Muss die Sphärizität geprüft werden?</p>",
+          "options": [
+            {
+              "text": "Nein, sie ist nur für Messwiederholungsfaktoren mit mehr als 2 Messungen relevant.",
+              "correct": true,
+              "explanation": "Bei zwei Messzeitpunkten entfällt der Mauchly-Test."
+            },
+            {
+              "text": "Ja, für den Gruppenfaktor.",
+              "correct": false,
+              "explanation": "Der Gruppenfaktor ist kein Messwiederholungsfaktor."
+            },
+            {
+              "text": "Ja, immer.",
+              "correct": false,
+              "explanation": "Erst ab mehr als 2 Messungen pro Person."
+            },
+            {
+              "text": "Nur wenn die Gruppen unterschiedlich groß sind.",
+              "correct": false,
+              "explanation": "Die Gruppengröße spielt dafür keine Rolle."
+            }
+          ]
+        },
+        {
+          "prompt": "<p>In einer Mixed ANOVA mit 3 Messzeitpunkten ist der Mauchly-Test signifikant. Welche Effekte werden korrigiert?</p>",
+          "options": [
+            {
+              "text": "die Effekte mit Messwiederholung: Zeit und Zeit × Gruppe",
+              "correct": true,
+              "explanation": "Die Korrektur betrifft nur Effekte mit Messwiederholungsfaktor."
+            },
+            {
+              "text": "nur der Haupteffekt Gruppe",
+              "correct": false,
+              "explanation": "Der Gruppenfaktor ist ein Between-Faktor."
+            },
+            {
+              "text": "alle drei Effekte",
+              "correct": false,
+              "explanation": "Der Haupteffekt Gruppe wird nicht korrigiert."
+            },
+            {
+              "text": "keine – die Analyse wird abgebrochen",
+              "correct": false,
+              "explanation": "Man wendet Korrekturverfahren an (Greenhouse-Geisser oder Huynh-Feldt)."
+            }
+          ]
+        },
+        {
+          "prompt": "<p>Welche Angabe wird für die Stichprobenumfangsplanung eines Mixed Designs zusätzlich zu Effektstärke, α und Power benötigt?</p>",
+          "options": [
+            {
+              "text": "die durchschnittliche angenommene Korrelation zwischen den Messzeitpunkten",
+              "correct": true,
+              "explanation": "Daneben auch Anzahl der Gruppen und Messzeitpunkte."
+            },
+            {
+              "text": "der p-Wert der geplanten Studie",
+              "correct": false,
+              "explanation": "Der p-Wert ist vor der Studie unbekannt."
+            },
+            {
+              "text": "das Ergebnis des Mauchly-Tests",
+              "correct": false,
+              "explanation": "Die Sphärizitätskorrektur wird i. d. R. nicht a priori geplant."
+            },
+            {
+              "text": "der Name der Software",
+              "correct": false,
+              "explanation": "Die Software ist für die Planung nicht entscheidend."
+            }
+          ]
+        }
+      ]
+    },
+    {
       "id": "qm2.e09.mixed_apa",
       "type": "single",
       "topic": "Berichten nach APA",
       "competency": "anova",
       "generator": "mixedApa",
       "pool": "qm2/pools/mixed.json"
+    },
+    {
+      "id": "qm2.e09.ergebnisse_lesen",
+      "type": "single",
+      "topic": "Ergebnisse interpretieren",
+      "competency": "interaktion",
+      "items": [
+        {
+          "prompt": "<p>Ein RCT berichtet: Haupteffekt Gruppe F(1, 88) = 20.66, p < .001. Wie ist das inhaltlich zu verstehen?</p>",
+          "options": [
+            {
+              "text": "Die Gruppen unterscheiden sich, über alle Messzeitpunkte hinweg betrachtet.",
+              "correct": true,
+              "explanation": "Der Haupteffekt Gruppe mittelt über die Zeitpunkte."
+            },
+            {
+              "text": "Die Gruppen unterscheiden sich zu jedem einzelnen Zeitpunkt.",
+              "correct": false,
+              "explanation": "Das zeigen erst Post-hoc-Vergleiche."
+            },
+            {
+              "text": "Die Therapie wirkt stärker als TAU.",
+              "correct": false,
+              "explanation": "Dafür ist die Interaktion Zeit × Gruppe entscheidend."
+            },
+            {
+              "text": "Die Symptome nehmen über die Zeit ab.",
+              "correct": false,
+              "explanation": "Das beschreibt den Haupteffekt Zeit."
+            }
+          ]
+        },
+        {
+          "prompt": "<p>Post-hoc-Tests zeigen: Zu t0 und t1 unterscheiden sich die Gruppen nicht, zu t2 schon (zugunsten der neuen Therapie). Was passt dazu?</p>",
+          "options": [
+            {
+              "text": "eine signifikante Interaktion Zeit × Gruppe",
+              "correct": true,
+              "explanation": "Die Gruppen entwickeln sich unterschiedlich über die Zeit."
+            },
+            {
+              "text": "parallele Linien im Liniendiagramm",
+              "correct": false,
+              "explanation": "Parallele Linien hießen gleiche Veränderung."
+            },
+            {
+              "text": "kein Effekt der Zeit in beiden Gruppen",
+              "correct": false,
+              "explanation": "Mindestens in einer Gruppe verändern sich die Werte."
+            },
+            {
+              "text": "ein Ausgangsunterschied zwischen den Gruppen",
+              "correct": false,
+              "explanation": "Zu t0 gab es keinen Unterschied."
+            }
+          ]
+        },
+        {
+          "prompt": "<p>Im Bericht steht „Huynh-Feldt korrigiert: F(2, 176) = 160.86“. Was lässt sich daraus schließen?</p>",
+          "options": [
+            {
+              "text": "Der Mauchly-Test war signifikant und Greenhouse-Geisser-ε lag bei mindestens 0.75.",
+              "correct": true,
+              "explanation": "Nach Box wird bei ε ≥ 0.75 die Huynh-Feldt-Korrektur verwendet."
+            },
+            {
+              "text": "Die Sphärizität war erfüllt.",
+              "correct": false,
+              "explanation": "Dann wäre keine Korrektur nötig."
+            },
+            {
+              "text": "ε lag unter 0.75.",
+              "correct": false,
+              "explanation": "Dann wäre die Greenhouse-Geisser-Korrektur zu wählen."
+            },
+            {
+              "text": "Der Gruppenfaktor wurde korrigiert.",
+              "correct": false,
+              "explanation": "Korrigiert werden nur Effekte mit Messwiederholung."
+            }
+          ]
+        }
+      ]
     },
     {
       "id": "qm2.e09.apa_bauen",
